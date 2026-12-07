@@ -5,3 +5,4 @@ Public repo: **code only** — no patient data, prices or passwords. Data lives 
 
 ## Phase 0 tests
 - `t1/` — install as app + Face ID / fingerprint lock (WebAuthn)
+- `install/` — SOP: how doctors / staff install the app (web page + PDF)
