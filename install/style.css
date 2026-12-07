@@ -32,3 +32,4 @@ svg.ico { width:15px; height:15px; vertical-align:-2px; }
   h2 { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .intro, .tip, th { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
+.tip a { color:inherit; }
