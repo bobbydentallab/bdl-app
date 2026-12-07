@@ -6,4 +6,5 @@ Public repo: **code only** — no patient data, prices or passwords. Data lives 
 ## Phase 0 tests
 - `t1/` — install as app + Face ID / fingerprint lock (WebAuthn)
 - `t2/` — Google login → Apps Script checks the login
+- `t3/` — big file upload straight to the lab Google Drive (resumable, 8 MB pieces)
 - `install/` — SOP: how doctors / staff install the app (English `index.html` + Bahasa Melayu `bm.html`, each with a PDF)

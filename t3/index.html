@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BDL · Test 3</title>
+<meta name="theme-color" content="#010101">
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client" async></script>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="bdl-logo-dark.png" alt="Bobby Dental Lab">
+  <h1>PHASE 0 · TEST 3</h1>
+  <p class="sub">Big STL upload straight to the lab Drive</p>
+
+  <div class="card">
+    <h2>Step 1 · Sign in</h2>
+    <div id="gBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+  </div>
+
+  <div class="card hidden" id="uploadCard">
+    <h2>Step 2 · Choose a file and upload</h2>
+    <p class="note">STL / PLY / OBJ / ZIP, up to 500 MB. Keep this page open until it finishes.</p>
+    <input type="file" id="file">
+    <button class="btn gold" id="upBtn" onclick="startUpload()">Upload</button>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="note" id="progTxt">&nbsp;</div>
+  </div>
+
+  <div class="card">
+    <h2>Result (screenshot this)</h2>
+    <div class="row"><span>File</span><b id="rFile">—</b></div>
+    <div class="row"><span>Upload link from lab server</span><b id="rLink">—</b></div>
+    <div class="row"><span>Upload finished</span><b id="rDone">—</b></div>
+    <div class="row"><span>Lab server sees full file</span><b id="rCheck">—</b></div>
+    <div class="row"><span>Time</span><b id="rTime">—</b></div>
+    <div class="row"><span>Average speed</span><b id="rSpeed">—</b></div>
+  </div>
+  <p class="note" style="text-align:center">Test build · use a test scan, no patient data</p>
+</div>
+<script src="../t2/config.js"></script>
+<script src="upload.js"></script>
+</body>
+</html>
