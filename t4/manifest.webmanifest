@@ -1,0 +1,14 @@
+{
+  "name": "BDL Push Test",
+  "short_name": "BDL Push",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#010101",
+  "theme_color": "#010101",
+  "icons": [
+    { "src": "../t1/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../t1/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../t1/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

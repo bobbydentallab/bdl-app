@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BDL · Test 4</title>
+<meta name="theme-color" content="#010101">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../t1/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client"></script>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="bdl-logo-dark.png" alt="Bobby Dental Lab">
+  <h1>PHASE 0 · TEST 4</h1>
+  <p class="sub">Push notifications</p>
+
+  <div class="card">
+    <h2>Step 1 · Sign in</h2>
+    <div id="gBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+  </div>
+
+  <div class="card hidden" id="stepsCard">
+    <h2>Step 2 · Turn on notifications</h2>
+    <button class="btn gold" id="onBtn">Turn on notifications</button>
+  </div>
+
+  <div class="card hidden" id="sendCard">
+    <h2>Step 3 · Test</h2>
+    <button class="btn gold" id="sendNow">Send me a test now</button>
+    <button class="btn" id="sendLater">Send in 20 s (then close the app)</button>
+    <p class="note">The second button tests the real case: a notification arriving while BDL is closed.</p>
+  </div>
+
+  <div class="card">
+    <h2>Result (screenshot this)</h2>
+    <div class="row"><span>Opened as app</span><b id="rApp">…</b></div>
+    <div class="row"><span>Push supported</span><b id="rSupport">…</b></div>
+    <div class="row"><span>Notifications</span><b id="rPerm">—</b></div>
+    <div class="row"><span>Device saved at lab server</span><b id="rSaved">—</b></div>
+    <div class="row"><span>Lab server sent</span><b id="rSent">—</b></div>
+    <div class="row"><span>Arrived while app open</span><b id="rGot">—</b></div>
+  </div>
+  <p class="note" style="text-align:center">Test build · no patient data</p>
+</div>
+<script src="../t2/config.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="push.js"></script>
+</body>
+</html>
