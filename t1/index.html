@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BDL · Test 1</title>
+<meta name="theme-color" content="#010101">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="BDL">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lock" class="hidden">
+  <img class="logo" src="img/bdl-logo-dark.png" alt="Bobby Dental Lab">
+  <button class="btn gold" onclick="unlock()">Unlock</button>
+  <div id="lockMsg">Use Face ID / fingerprint to open.</div>
+</div>
+
+<div class="wrap">
+  <img class="logo" src="img/bdl-logo-dark.png" alt="Bobby Dental Lab">
+  <h1>PHASE 0 · TEST 1</h1>
+  <p class="sub">Install as app + Face ID / fingerprint lock</p>
+
+  <div class="card">
+    <h2>Step 1 · Install</h2>
+    <button id="installBtn" class="btn gold hidden" onclick="installApp()">Install app</button>
+    <div id="installMsg" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Step 2 · Turn on app lock</h2>
+    <p class="note">Do this inside the installed app (open BDL from the home screen first).</p>
+    <button class="btn gold" onclick="setupLock()">Turn on Face ID / fingerprint lock</button>
+    <div id="setupMsg" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Result (screenshot this)</h2>
+    <div class="row"><span>Device</span><b id="chkDevice">…</b></div>
+    <div class="row"><span>Opened as app</span><b id="chkApp">…</b></div>
+    <div class="row"><span>Offline ready</span><b id="chkSw">…</b></div>
+    <div class="row"><span>Face ID / fingerprint available</span><b id="chkBio">…</b></div>
+    <div class="row"><span>App lock</span><b id="chkLock">…</b></div>
+    <div class="row"><span>Last unlock</span><b id="lastUnlock">—</b></div>
+  </div>
+
+  <button class="btn" onclick="resetLock()">Remove lock (reset test)</button>
+  <p class="note" style="text-align:center">Test build · no patient data</p>
+</div>
+
+<script src="checks.js"></script>
+<script src="install.js"></script>
+<script src="lock.js"></script>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  startLock();
+  showInstallHelp();
+  runChecks();
+</script>
+</body>
+</html>

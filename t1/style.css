@@ -1,0 +1,24 @@
+:root { --bg:#010101; --card:#141414; --line:#2a2a2a; --ink:#f4f4f2; --muted:#9a9a9a; --gold:#C9A13A; --ok:#3fae6a; --bad:#d65151; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, Arial, sans-serif; }
+body { min-height:100vh; padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom); }
+.wrap { max-width:480px; margin:0 auto; padding:16px 0 40px; }
+.logo { display:block; width:220px; max-width:70%; margin:8px auto 4px; }
+h1 { font-size:18px; text-align:center; margin:4px 0 2px; letter-spacing:.5px; }
+.sub { text-align:center; color:var(--muted); font-size:13px; margin:0 0 18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; }
+.card h2 { font-size:13px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin:0 0 10px; }
+.btn { display:block; width:100%; padding:14px; border-radius:12px; border:1px solid var(--line); background:#222; color:var(--ink); font-size:16px; font-weight:600; margin:8px 0; cursor:pointer; }
+.btn.gold { background:var(--gold); color:#111; border-color:var(--gold); }
+.btn:disabled { opacity:.4; }
+.row { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; }
+.row:last-child { border-bottom:0; }
+.row b { text-align:right; }
+.yes { color:var(--ok); } .no { color:var(--bad); }
+.note { color:var(--muted); font-size:13px; line-height:1.5; }
+.hidden { display:none !important; }
+/* Lock screen covers everything until unlocked */
+#lock { position:fixed; inset:0; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; z-index:10; }
+#lock .logo { width:260px; }
+#lock .btn { max-width:320px; }
+#lockMsg { min-height:20px; color:var(--muted); font-size:14px; text-align:center; margin-top:8px; }
