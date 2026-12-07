@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BDL · Test 2</title>
+<meta name="theme-color" content="#010101">
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client" async></script>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="bdl-logo-dark.png" alt="Bobby Dental Lab">
+  <h1>PHASE 0 · TEST 2</h1>
+  <p class="sub">Google login for doctors</p>
+
+  <div class="card">
+    <h2>Step 1 · Sign in</h2>
+    <p class="note">Use your own Gmail (any Gmail works).</p>
+    <div id="gBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+    <button id="signOut" class="btn hidden" onclick="signOut()">Sign out</button>
+  </div>
+
+  <div class="card">
+    <h2>Result (screenshot this)</h2>
+    <div class="row"><span>Google sign-in</span><b id="rGoogle">—</b></div>
+    <div class="row"><span>Lab server check</span><b id="rServer">—</b></div>
+    <div class="row"><span>Email</span><b id="rEmail">—</b></div>
+    <div class="row"><span>Name</span><b id="rName">—</b></div>
+    <div class="row"><span>Server reply time</span><b id="rTime">—</b></div>
+  </div>
+  <p class="note" style="text-align:center">Test build · no patient data</p>
+</div>
+<script src="config.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
