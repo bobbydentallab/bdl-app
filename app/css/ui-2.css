@@ -1,0 +1,201 @@
+.nested-menu{display:none;padding-left:14px;margin:0 0 5px}.nested-menu .nav{font-size:13px;padding-top:8px;padding-bottom:8px}.result{cursor:pointer}
+#caseMenu{padding-left:0!important}.service-parent{padding-left:8px!important}.service-parent.expanded{background:var(--gold)!important;color:#111!important}.nested-menu{padding-left:18px!important}.nested-menu .nav{padding-left:8px!important}
+
+
+.ca-status-table{min-width:980px;table-layout:fixed}.ca-status-table th:nth-child(1),.ca-status-table td:nth-child(1){width:17%}.ca-status-table th:nth-child(2),.ca-status-table td:nth-child(2){width:14%}.ca-status-table th:nth-child(3),.ca-status-table td:nth-child(3){width:18%}.ca-status-table th:nth-child(4),.ca-status-table td:nth-child(4){width:17%}.ca-status-table th:nth-child(5),.ca-status-table td:nth-child(5){width:10%}.ca-status-table th:nth-child(6),.ca-status-table td:nth-child(6){width:24%}.ca-status-table thead tr:first-child th{vertical-align:middle}.ca-status-table .status-group-head{text-align:center;background:#eef1f5;color:#25334a;font-size:12px;letter-spacing:.12em}.ca-status-table thead tr:nth-child(2) th{text-align:center;background:#fafbfc}.ca-status-table td.status-cell{text-align:center;white-space:nowrap}.ca-status-pill{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}.ca-status-pill.submitted{background:#fff2c7;color:#866000}.ca-status-pill.approved{background:#e5efff;color:#2459a6}.ca-status-pill.paid{background:#e3f5e9;color:#237343}.ca-status-pill.production{background:#fff2c7;color:#866000}.ca-status-pill.pending-payment{background:#e5efff;color:#2459a6}.ca-status-pill.dispatched{background:#e3f5e9;color:#237343}.ca-status-pill.empty{background:#f2f4f7;color:#98a2b3;font-weight:500}.ca-status-pill.action{border:0;cursor:pointer;box-shadow:0 0 0 1px rgba(20,35,55,.10)}.ca-status-pill.action:hover{filter:brightness(.96);transform:translateY(-1px)}.ca-status-pill.inprogress{background:#e5efff;color:#2459a6}.ca-status-pill.complete{background:#e3f5e9;color:#237343}.ca-legend-groups{display:flex;gap:22px}.ca-legend-groups>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ca-legend-groups b{font-size:11px;color:#263449;margin-right:2px}.ca-legend-groups i{width:9px;height:9px;border-radius:50%;display:inline-block}.ca-legend-groups .tx-submitted{background:#d6ad2f}.ca-legend-groups .tx-approved{background:#2563eb}.ca-legend-groups .tx-paid{background:#16a34a}.ca-legend-groups .batch-production{background:#d6ad2f}.ca-legend-groups .batch-payment{background:#2563eb}.ca-legend-groups .batch-dispatched{background:#16a34a}.ca-last-update{display:flex;align-items:center;gap:9px;white-space:nowrap}.ca-refine-add{display:none!important}.ca-status-table tbody tr{cursor:pointer}
+@media(max-width:700px){.ca-legend-groups{display:block}.ca-legend-groups>div{margin:5px 0}}
+
+/* Clear Aligner case list prototype */
+.ca-list-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.ca-list-toolbar input{flex:1;min-width:220px}
+.ca-list-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.ca-list{width:100%;border-collapse:collapse;min-width:820px;font-size:13px}
+.ca-list th{background:#f7f8fa;color:#657187;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ca-list td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ca-list tbody tr:last-child td{border-bottom:0}.ca-list tbody tr{cursor:pointer}.ca-list tbody tr:hover{background:#fffdf5}
+.ca-patient b{display:block;color:var(--text)}.ca-patient small,.ca-muted{display:block;color:#7b8798;font-size:11px;margin-top:3px}
+.ca-state{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
+.ca-state i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 9px}
+.ca-state.submitted i{background:#64748b}.ca-state.accepted i{background:#0ea5e9}.ca-state.planning i{background:#8b5cf6}.ca-state.approved i{background:#2563eb}.ca-state.ongoing i{background:#d6ad2f}.ca-state.payment i{background:#e87924}.ca-state.treatment i{background:#16a34a}
+.ca-legend{display:flex;gap:10px 18px;flex-wrap:wrap;padding:12px 14px;background:#f8f9fb;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+.ca-legend span{display:inline-flex;align-items:center;gap:7px;color:#596579;font-size:11px}.ca-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ca-detail{display:none;margin-top:16px}.ca-detail.open{display:block}.ca-detail-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.ca-timeline-section{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px 16px}
+.ca-timeline-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ca-timeline-title{font-size:13px;font-weight:800;color:#172338;display:flex;align-items:center;gap:9px}
+.ca-timeline-title i{width:27px;height:27px;border-radius:8px;background:#f1f4f8;color:#53647c;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
+.ca-timeline-track{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding:2px 0 5px}
+.ca-timeline-event{position:relative;flex:1 0 145px;min-width:0;padding-right:12px}
+.ca-timeline-event:not(:last-child):after{content:"";position:absolute;height:2px;background:#e2e7ee;left:17px;right:0;top:9px}
+.ca-timeline-event.done:not(:last-child):after{background:#b8d9c4}
+.ca-timeline-dot{position:relative;z-index:1;width:19px;height:19px;border-radius:50%;background:#f1f3f6;border:2px solid #cbd3de;margin-bottom:8px}
+.ca-timeline-event.done .ca-timeline-dot{background:#e4f5e9;border-color:#62b47d}
+.ca-timeline-event.current .ca-timeline-dot{background:#fff2c7;border-color:#d6ad2f;box-shadow:0 0 0 4px #fff8e4}
+.ca-timeline-event strong{display:block;font-size:11px;line-height:1.35;color:#243247}
+.ca-timeline-event small{display:block;color:#7b8798;font-size:10px;margin-top:4px;line-height:1.4}
+.ca-timeline-event .ca-event-status{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;color:#66758a}
+.ca-timeline-event.done .ca-event-status{color:#237343}
+.ca-timeline-event.current .ca-event-status{color:#866000}
+.ca-timeline-meta{font-size:11px;color:#718096;white-space:nowrap}
+.ca-detail-note{margin-top:14px}
+.ca-batch-progress-list{display:flex;flex-direction:column;gap:8px}
+.ca-batch-progress-row{display:grid;grid-template-columns:74px minmax(120px,1fr) 48px 82px 82px;align-items:center;gap:10px;padding:9px 11px;background:#f8f9fb;border:1px solid #e8edf3;border-radius:8px}
+.ca-batch-progress-name{font-size:11px;font-weight:800;color:#263449}
+.ca-progress-track{height:8px;background:#e5eaf0;border-radius:99px;overflow:hidden}
+.ca-progress-fill{height:100%;border-radius:99px;background:#42a477}
+.ca-progress-value{font-size:11px;font-weight:800;text-align:right;color:#53647c}
+.ca-batch-state{border:1px solid #d8dee8;border-radius:7px;padding:5px 7px;font-size:10px;font-weight:800;background:#fff;color:#8491a2;text-align:center}
+.ca-batch-state.ready{background:#fff6dc;border-color:#e7cf80;color:#805f00;cursor:pointer}
+.ca-batch-state.done{background:#e7f6ec;border-color:#b9e0c6;color:#237343}
+.ca-batch-state:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:650px){.ca-batch-progress-row{grid-template-columns:58px minmax(70px,1fr) 38px 65px 65px;gap:6px;padding:8px 6px}.ca-batch-state{font-size:9px;padding:5px 3px}}
+
+.ca-step-list{display:flex;flex-direction:column;gap:7px}
+.ca-step-row{border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}
+.ca-step-trigger{display:flex;align-items:center;gap:10px;padding:9px 12px;color:#172338}
+.ca-step-no{width:25px;height:25px;flex:0 0 25px;border-radius:7px;background:#f0f3f7;color:#53647c;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.ca-step-label{font-size:12px;font-weight:800;flex:1}.ca-step-hint{font-size:10px;color:#8290a2}
+.ca-step-chevron{display:none}.ca-step-dropdown{display:block;padding:0 10px 9px}
+.ca-step-views{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ca-step-view{background:#f8f9fb;border:1px solid #e8edf3;border-radius:7px;padding:7px 9px;min-width:0}
+.ca-step-view h4{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin:0 0 5px}
+.ca-step-event{display:inline-flex;vertical-align:top;gap:6px;align-items:center;padding:3px 9px 3px 0;margin-right:8px;max-width:100%}
+.ca-step-mark{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#cbd5e1}
+.ca-step-event.done .ca-step-mark{background:#36a269}.ca-step-event.current .ca-step-mark{background:#d4a72c}
+.ca-step-event strong{font-size:10px;color:#263449;font-weight:700}
+.ca-step-event small{font-size:9px;color:#8390a2;margin-left:3px}
+.ca-step-event em{font-size:9px;font-style:normal;font-weight:700;color:#64748b;margin-left:3px}
+.ca-step-event.done em{color:#237343}.ca-step-event.current em{color:#8a6500}
+@media(max-width:650px){.ca-step-views{grid-template-columns:1fr}.ca-step-hint{display:none}}
+
+.ca-patient-name{display:inline-block;padding:0;border:0;background:none;color:#172338;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font:inherit;font-weight:800;cursor:pointer}
+.ca-patient-name:hover{color:#9a7510}
+@media(max-width:700px){.ca-detail-grid{grid-template-columns:1fr}.ca-timeline-section{padding:13px}.ca-timeline-event{flex-basis:132px}}
+.ca-count{font-size:12px;color:#718096;margin-left:auto}
+
+
+.ca-list-actions{display:flex;gap:9px;align-items:center;margin-left:auto}
+.ca-list-actions .btn{white-space:nowrap}
+.ca-flow{display:flex;align-items:center;gap:3px;min-width:210px;white-space:nowrap}
+.ca-flow-step{font-size:10px;font-weight:700;padding:5px 7px;border-radius:6px;background:#f0f2f5;color:#9aa3b2;border:1px solid #e5e8ed}
+.ca-flow-step.done.submitted{background:#fff2c7;color:#866000;border-color:#ead58a}
+.ca-flow-step.done.approved{background:#e5efff;color:#2459a6;border-color:#c7dafd}
+.ca-flow-step.done.paid{background:#e3f5e9;color:#237343;border-color:#bce4c9}
+.ca-flow-arrow{color:#aab2bf;font-size:10px}
+.ca-production-label{font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ca-batch-pill{border:0;cursor:default;font:inherit}.ca-batch-flow{min-width:225px;gap:2px}.ca-batch-flow .ca-flow-step{padding:5px 6px}.ca-batch-flow button.ca-flow-step{font-family:inherit;cursor:pointer}.ca-batch-flow button.ca-flow-step:hover{filter:brightness(.96);transform:translateY(-1px)}
+.ca-batch-pill.clickable{cursor:pointer;box-shadow:0 0 0 1px rgba(20,35,55,.08)}
+.ca-batch-pill.clickable:hover{filter:brightness(.96);transform:translateY(-1px)}
+.ca-action-modal{position:fixed;inset:0;background:rgba(15,23,42,.48);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+.ca-action-modal.open{display:flex}
+.ca-action-card{background:#fff;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.ca-action-card h2{margin:4px 0 8px}.ca-action-card .field{margin:14px 0}.ca-action-card .field input,.ca-action-card .field textarea,.ca-action-card .field select{width:100%}
+.ca-action-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.ca-action-meta>div{background:#f6f8fb;border:1px solid #e6eaf0;border-radius:9px;padding:11px}.ca-action-meta small{display:block;color:#738096;font-size:11px;margin-bottom:4px}.ca-action-meta b{font-size:13px}
+@media(max-width:700px){.ca-list-actions{width:100%;margin-left:0}.ca-list-actions .btn{flex:1}.ca-flow{min-width:195px}.ca-action-meta{grid-template-columns:1fr}}
+
+
+/* V16: wide workflow timeline with frozen patient column */
+.ca-list-wrap{overflow:auto;max-width:100%;position:relative;isolation:isolate}
+.ca-status-table{min-width:2240px;table-layout:fixed}
+.ca-status-table th,.ca-status-table td{box-sizing:border-box}
+.ca-status-table th:nth-child(1),.ca-status-table td:nth-child(1){width:220px;min-width:220px;max-width:220px;position:sticky;left:0;z-index:3;background:#fff}
+.ca-status-table thead th:nth-child(1){background:#f7f8fa;z-index:7}
+.ca-status-table th:nth-child(2),.ca-status-table td:nth-child(2){width:260px;min-width:260px;max-width:260px;position:sticky;left:220px;z-index:3;background:#fff}
+.ca-status-table thead th:nth-child(2){background:#f7f8fa;z-index:7;text-align:center}.ca-status-table th.workflow-heading{text-align:center;vertical-align:middle}.ca-status-table th.workflow-heading b{display:block;font-size:11px}.ca-status-table th.workflow-heading small{display:block;margin-top:5px;font-size:9px;font-weight:500;letter-spacing:0;text-transform:none;color:#7b8798;white-space:nowrap}
+.ca-status-table thead tr:first-child th.status-group-head{ text-align:center }
+.ca-status-table thead tr:nth-child(2) th{min-width:145px;text-align:center}
+.ca-status-table td.status-cell{text-align:center;min-width:145px}.ca-status-pill.batch-action-step{font-family:inherit;cursor:pointer;border:0}.ca-status-pill.batch-action-step:hover{filter:brightness(.96);transform:translateY(-1px)}
+.ca-status-table th:last-child,.ca-status-table td:last-child{min-width:135px;white-space:nowrap}
+.ca-patient small.ca-case-code{font-size:10px;color:#8792a3;letter-spacing:.01em}
+
+
+/* V17 compact stacked workflow */
+.ca-status-table{min-width:0!important;width:100%;table-layout:fixed}
+.ca-status-table th,.ca-status-table td{padding:10px 9px}
+.ca-status-table th:nth-child(1){width:19%}
+.ca-status-table th:nth-child(2),.ca-status-table th:nth-child(3),.ca-status-table th:nth-child(4){width:17%}
+.ca-status-table th:nth-child(5){width:20%}
+.ca-status-table th:nth-child(6){width:10%}
+.ca-step-stack{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ca-step-line{display:flex;align-items:center;gap:5px;min-width:0}
+.ca-step-who{font-size:9px;font-weight:800;letter-spacing:.04em;color:#7b8798;flex:0 0 27px}
+.ca-step-line .ca-status-pill{font-size:10px;padding:4px 7px;white-space:normal;text-align:center;line-height:1.2}
+.ca-production-stack{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start}
+.ca-batch-line{display:flex;align-items:center;gap:4px;background:#f7f8fa;border:1px solid #edf0f3;border-radius:8px;padding:3px 5px}
+.ca-batch-label{font-size:9px;font-weight:800;color:#7b8798}
+.ca-batch-line .ca-status-pill{font-size:9px;padding:4px 6px}
+.ca-status-table .ca-patient{position:static!important;min-width:0}
+.ca-status-table .ca-last-update{white-space:normal;font-size:11px}
+@media(max-width:760px){
+ .ca-list-wrap{overflow:visible;border:0;background:transparent}
+ .ca-status-table,.ca-status-table tbody,.ca-status-table tr,.ca-status-table td{display:block;width:100%}
+ .ca-status-table{min-width:0!important;table-layout:auto}
+ .ca-status-table thead{display:none}
+ .ca-status-table tbody{display:grid;gap:12px}
+ .ca-status-table tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+ .ca-status-table tbody tr:hover{background:#fff}
+ .ca-status-table td{border:0!important;padding:7px 0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;align-items:start;text-align:left!important}
+ .ca-status-table td:before{content:attr(data-label);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#7b8798;padding-top:4px}
+ .ca-status-table td.ca-patient{display:block;padding-bottom:10px;border-bottom:1px solid var(--line)!important;margin-bottom:3px}
+ .ca-status-table td.ca-patient:before{display:none}
+ .ca-status-table .ca-step-stack{gap:5px}
+ .ca-status-table .ca-production-stack{gap:5px}
+ .ca-status-table .ca-last-update{white-space:normal}
+}
+
+
+/* V19: compact locked status labels and WhatsApp payment confirmation */
+.tx-payment-confirm{display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid #d9e2ef;border-radius:10px;background:#f8fafc;font-size:13px;line-height:1.45;font-weight:600;color:#26364b;cursor:pointer}
+.tx-payment-confirm input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:#C9A13A}
+#txPaymentConfirmBtn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.2)}
+
+
+/* V20: consistent two-state colors for all Dr/Lab workflow columns; production retains its three-state palette */
+.ca-status-pill.submitted{background:#fff2c7!important;color:#866000!important}
+.ca-status-pill.complete{background:#e3f5e9!important;color:#237343!important}
+.ca-status-pill.inprogress{background:#fff2c7!important;color:#866000!important}
+
+
+/* V21: aligner case list quantity column; Last Update remains in case details only */
+.ca-status-table th:nth-child(1){width:18%}
+.ca-status-table th:nth-child(2),.ca-status-table th:nth-child(3),.ca-status-table th:nth-child(4){width:17%}
+.ca-status-table th:nth-child(5){width:9%}
+.ca-status-table th:nth-child(6){width:22%}
+.ca-set-count{display:flex;flex-direction:column;gap:5px;min-width:54px}
+.ca-set-count>div{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.2}
+.ca-set-count b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:#f1f3f6;color:#667085;font-size:10px}
+.ca-set-count span{font-weight:800;color:#263449;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.ca-status-table th:nth-child(5),.ca-status-table th:nth-child(6){width:auto}.ca-set-count{flex-direction:row;gap:16px}}
+
+
+/* V27: prevent Tx Plan heading and DR/LAB labels from clipping */
+.ca-status-table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+.ca-status-table th:nth-child(1),.ca-status-table td:nth-child(1){width:18%!important}
+.ca-status-table th:nth-child(2),.ca-status-table td:nth-child(2){width:15%!important}
+.ca-status-table th:nth-child(3),.ca-status-table td:nth-child(3){width:20%!important}
+.ca-status-table th:nth-child(4),.ca-status-table td:nth-child(4){width:17%!important}
+.ca-status-table th:nth-child(5),.ca-status-table td:nth-child(5){width:18%!important}
+.ca-status-table th:nth-child(6),.ca-status-table td:nth-child(6){width:12%!important}
+.ca-status-table th{white-space:normal;overflow:visible;text-overflow:clip;letter-spacing:.04em;padding-left:7px!important;padding-right:7px!important}
+.ca-status-table td.status-cell{overflow:visible;padding-left:7px!important;padding-right:7px!important}
+.ca-step-stack{width:100%;min-width:0;align-items:stretch}
+.ca-step-line{width:100%;min-width:0;justify-content:flex-start;gap:6px}
+.ca-step-who{display:inline-block;flex:0 0 30px;width:30px;min-width:30px;white-space:nowrap;overflow:visible;text-align:left;font-size:9px;letter-spacing:0}
+.ca-step-line .ca-status-pill{flex:0 1 auto;min-width:0;max-width:calc(100% - 36px);overflow-wrap:anywhere}
+
+
+.ref-arch-select{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref-arch-option{display:flex;align-items:center;gap:10px;border:1px solid #dfe5ed;border-radius:10px;padding:13px;background:#fff;cursor:pointer}
+.ref-arch-option input{width:16px;height:16px;accent-color:#caa936}
+.ref-arch-option span{display:flex;flex-direction:column;gap:3px}.ref-arch-option b{font-size:13px}.ref-arch-option small{font-size:10px;color:#8792a3}
+.ref-arch-option.off{opacity:.38;background:#f1f3f6;cursor:not-allowed}
+.ref-arch-panel.off{opacity:.35;filter:grayscale(1);pointer-events:none}
+.ref-search-hit{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e1e7ef;border-radius:9px;margin-top:8px;cursor:pointer;background:#fff}
+.ref-search-hit:hover{border-color:#c9a936;background:#fffdf5}
+.ref-search-hit b{font-size:12px}.ref-search-hit small{font-size:10px;color:#8290a2}
+
+
+#caSubmissionInline .submission-choices{margin-top:8px}
+#caSubmissionInline .submission-choice{min-height:56px}
+#caSubmissionInline .notice{margin-top:12px}
+.submission-choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.submission-choices.three{grid-template-columns:1fr}}

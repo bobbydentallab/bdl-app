@@ -1,0 +1,270 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BDL Lab Portal</title>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/ui-1.css">
+<link rel="stylesheet" href="css/ui-2.css">
+<link rel="stylesheet" href="css/ui-3.css">
+<link rel="stylesheet" href="css/ui-4.css">
+<link rel="stylesheet" href="css/app.css"></head><body><div class="app" id="doctorApp"><aside class="side"><div class="brand brand-logo"><img src="assets/bdl-logo-dark.png" alt="Bobby Dental Lab"></div><div class="identity"><b>Dr A</b><small>ClinicA</small></div><button class="nav active" id="navDashboard" onclick="showDashboard()">⌂ <span>Dashboard</span></button>
+<button class="nav" id="navCases" onclick="toggleCaseMenu()">▱ <span>Submit Case</span><span style="float:right">⌄</span></button>
+<div class="sub" id="caseMenu">
+ <button class="nav service-parent" id="fixedParent" onclick="toggleServiceMenu('fixedMenu')">＋ <span>Fixed Prostho</span><span style="margin-left:auto">⌄</span></button>
+ <div class="sub nested-menu" id="fixedMenu"><button class="nav" onclick="openService('Fixed Prosthodontic','New Case')">＋ <span>New Case</span></button><button class="nav" onclick="openService('Fixed Prosthodontic','Redo')">↻ <span>Redo Case</span></button></div>
+ <button class="nav service-parent" id="removableParent" onclick="toggleServiceMenu('removableMenu')">＋ <span>Removable Prosthodontic</span><span style="margin-left:auto">⌄</span></button>
+ <div class="sub nested-menu" id="removableMenu"><button class="nav" onclick="openService('Removable Prosthodontic','New Case')">＋ <span>New Case</span></button><button class="nav" onclick="openService('Removable Prosthodontic','Redo')">↻ <span>Redo Case</span></button></div>
+ <button class="nav service-parent" id="alignerParent" onclick="openAlignerCasesDashboard()">＋ <span>Clear Aligner</span></button>
+</div>
+<button class="nav" id="navUpdates" onclick="showDoctorUpdates()">✉ <span>Updates</span><span class="nav-badge" id="drUpdBadge"></span></button>
+<button class="nav" id="navBilling" onclick="showDoctorBilling()">▤ <span>Billing / Payment</span></button>
+<button class="nav" id="navFindUs" onclick="showFindUs()">⌖ <span>Find Us · Connect Scanner</span></button>
+<button class="nav" id="navSettings" onclick="showDoctorSettings()">⚙ <span>Settings</span></button>
+</aside>
+<main class="main"><div class="top" id="pageDirectory"><b>Cases / New</b></div><div class="content">
+<section id="dashboardView" class="dashboard-view">
+  <div class="eyebrow">DOCTOR PORTAL</div><h1>Dashboard</h1><p class="muted">Welcome back, <span id="bdlWelcome">Doctor</span>. Here is your case overview.</p>
+  <div id="docBanner"></div>
+  <div class="dash-grid" id="docKpis"></div>
+  <div class="card"><div class="dash-head"><h3>Recent Updates</h3><span class="muted">Latest activity</span></div><div id="docUpdates"></div></div>
+  <div class="card"><div class="dash-head"><h3>My Cases</h3><button class="btn primary" onclick="startNewCase()">＋ New Case</button></div>
+    <div class="case-table" id="docCaseTable"></div>
+    <p class="muted" style="font-size:12px;margin:12px 0 0">Click any case to open its tracking, invoice and message thread with the lab.</p>
+  </div>
+</section>
+<div id="newCaseView" class="new-case-view"><section id="redoSearchPanel" class="card hidden"><div class="eyebrow">EXISTING CASE / REDO</div><h1>Find Existing Patient Record</h1><p class="muted">Search by patient name or Patient ID before starting a redo request.</p><div class="grid" style="align-items:end"><div class="field"><label>Patient Name / Patient ID</label><input id="redoSearchInput" placeholder="Enter patient name or Patient ID" oninput="clearRedoResult()"></div><div><button class="btn primary" onclick="searchRedoPatient()">Search Record</button></div></div><div id="redoSearchMessage" class="notice hidden"></div><div id="redoSearchResult" class="result hidden" style="margin-top:12px" onclick="selectRedoPatient()"><div><b>Ahmad Bin Ali</b><br><small class="muted">Patient ID: PT00123 · Existing record found</small></div><span class="pill ready">Select record →</span></div></section><h1>Submit New Case</h1><p class="muted">Patient details → case selection → service-specific form.</p><div id="redoModeNotice" class="notice hidden">Redo request selected. Please provide the original case reference and reason for redo in the case details before review.</div><div class="steps"><span class="step active" id="s1">1 · Patient Details</span><span class="step" id="s2">2 · Case Form</span><span class="step" id="s4">3 · Review</span></div>
+<section class="card" id="patient"><div class="grid"><div class="field"><label>Patient ID *</label><input id="pid" placeholder="Enter Patient ID"></div><div class="field"><label>Patient Full Name *</label><input id="pname" placeholder="Enter patient full name"></div><div class="field"><label>Doctor</label><input class="readonly" value="Dr A" readonly></div><div class="field"><label>Clinic</label><input class="readonly" value="ClinicA" readonly></div></div><div class="actions"><span></span><button class="btn primary" onclick="nextSelection()">Continue to Case Selection →</button></div></section>
+<section class="card hidden" id="selection"><h3>Case Selection</h3>
+<div class="field"><label>Case Submission <span style="color:#c0392b;font-weight:700">*</span></label><p class="muted" style="margin:0 0 10px">I'm submitting this case by</p><div class="submission-choices three">
+<label class="submission-choice"><input type="radio" name="submissionMethod" value="Digital Scan (through scanner cloud)" required onchange="submissionMethodChange()"> <span><b>Digital Scan</b><small>Through scanner cloud (Medit / Panda / Runyes)</small></span></label>
+<label class="submission-choice"><input type="radio" name="submissionMethod" value="Digital Scan (through WhatsApp)" onchange="submissionMethodChange()"> <span><b>Digital Scan</b><small>Through WhatsApp</small></span></label>
+<label class="submission-choice"><input type="radio" name="submissionMethod" value="Stone Model (through courier)" onchange="submissionMethodChange()"> <span><b>Stone Model</b><small>Through courier</small></span></label></div></div>
+<div id="cloudDetails" class="field hidden" style="margin-top:14px"><div class="grid"><div class="field"><label for="scannerBrand">Scanner</label><select id="scannerBrand"><option>Medit</option><option>Panda</option><option>Runyes</option></select></div><div class="field"><label>&nbsp;</label><button type="button" class="btn" onclick="showFindUs()">Not connected yet? See Find Us →</button></div></div><div class="notice" style="margin-top:10px">Send the scan from your scanner cloud to <b>Bobby Dental Lab</b>. Put the <b>Case Code</b> (given after submission) in the case notes on your scanner cloud.</div></div>
+<div id="waDetails" class="field hidden" style="margin-top:14px"><div class="notice"><b>WhatsApp</b><br>After submitting, send the STL files to BDL on WhatsApp and include the <b>Case Code</b> in your message.</div></div>
+<div id="courierDetails" class="field hidden" style="margin-top:14px"><label>Courier Details <span class="muted" style="font-weight:normal">(Optional)</span></label><div class="grid"><div class="field"><label for="courierName">Courier Name</label><input id="courierName" placeholder="e.g. Pos Laju, J&T, DHL"></div><div class="field"><label for="trackingNo">Tracking No</label><input id="trackingNo" placeholder="Enter tracking number"></div></div><div class="notice" style="margin-top:10px"><b>Courier Disclaimer</b><br>We will not be responsible for any damage or issues caused by the courier company, including broken models, delivery to an incorrect address, delayed delivery, or other courier-related problems.</div></div>
+<div class="field" style="margin-top:22px"><label>Select Case Category *</label><select id="cat" onchange="categoryChange()"><option value="">Choose category</option><option>Fixed Prosthodontic</option><option>Removable Prosthodontic</option><option>Clear Aligner</option><option>Retainer</option><option>Others</option></select></div>
+<div id="subservice" class="field hidden" style="margin-top:14px"><label id="subLabel">Service</label><select id="subType" onchange="checkContinue()"></select></div>
+<div class="actions"><button class="btn" onclick="showStep('patient',1)">← Back</button><button class="btn primary" id="continue" disabled aria-disabled="true" onclick="openFormFromSelection()">Continue to Case Form →</button></div></section>
+<section class="card hidden" id="fixed"><h3>Fixed Prosthodontic</h3><p class="muted">Select the teeth involved (FDI notation).</p><h3 style="margin-bottom:6px">Select teeth &amp; assign restoration</h3><p class="muted">Tap a tooth to open its details. The small circles sit between adjacent teeth; tap a circle to mark a wing / connector.</p><b>Upper arch</b><div class="arch" id="upper"></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><b>Lower arch</b><div class="arch" id="lower"></div><div class="legend" id="legend"></div><div id="toothPopover" class="tooth-popover" aria-hidden="true"></div><h3 style="margin-top:20px">Teeth selection summary</h3><div id="selected" class="summary"><span class="muted">No teeth selected yet.</span></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Arch Configuration</h3><p class="muted">Configure Upper and Lower independently. Each arch becomes available after at least one tooth is registered.</p>
+<div class="fixed-arch-configs"><div class="fixed-arch-panel off" id="upperConfig"><div class="arch-config-head"><h3>Upper Arch</h3><span class="arch-config-status" id="upperConfigStatus">Waiting for registration</span></div><div id="upperConfigBody"><span class="muted">Register an upper tooth to enable this configuration.</span></div></div><div class="fixed-arch-panel off" id="lowerConfig"><div class="arch-config-head"><h3>Lower Arch</h3><span class="arch-config-status" id="lowerConfigStatus">Waiting for registration</span></div><div id="lowerConfigBody"><span class="muted">Register a lower tooth to enable this configuration.</span></div></div></div>
+<div class="price-card" id="fixedPricelist" style="margin-top:18px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0 0 4px">Fixed Prostho Pricelist</h3><p class="muted" style="margin:0;font-size:12px">Fabrication price per unit (RM)</p></div></div><div id="priceListTabs" class="options" style="margin:12px 0 8px"></div><div id="priceListContent"></div><div class="muted" style="font-size:11px;margin-top:8px">3D Printed Model: RM10 / jaw · Automatically charged for Upper + Lower (RM20 per case).</div></div>
+<div class="grid" style="margin-top:20px"><div class="field"><label>Case Notes / Instructions</label><textarea placeholder="Instructions for the lab"></textarea></div><div class="field"><label>Upload Reference Photos</label><input type="file" multiple accept="image/*"></div></div>
+<div class="price-card" style="margin-top:18px"><h3 style="margin:0 0 8px">Estimated Fee</h3><p class="muted" style="margin:0 0 10px">Automatically calculated based on selected teeth, restoration type and material.</p><div id="fixedPriceBreakdown"><span class="muted">Select teeth and restoration type to calculate the estimate.</span></div><div class="price-total"><span>Estimated Total</span><b id="fixedPriceTotal">RM 20.00</b></div></div><div class="actions"><button class="btn" onclick="showStep('selection',2)">← Back</button><button class="btn primary" onclick="review()">Review Case →</button></div></section>
+<section class="card hidden" id="alignerPlanning"><h3>Clear Aligner Planning</h3><p class="muted">Complete the aligner-specific clinical information for this case.</p>
+<div id="caSubmissionInline" class="card" style="margin:0 0 16px"><h3>Case Submission</h3><p class="muted" style="margin:0 0 10px">I'm submitting this case by</p><div id="caSubmissionMount"></div></div><div id="alignerNewCaseFields">
+<div class="price-card" style="margin-top:16px"><h3 style="margin:0 0 10px">Jaw Selection *</h3><div class="options"><label class="submission-choice"><input type="checkbox" id="jawUpper" onchange="updateAlignerJaws()"><span><b>Upper</b></span></label><label class="submission-choice"><input type="checkbox" id="jawLower" onchange="updateAlignerJaws()"><span><b>Lower</b></span></label></div><p class="muted">Select one or both jaws. Tooth selector is enabled only for the selected jaw.</p>
+<div class="aligner-arch-layout"><div class="fixed-arch-panel off" id="alignerUpperPanel"><div class="arch-config-head"><h3>Upper Arch</h3><span class="arch-config-status" id="alignerUpperStatus">Not selected</span></div><div class="aligner-teeth" id="alignerUpperTeeth"></div><div class="aligner-legend" id="alignerUpperLegend"></div></div><div class="fixed-arch-panel off" id="alignerLowerPanel"><div class="arch-config-head"><h3>Lower Arch</h3><span class="arch-config-status" id="alignerLowerStatus">Not selected</span></div><div class="aligner-teeth" id="alignerLowerTeeth"></div><div class="aligner-legend" id="alignerLowerLegend"></div></div></div><div class="muted" style="margin-top:8px">Click a tooth to register one or more conditions. To copy the latest registration within the same arch, hold <b>Ctrl</b> and click another tooth.</div><div id="alignerToothEditor" aria-hidden="true"></div></div>
+<div class="field" style="margin-top:18px"><label>IPR Tolerance *</label><div class="toggle"><button type="button" id="iprYes" onclick="setIPR('Yes')">Yes</button><button type="button" id="iprNo" onclick="setIPR('No')">No</button></div></div>
+<div class="grid" style="margin-top:18px"><div class="price-card"><h3 style="margin-top:0">Case Requirement – Photos</h3><p class="muted">Please prepare the following photos and send them through WhatsApp. No need to tick each item.</p><div class="aligner-photo-requirements"><div><b>Occlusal</b><ul><li>Upper</li><li>Lower</li></ul></div><div><b>Buccal</b><ul><li>Right</li><li>Left</li></ul></div><div><b>Front</b><ul><li>Smile</li><li>Retracted smile</li></ul></div><div><b>Profile</b><ul><li>Right</li><li>Left</li></ul></div><div><b>X-ray</b><ul><li>OPG</li></ul></div></div><label class="aligner-consent"><input type="checkbox" id="alignerPhotoConsent" onchange="toggleAlignerCaseDetails()"><span>I'm aware of the photo requirements and I will send all the required photos through WhatsApp.</span></label></div>
+<div class="price-card aligner-details-locked" id="alignerCaseDetailsCard"><h3 style="margin-top:0">Case Details</h3><fieldset id="alignerCaseDetailsFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Chief Complaint / Treatment Objective *</label><p class="muted">Select all that apply.</p><div id="alignerObjectives"></div><div class="field" style="margin-top:12px"><label>Other (please specify)</label><input id="alignerOther" placeholder="Other treatment objective"></div></fieldset><p class="muted" id="alignerCaseDetailsHint" style="font-size:11px;margin:10px 0 0">Acknowledge the photo requirements to unlock Case Details.</p></div></div>
+<div class="field" style="margin-top:18px"><label>Additional Instructions to Lab</label><textarea id="alignerInstructions" placeholder="Enter any specific instructions for treatment planning..."></textarea></div>
+<div class="actions"><button class="btn" onclick="showStep('selection',2)">← Back</button><button class="btn primary" onclick="reviewAligner()">Review Case →</button></div></div>
+<div id="refinementView" class="hidden"><div class="eyebrow">CLEAR ALIGNER / REFINEMENT</div><h1>Refinement Request</h1><p class="muted">Find the patient’s existing clear aligner case, then submit the latest progress and impression details.</p>
+<section class="card"><h3>Find Patient</h3><div class="grid" style="align-items:end"><div class="field"><label>Search Patient *</label><input id="refPatientId" placeholder="Search by patient name or Patient ID..." oninput="refSearchPatient()" autocomplete="off"></div></div><div id="refSearchError" class="notice hidden"></div><div id="refSearchResults" class="hidden"><div id="refSearchResultList"></div></div></section>
+<div id="refForm" class="hidden">
+<section class="card"><h3>Patient & Case Information</h3><div class="ref-patient-grid"><div class="detail"><small>Patient Name</small><b id="refPatientName">NUR AISYAH BINTI AZMAN</b></div><div class="detail"><small>Patient ID</small><b id="refPatientIdDisplay">900101065432</b></div><div class="detail"><small>Case Code</small><b id="refCaseCode">BDL-CA-260812</b></div><div class="detail"><small>Jaw Involved</small><b id="refJawInvolved">Upper 20 sets · Lower 20 sets</b></div></div></section>
+<section class="card"><h3>Select Affected Arch</h3><p class="muted">Choose the arch that requires refinement. Unavailable arches are disabled based on the original case.</p><div class="ref-arch-select"><label class="ref-arch-option" id="refUpperChoice"><input type="checkbox" id="refUpperCheck" checked onchange="refArchChange()"><span><b>Upper</b><small>Left hand side</small></span></label><label class="ref-arch-option" id="refLowerChoice"><input type="checkbox" id="refLowerCheck" checked onchange="refArchChange()"><span><b>Lower</b><small>Right hand side</small></span></label></div></section>
+<section class="card"><h3>Reason for Refinement</h3><p class="muted">Select the main clinical reason for requesting refinement.</p><div class="field"><label>Reason *</label><select id="refReason"><option value="">Select reason</option><option>Loss of tracking / aligner not tracking teeth</option><option>Aligner not fitting or seating properly</option><option>Insufficient tooth movement / under-correction</option><option>Unwanted or incorrect tooth movement</option><option>Residual crowding or spacing</option><option>Bite not settling / occlusal discrepancy</option><option>New spacing or relapse during treatment</option><option>Attachment lost or no longer engaging</option><option>Patient compliance issue / treatment interruption</option><option>Doctor-requested treatment modification</option><option>Other</option></select></div></section>
+<section class="card"><h3>Current Aligner Progress</h3><p class="muted">Select the last set currently being worn by the patient for each jaw involved.</p><div class="fixed-arch-configs" id="refArchPanels"><div class="fixed-arch-panel" id="refUpperPanel"><div class="arch-config-head"><h3>Upper</h3><span class="arch-config-status">20 total sets</span></div><div class="field"><label>Last set currently being worn</label><select id="refUpperSet" onchange="refUpdateNote('upper')"><option value="">Select Upper set</option></select></div><div class="notice" id="refUpperNote">If Set — is selected, it means the patient is currently wearing that set and is unable to proceed with Set  onwards.</div></div><div class="fixed-arch-panel" id="refLowerPanel"><div class="arch-config-head"><h3>Lower</h3><span class="arch-config-status">20 total sets</span></div><div class="field"><label>Last set currently being worn</label><select id="refLowerSet" onchange="refUpdateNote('lower')"><option value="">Select Lower set</option></select></div><div class="notice" id="refLowerNote">If Set — is selected, it means the patient is currently wearing that set and is unable to proceed with Set  onwards.</div></div></div></section>
+<section class="card"><h3>Impression Submission</h3><p class="muted">Choose how the latest teeth impression will be sent to the lab.</p><div class="submission-choices"><label class="submission-choice"><input type="radio" name="refMethod" value="Digital Scan" checked onchange="refToggleCourier()"><span><b>Digital Scan</b><small>Submit the latest intraoral scan digitally.</small></span></label><label class="submission-choice"><input type="radio" name="refMethod" value="Silicone Impression" onchange="refToggleCourier()"><span><b>Silicone Impression</b><small>Send the physical impression to the lab by courier.</small></span></label></div><div id="refCourierFields" class="grid hidden" style="margin-top:15px"><div class="field"><label>Courier Name (Optional)</label><input id="refCourier" placeholder="e.g. J&T, PosLaju"></div><div class="field"><label>Tracking Number (Optional)</label><input id="refTracking" placeholder="Enter tracking number"></div></div><div class="field" style="margin-top:15px"><label>Clinical Notes / Additional Instructions (Optional)</label><textarea id="refNotes" placeholder="Add relevant clinical notes or instructions for the lab..."></textarea></div><label class="submission-choice" style="margin-top:16px"><input type="checkbox" id="refPhotoConsent"><span><b>Related Photos</b><small>I will send the related photos through WhatsApp, if applicable.</small></span></label></section>
+<div class="actions"><span></span><button class="btn primary" onclick="refOpenReview()">Review & Submit →</button></div></div>
+<section id="refReview" class="card hidden"><h3>Review Refinement Request</h3><p class="muted">Check the information below before submitting to Bobby Dental Lab.</p><div class="ref-review-table-wrap"><table class="ref-review-table"><tbody><tr class="ref-review-group"><th colspan="2">Patient Information</th></tr><tr><th>Patient</th><td id="refRevPatient">—</td></tr><tr><th>Patient ID</th><td id="refRevId">—</td></tr><tr><th>Original Case Code</th><td id="refRevCase">—</td></tr><tr><th>Jaw Involved</th><td id="refRevJaws">—</td></tr><tr class="ref-review-group"><th colspan="2">Current Aligner Progress</th></tr><tr><th>Current Upper Set</th><td id="refRevUpper">—</td></tr><tr><th>Current Lower Set</th><td id="refRevLower">—</td></tr><tr class="ref-review-group"><th colspan="2">Impression Submission</th></tr><tr><th>Impression Method</th><td id="refRevMethod">—</td></tr><tr><th>Courier</th><td id="refRevCourier">—</td></tr><tr><th>Tracking Number</th><td id="refRevTracking">—</td></tr><tr class="ref-review-group"><th colspan="2">Additional Information</th></tr><tr><th>Reason</th><td id="refRevReason">—</td></tr><tr><th>Clinical Notes</th><td id="refRevNotes">—</td></tr><tr><th>Related Photos via WhatsApp</th><td id="refRevPhotos">—</td></tr></tbody></table></div><div class="notice">By submitting, this refinement request will be sent to the lab for staff review. Submission does not mean the case has been accepted.</div><div class="actions"><button class="btn" onclick="refBackToForm()">← Back</button><button class="btn primary" onclick="refSubmit()">Submit Refinement Request</button></div></section>
+<section id="refSuccess" class="card hidden"><div style="text-align:center;padding:28px 10px"><div style="font-size:42px;color:#36834a">✓</div><h2>Refinement Request Submitted</h2><p class="muted">Your request has been submitted to Bobby Dental Lab for review.</p><div class="notice">Status: Pending Acceptance</div><button class="btn primary" onclick="showRefinement()">Back to Refinement</button></div></section></div></section>
+<section class="card hidden" id="generic"><h3 id="genericTitle">Service Form</h3><div class="notice" id="genericNote"></div><div class="grid"><div class="field"><label>Case Details</label><textarea placeholder="Enter case details"></textarea></div><div class="field"><label>Upload Reference Files</label><input type="file" multiple></div></div><div class="actions"><button class="btn" onclick="showStep('selection',2)">← Back</button><button class="btn primary" onclick="review()">Review Case →</button></div></section>
+<section class="card hidden" id="review"><h3>Review Case Submission</h3><div id="reviewData"></div><div class="notice">Prototype only — this does not submit a real case.</div><div class="actions"><button class="btn" onclick="backForm()">← Back to Form</button><button class="btn primary" onclick="alert('Demo: submission confirmed')">Confirm Submission</button></div></section>
+<section class="card hidden" id="removableModule"><h3>Removable Prosthodontic</h3><p class="muted">Interactive Removable Prostho form.</p><iframe id="removableFrame" title="Removable Prosthodontic Form" src="removable.html" style="width:100%;height:1600px;border:0;border-radius:10px;background:#F4F4F2"></iframe><div class="actions"><button class="btn" onclick="showStep('selection',2)">← Back to Case Selection</button><button class="btn primary" onclick="review()">Review Case →</button></div></section>
+</div>
+<section id="alignerCasesDashboard" class="module-view">
+ <div class="eyebrow">CASES / CLEAR ALIGNER</div><div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><h1 style="margin:4px 0">Clear Aligner Cases</h1><p class="muted" style="margin:0">All clear aligner cases submitted by your clinic.</p></div><span class="ca-count" id="caListCount">15 cases</span></div>
+ <div class="ca-list-toolbar"><input id="caCaseSearch" placeholder="Search patient name, Patient ID or case code" oninput="renderAlignerCaseList()"><select id="caStatusFilter" onchange="renderAlignerCaseList()" style="max-width:220px"><option value="all">All statuses</option><option value="new">New Case</option><option value="tx">Tx Plan</option><option value="production">Production</option><option value="treatment">On Treatment</option></select><div class="ca-list-actions"><button class="btn primary" onclick="startNewCase()">＋ New Case</button><button class="btn" onclick="launchRefinementSearch()">＋ Refinement</button></div></div>
+ <div class="ca-list-wrap"><table class="ca-list ca-status-table"><thead><tr><th>Patient / ID / Case Code</th><th>Case Submission</th><th>Tx Plan</th><th>Payment</th><th>No. of Sets</th><th>Production</th></tr></thead><tbody id="caCaseRows"></tbody></table></div>
+ <section id="caCaseDetail" class="card ca-detail"><div class="batch-head"><div><div class="eyebrow">CASE TIMELINE</div><h2 id="caDetailName" style="margin:4px 0">Patient</h2><div id="caDetailMeta" class="muted"></div></div><button class="btn" onclick="closeAlignerCaseDetail()">Close</button></div><div class="ca-detail-grid" id="caDetailGrid" style="margin-top:15px"></div><div id="caDetailNote" class="notice ca-detail-note"></div></section>
+ <p class="muted" style="font-size:11px;margin-top:12px">Dummy records for layout discussion only. No live patient or lab data is connected.</p>
+</section>
+<div id="caActionModal" class="ca-action-modal" onclick="if(event.target===this)closeCaActionModal()"><div class="ca-action-card"><div class="batch-head"><div><div class="eyebrow" id="caActionEyebrow">CLEAR ALIGNER / BATCH</div><h2 id="caActionTitle">Batch Action</h2><p class="muted" id="caActionSubtitle" style="margin:0">Case details</p></div><button class="btn" onclick="closeCaActionModal()">✕ Close</button></div><div id="caActionBody"></div></div></div>
+<section id="alignerWorkspace" class="module-view">
+ <div class="eyebrow">CASES / CLEAR ALIGNER</div><h1>Clear Aligner</h1><p class="muted">Treatment planning, production progress and refinement in one workspace.</p>
+ <div class="module-tabs"><button class="module-tab active" id="awPlanTab" onclick="openAlignerWorkspace('planning')">Treatment Plan</button><button class="module-tab" id="awProductionTab" onclick="openAlignerWorkspace('production')">Production</button><button class="module-tab" id="awRefinementTab" onclick="openAlignerWorkspace('refinement')">Refinement</button></div>
+ <section id="awPlanning" class="card"><h3>Treatment Plan</h3><p class="muted">Open the existing Clear Aligner Planning form. The planning fee is RM300, recorded separately from production.</p><div class="notice">This reuses the approved Treatment Plan form and its existing clinical workflow.</div><button class="btn primary" onclick="launchAlignerPlanning()">＋ Submit Treatment Plan</button></section>
+ <section id="awProduction" class="hidden">
+  <div class="card"><div class="batch-head"><div><h3 style="margin:0">Production Overview</h3><p class="muted" style="margin:5px 0 0">Sample case · BDL-2026-0108</p></div><span class="pill progress">In Production</span></div>
+   <div class="ref-patient-grid" style="margin:16px 0"><div class="detail"><small>Patient</small><b>Ahmad Bin Ali</b></div><div class="detail"><small>Patient ID</small><b>PT00123</b></div><div class="detail"><small>Planned trays</small><b>Upper 15 · Lower 20</b></div><div class="detail"><small>Total progress</small><b id="awProgressText">70%</b></div></div>
+   <div class="progress-track"><div id="awProgressFill" class="progress-fill" style="width:70%"></div></div><div class="batch-head" style="margin-top:8px"><small class="muted">14 / 20 trays completed in current production view</small><small class="muted">6 remaining</small></div>
+  </div>
+  <div class="card"><h3>Shipment Batches</h3><p class="muted">Payment can be made by batch. Production does not need to reach 100% before a payment can be accepted. Shipment is arranged when the relevant batch is ready.</p>
+   <div class="batch-card"><div class="batch-head"><div><b>Batch 1</b><div class="muted" style="font-size:12px;margin-top:4px">Upper 10 sets · Lower 10 sets</div></div><span class="pill ready">Ready for payment</span></div><div class="batch-head" style="margin-top:12px"><span class="muted">Invoice estimate</span><b>RM1,400 + courier (BTR)</b></div><button class="btn primary" style="margin-top:12px" onclick="openBatchPayment(1)">Payment · Batch 1</button></div>
+   <div class="batch-card"><div class="batch-head"><div><b>Batch 2</b><div class="muted" style="font-size:12px;margin-top:4px">Upper 5 sets · Lower 10 sets</div></div><span class="pill progress">In production</span></div><div class="batch-head" style="margin-top:12px"><span class="muted">Estimated production fee</span><b>RM1,000</b></div><button class="btn" style="margin-top:12px" onclick="openBatchPayment(2)">Payment · Batch 2</button></div>
+  </div>
+  <div class="card payment-panel" id="awPaymentPanel"><div class="batch-head"><div><h3 style="margin:0">Batch <span id="awPayBatchNo">1</span> · Pricing & Payment</h3><p class="muted" style="margin:5px 0 0">Invoice preview · Manual bank transfer</p></div><button class="btn" onclick="closeBatchPayment()">✕ Close</button></div>
+   <div class="ref-review-table-wrap"><table class="ref-review-table"><tbody><tr><th>Production charge</th><td id="awPayProduction">RM1,000</td></tr><tr><th>Accessories</th><td id="awPayAccessories">RM400 · first shipment only</td></tr><tr><th>Courier</th><td>Born to Receiver (BTR) · paid directly to courier</td></tr><tr><th>Invoice total payable to BDL</th><td id="awPayTotal">RM1,400</td></tr></tbody></table></div>
+   <div class="payment-summary"><div class="muted" style="font-size:12px">AMOUNT PAYABLE TO BDL</div><strong id="awPayAmount">RM1,400</strong></div>
+   <div class="notice">You may make payment even if the overall production is not yet 100% complete. This payment is recorded against the selected batch. Shipment is subject to batch readiness and staff verification.</div>
+   <div class="field"><label>Upload payment receipt</label><input type="file" accept="image/*,.pdf"></div><div class="field" style="margin-top:12px"><label>Payment reference (optional)</label><input id="awPayReference" placeholder="Bank transaction reference"></div><div class="actions"><span class="muted" style="font-size:12px">Staff will verify the transfer before marking it as received.</span><button class="btn primary" onclick="alert('Demo only: payment proof submitted for staff verification. No real payment has been recorded.')">Submit Payment Proof</button></div>
+  </div>
+ </section>
+ <section id="awRefinement" class="card hidden"><h3>Refinement</h3><p class="muted">Continue to the approved Refinement request workflow.</p><button class="btn primary" onclick="launchRefinement()">＋ Submit Refinement</button></section>
+</section>
+<section id="wizardView" class="hidden">
+ <div class="dash-head"><div><div class="eyebrow" id="wzEyebrow">NEW CASE</div><h1 style="margin:6px 0" id="wzTitle">Submit a case</h1><p class="muted" style="margin:0">3 quick steps — patient, case form, review.</p></div><button class="btn" onclick="showDashboard()">✕ Cancel</button></div>
+ <div class="wz-steps"><span id="wzS1" class="wz-step active"><b>1</b>Patient</span><span id="wzS2" class="wz-step"><b>2</b>Case form</span><span id="wzS3" class="wz-step"><b>3</b>Review &amp; submit</span></div>
+
+ <div id="wzP1" class="card">
+  <h3 style="margin-top:0">Patient</h3>
+  <div class="field pt-search"><label for="wzPt">Patient full name *</label><input id="wzPt" autocomplete="off" placeholder="Type to search your patients, or enter a new name" oninput="wzPtSearch()" onfocus="wzPtSearch()"><div id="wzPtList" class="pt-list hidden"></div></div>
+  <div id="wzPtChosen"></div>
+  <div class="grid" style="margin-top:14px"><div class="field"><label for="wzFile">Clinic file no. <span class="muted" style="font-weight:normal">(optional · not IC)</span></label><input id="wzFile" placeholder="Your clinic's own file number"></div><div class="field"><label>Doctor · Clinic</label><input class="readonly" readonly value="Dr A · ClinicA"></div></div>
+  <div class="actions"><span></span><button class="btn primary" onclick="wzGo(2)">Continue →</button></div>
+ </div>
+
+ <div id="wzP2" class="hidden">
+  <div class="card"><h3 style="margin-top:0">What are we making?</h3><div class="svc-pills" id="wzSvcPills"></div><div id="wzRedoNote"></div></div>
+  <div id="wzForms"></div>
+  <div class="card" id="wzFiles"><h3 style="margin-top:0">Scan / model &amp; return</h3><div id="wzSubMount"></div>
+   <div class="field" style="margin-top:18px"><label>Return to clinic by</label><div class="submission-choices"><label class="submission-choice"><input type="radio" name="wzDelivery" value="Courier" checked> <span><b>Courier</b><small>We ship to your clinic and email you the tracking number</small></span></label><label class="submission-choice"><input type="radio" name="wzDelivery" value="Self pickup"> <span><b>Self pickup</b><small>Your runner collects from the lab — we email when it's ready</small></span></label></div></div>
+  </div>
+  <div class="est-bar"><div><small>ESTIMATED FEE</small><b id="wzEst">RM 0.00</b><span id="wzEstNote"></span></div><div class="est-actions"><button class="btn" onclick="wzGo(1)">← Back</button><button class="btn primary" onclick="wzGo(3)">Review →</button></div></div>
+ </div>
+
+ <div id="wzP3" class="hidden"></div>
+ <div id="wzDone" class="hidden"></div>
+</section>
+<section id="caseDetailView" class="hidden"><div id="doctorCaseDetail"></div></section>
+<section id="docBillingView" class="hidden"><div id="docBilling"></div></section>
+<section id="blockedView" class="hidden"><div id="blockedBox"></div></section>
+<section id="findUsView" class="hidden">
+ <div class="eyebrow">FIND US</div><h1 style="margin:6px 0">Connect your scanner to Bobby Dental Lab</h1><p class="muted">Do this once. After that, every scan you send from your scanner cloud goes straight to the lab — no WhatsApp needed.</p>
+ <div class="email-bar"><div><small>LAB EMAIL (USE FOR ALL PLATFORMS)</small><b style="font-size:18px">[LAB EMAIL] · Bobby Dental Lab</b></div><button class="btn primary" style="margin-left:auto" onclick="alert('Demo: email copied')">Copy email</button></div>
+ <div class="find-grid" style="margin-top:16px">
+  <div class="find-card"><div class="dash-head"><h3>Medit</h3><span class="muted" style="font-size:12px">Medit Link</span></div><div class="find-step"><b class="n">1</b><span>Tap the button below — the lab will send a partner invitation to your Medit Link email.</span></div><div class="find-step"><b class="n">2</b><span>Open the invitation email and accept it.</span></div><button class="btn primary" style="margin-top:auto" onclick="alert('Demo: invitation request sent to BDL')">Request Medit invitation</button></div>
+  <div class="find-card"><div class="dash-head"><h3>Panda</h3><span class="muted" style="font-size:12px">Freqty Cloud</span></div><div class="find-step"><b class="n">1</b><span>Log in to your Panda cloud account.</span></div><div class="find-step"><b class="n">2</b><span>Go to <b>Devices</b> → <b>Data Transfer</b>.</span></div><div class="find-step"><b class="n">3</b><span>Paste the lab email above and press <b>+</b>.</span></div><a class="btn" style="margin-top:auto;text-align:center;text-decoration:none;color:inherit" href="https://en.freqtek.com/" target="_blank" rel="noopener">Open Freqty Cloud</a></div>
+  <div class="find-card"><div class="dash-head"><h3>Runyes</h3><span class="muted" style="font-size:12px">Runyes Cloud</span></div><div class="find-step"><b class="n">1</b><span>Log in to oralscandata.com (clinic admin account).</span></div><div class="find-step"><b class="n">2</b><span>Open <b>Partners</b> and search "Bobby Dental Lab" or the lab email.</span></div><div class="find-step"><b class="n">3</b><span>Press <b>Request Partnership</b>. The lab will accept.</span></div><a class="btn" style="margin-top:auto;text-align:center;text-decoration:none;color:inherit" href="https://www.oralscandata.com/" target="_blank" rel="noopener">Open Runyes Cloud</a></div>
+  <div class="find-card"><div class="dash-head"><h3>Other scanners</h3><span class="muted" style="font-size:12px">WhatsApp</span></div><div class="find-step"><b class="n">1</b><span>Submit the case in this portal first to get the Case Code.</span></div><div class="find-step"><b class="n">2</b><span>WhatsApp the STL files to BDL and include the <b>Case Code</b>.</span></div><a class="btn" style="margin-top:auto;text-align:center;text-decoration:none;color:inherit" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp BDL · [WHATSAPP NO]</a></div>
+ </div>
+ <p class="muted" style="font-size:12px;margin-top:14px">Lab location: [LAB ADDRESS] · Basement, PROSmile Kuantan</p>
+</section>
+</div></div></main></div>
+
+<!-- ===================== STAFF PORTAL (V32) ===================== -->
+<div class="app hidden" id="staffApp"><aside class="side"><div class="brand brand-logo"><img src="assets/bdl-logo-dark.png" alt="Bobby Dental Lab"></div><div class="identity"><b>Hafiz</b><small>Staff · Designer</small></div>
+<button class="nav" id="stNav-home" onclick="staffShow('home')">⌂ <span>My Work</span></button>
+<button class="nav" id="stNav-board" onclick="staffShow('board')">▦ <span>Work Board</span></button>
+<button class="nav" id="stNav-aligner" onclick="staffShow('aligner')">◎ <span>Clear Aligner</span></button>
+<button class="nav" id="stNav-stock" onclick="staffShow('stock')">▣ <span>Stock</span><span class="nav-badge" id="stStockBadge"></span></button>
+<button class="nav" id="stNav-pay" onclick="staffShow('pay')">▤ <span>Payments</span><span class="nav-badge" id="stPayBadge"></span></button>
+<button class="nav" id="stNav-msgs" onclick="staffShow('msgs')">✉ <span>Messages</span><span class="nav-badge" id="stMsgBadge"></span></button>
+<button class="nav" id="stNav-updates" onclick="staffShow('updates')">✦ <span>Updates</span><span class="nav-badge" id="stUpdBadge"></span></button>
+<button class="nav" id="stNav-settings" onclick="staffShow('settings')">⚙ <span>Board Settings</span></button>
+<div class="side-note"><b>Telegram · group “BDL Lab”</b>New case · doctor message · receipt uploaded · late case</div>
+</aside><main class="main"><div class="top"><b id="stTop">STAFF PORTAL</b></div><div class="content" id="staffContent"></div></main></div>
+
+<!-- ===================== OWNER PORTAL (V32) ===================== -->
+<div class="app hidden" id="ownerApp"><aside class="side"><div class="brand brand-logo"><img src="assets/bdl-logo-dark.png" alt="Bobby Dental Lab"></div><div class="identity"><b>Dr Bobby</b><small>Owner</small></div>
+<button class="nav" id="owNav-dash" onclick="ownerShow('dash')">⌂ <span>Dashboard</span></button>
+<button class="nav" id="owNav-billing" onclick="ownerShow('billing')">▤ <span>Billing &amp; Invoices</span></button>
+<button class="nav" id="owNav-credit" onclick="ownerShow('credit')">⛨ <span>Credit Control</span></button>
+<button class="nav" id="owNav-intake" onclick="ownerShow('intake')">⏻ <span>Lab Intake</span></button>
+<button class="nav" id="owNav-updates" onclick="ownerShow('updates')">✦ <span>Updates / Announce</span></button>
+<button class="nav" id="owNav-stock" onclick="ownerShow('stock')">▣ <span>Stock &amp; PO</span><span class="nav-badge" id="owStockBadge"></span></button>
+<button class="nav" id="owNav-access" onclick="ownerShow('access')">☺ <span>Doctors &amp; Staff</span></button>
+<button class="nav" id="owNav-commission" onclick="ownerShow('commission')">％ <span>Commission</span></button>
+<button class="nav" id="owNav-settings" onclick="ownerShow('settings')">⚙ <span>Settings · Price List</span></button>
+<button class="nav" onclick="setRole('staff')">▦ <span>Open Work Board</span></button>
+<div class="side-note"><b>Telegram · private chat with bot</b>Doctor put on hold · stuck case · daily summary</div>
+</aside><main class="main"><div class="top"><b id="owTop">OWNER PORTAL</b></div><div class="content" id="ownerContent"></div></main></div>
+
+<div id="v32Modal" class="v-modal" onclick="if(event.target===this)closeModal()"><div class="v-modal-card" id="v32ModalCard"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="role-switch" role="group" aria-label="Preview portal"><span>Preview as</span><button id="roleDoctor" class="active" onclick="setRole('doctor')">Doctor</button><button id="roleStaff" onclick="setRole('staff')">Staff</button><button id="roleOwner" onclick="setRole('owner')">Owner</button></div>
+
+<div id="alignerPricingDemo" style="display:none;position:fixed;inset:0;background:#10182888;z-index:5000;overflow:auto;padding:24px">
+ <div style="max-width:1050px;margin:20px auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 70px #0004">
+  <div style="display:flex;justify-content:space-between;gap:15px;align-items:flex-start"><div><div class="eyebrow">CASE DETAILS / CLEAR ALIGNER</div><h1 style="margin:4px 0">Aligner Pricing & Fulfilment</h1><p class="muted">Interactive workflow preview · Demo case BDL-2026-0108</p></div><button class="btn" onclick="closeAlignerPricing()">✕ Close</button></div>
+  <div class="ref-patient-grid" style="margin:16px 0">
+   <div class="detail"><small>Patient</small><b>Ahmad Bin Ali</b></div><div class="detail"><small>Patient ID</small><b>PT00123</b></div><div class="detail"><small>Original Case</small><b>BDL-2026-0108</b></div><div class="detail"><small>Jaw involved</small><b>Upper 15 · Lower 20 trays</b></div>
+  </div>
+  <div class="toggle" style="margin:18px 0"><button id="apTabPlanning" class="active" onclick="apTab('planning')">1. Planning</button><button id="apTabProduction" onclick="apTab('production')">2. Production</button><button id="apTabShipment" onclick="apTab('shipment')">3. Shipment & Payment</button></div>
+  <section id="apPlanning">
+   <div class="card"><h3>Planning Fee</h3><p class="muted">Charged when the planning case is accepted. Separate from production and shipment charges.</p><div class="case-table"><div class="case-row case-header"><span>Item</span><span>Basis</span><span>Fee</span></div><div class="case-row"><b>Clear Aligner Planning</b><span>Fixed fee</span><b>RM300</b></div></div><div class="actions"><span class="pill ready">Planning fee · RM300</span><button class="btn primary" onclick="apTab('production')">Continue to Production →</button></div></div>
+  </section>
+  <section id="apProduction" class="hidden">
+   <div class="card"><h3>Production Fee Calculation</h3><p class="muted">Production fee is based on total planned trays (Upper + Lower), in RM500 blocks of 1–10 trays.</p>
+    <div class="grid"><div class="field"><label>Upper trays</label><input id="apUpper" type="number" min="0" value="15" oninput="apCalc()"></div><div class="field"><label>Lower trays</label><input id="apLower" type="number" min="0" value="20" oninput="apCalc()"></div></div>
+    <div class="ref-review-table-wrap"><table class="ref-review-table"><tbody><tr><th>Upper trays</th><td id="apUpperOut">15</td></tr><tr><th>Lower trays</th><td id="apLowerOut">20</td></tr><tr><th>Total trays</th><td id="apTotal">35</td></tr><tr><th>Production tier</th><td id="apTier">4 × RM500</td></tr><tr><th>Estimated production fee</th><td id="apProductionFee">RM2,000</td></tr></tbody></table></div>
+    <div class="notice">Production starts only after the doctor gives clearance. The planning fee (RM300) is separate and is not deducted from the production fee.</div>
+    <div class="actions"><button class="btn" onclick="apTab('planning')">← Planning</button><button class="btn primary" onclick="apTab('shipment')">View Shipment Plan →</button></div>
+   </div>
+  </section>
+  <section id="apShipment" class="hidden">
+   <div class="card"><h3>Create Shipment</h3><p class="muted">Select the trays included in this shipment. The production charge is rounded up to the next 10-tray block (RM500 per block), even when the final block contains fewer than 10 trays.</p>
+    <div class="grid"><div class="field"><label>Upper trays in this shipment</label><input id="apShipUpper" type="number" min="0" value="10" oninput="apShipCalc()"></div><div class="field"><label>Lower trays in this shipment</label><input id="apShipLower" type="number" min="0" value="10" oninput="apShipCalc()"></div></div>
+    <div class="ref-review-table-wrap"><table class="ref-review-table"><tbody><tr><th>Total trays in shipment</th><td id="apShipTotal">20</td></tr><tr><th>Production fee</th><td id="apShipProduction">RM1,000</td></tr><tr><th>Accessories</th><td id="apAccessories">RM400 (first shipment · 2 jaws)</td></tr><tr><th>Courier</th><td>Born to Receiver (BTR)</td></tr><tr><th>Estimated amount payable to BDL</th><td id="apShipTotalFee">RM1,400 + courier (BTR)</td></tr></tbody></table></div>
+    <label class="check" style="margin:12px 0"><input id="apFirstShipment" type="checkbox" checked onchange="apShipCalc()"> First shipment (apply accessories charge RM200 per jaw)</label>
+    <div class="notice">BTR courier charges are paid by the receiver to the courier. BDL does not include a fixed courier amount in this invoice.</div>
+    <h3 style="margin-top:22px">Redo / Replacement (if applicable)</h3>
+    <label class="check"><input type="checkbox" id="apRedo" onchange="apRedoToggle()"> This shipment is a redo / replacement</label>
+    <div id="apRedoFields" class="hidden" style="margin-top:12px">
+      <div class="field"><label>Reason for redo</label><textarea id="apRedoReason" placeholder="Describe the issue and affected sets"></textarea></div>
+      <label class="check"><input type="checkbox" id="apStaffVerified" onchange="apShipCalc()"> Staff has verified that the error was caused by BDL</label>
+      <div class="notice">Only after staff verification will production be free and BDL bear the courier cost. Until verified, normal charges remain applicable.</div>
+    </div>
+    <div class="actions"><button class="btn" onclick="apTab('production')">← Production</button><button class="btn primary" onclick="apShipCalc();alert('Demo only: shipment summary calculated. Payment verification and post-out actions are represented for workflow review.')">Preview Shipment Invoice</button></div>
+   </div>
+  </section>
+  <div class="muted" style="font-size:11px;margin-top:14px">Prototype only. Prices and rules are configurable placeholders for review; no real invoice or payment is created.</div>
+ </div>
+</div>
+<script src="js/ui/01-aligner-pricing-demo.js"></script>
+<script src="js/ui/02-v30-core-forms.js"></script>
+<script src="js/ui/03-v30-navigation.js"></script>
+<script src="js/ui/04-v30-aligner-demo.js"></script>
+<script src="js/ui/05-v32-doctor-staff-owner-merged.js"></script>
+<script src="js/ui/06-v33-doctor-portal-refinements.js"></script>
+<script src="js/ui/07-v34-billing-payment-bank-details.js"></script>
+<script src="js/ui/08-v35-billing-select-all-box.js"></script>
+<script src="js/ui/09-v36-receipts-storage-lab-ledger.js"></script>
+<script src="js/ui/10-v37-short-invoice-numbers-remarks.js"></script>
+<script src="js/ui/11-v38-updates-announcements-doctor-settings.js"></script>
+<script src="js/ui/12-v39-owner-only-payments-account.js"></script>
+<script src="js/ui/13-v40-aligner-production-train-navigation.js"></script>
+<script src="js/ui/14-v41-one-train-per-set.js"></script>
+<script src="js/ui/15-v42-view-play-with-the.js"></script>
+<script src="js/ui/16-v43-clear-aligner-complete-bulk.js"></script>
+<script src="js/ui/17-v44-jaw-first-tray-ticks.js"></script>
+<script src="js/ui/18-v45-owner-verify-reminder-clear.js"></script>
+<script src="js/ui/19-v46-doctor-clear-aligner-view.js"></script>
+<script src="js/ui/20-v47-clear-aligner-inside-my.js"></script>
+<script src="js/ui/21-v48-full-width-aligner-rows.js"></script>
+<script src="js/ui/22-v49-doctor-design-approval-messages.js"></script>
+<script src="js/ui/23-v50-job-ticket-with-taken.js"></script>
+<script src="js/ui/24-v51-versioned-price-list-live.js"></script>
+<script src="js/ui/25-v53a-doctor-side-estimate-urgent.js"></script>
+<script src="js/ui/26-v53b-integrated-staff-portal-clinic.js"></script>
+<script src="js/ui/27-v53c-owner-settings-turnaround-urgent.js"></script>
+<script src="js/ui/28-v54-submission-wizard-rework-submission.js"></script>
+<script src="js/ui/29-v55-phone-first-fixes-in.js"></script>
+<script src="js/ui/30-v56-clear-aligner-sidebar-doctor.js"></script>
+<script src="js/ui/31-v57-doctor-menus-fixed-separate.js"></script>
+<script src="js/ui/32-v58-shopee-friendly-buying-list.js"></script>
+<script src="js/ui/33-v59-stock-clinic-lab-inventory.js"></script>
+<script src="js/ui/34-v60-fixed-turnaround-by-material.js"></script>
+<script src="js/ui/35-v61-fixed-split-crown-bridge.js"></script>
+<script src="js/ui/36-v62-mockup-pill-next-to.js"></script>
+<script src="js/ui/37-v63-one-5-coach-train.js"></script>
+<script src="js/ui/38-v64-doctor-settings-my-profile.js"></script>
+<script src="js/ui/39-v65-how-to-portal-manual.js"></script>
+<script src="js/ui/40-v66-production-sops-in-how.js"></script>
+<script src="js/ui/41-v67-print-pc-clock-in.js"></script>
+<script src="js/ui/42-v68-staff-shipments-to-pack.js"></script>
+<script src="js/ui/43-v69-doctor-spec-freeze-payor.js"></script>
+<script src="js/app/config.js"></script>
+<script src="js/app/api.js"></script>
+<script src="js/app/gate.js"></script>
+<script src="js/app/register.js"></script>
+<script src="js/app/store.js"></script>
+<script src="js/app/upload.js"></script>
+<script src="js/app/submit.js"></script>
+<script src="js/app/boot.js"></script>
+
+</body></html>
