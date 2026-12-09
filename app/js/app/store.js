@@ -41,8 +41,8 @@ function bdlFill(me, cases) {
   if (s.CREDIT_DAYS) CREDIT.maxDays = Number(s.CREDIT_DAYS);
   if (s.CREDIT_LIMIT_CLINIC) CLINIC_LIMIT = Number(s.CREDIT_LIMIT_CLINIC);
 
-  // Real bank details not given yet: never show the mockup's sample account to doctors.
-  Object.assign(BANK, { name: 'Bank details', acc: 'ask the lab', holder: 'Bobby Dental Lab' });
+  // Lab bank account comes from the Sheet tab Settings (never the mockup's sample).
+  Object.assign(BANK, { name: s.BANK_NAME || 'Bank details', acc: s.BANK_ACC || 'ask the lab', holder: s.BANK_HOLDER || 'Bobby Dental Lab' });
 
   cases.forEach(c => CASES.push(bdlUiCase(c, name)));
 
