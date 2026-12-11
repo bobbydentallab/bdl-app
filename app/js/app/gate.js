@@ -16,8 +16,29 @@ const bdlGate = {
     this.show('<h2>Something went wrong</h2><div class="err">' + esc(msg) + '</div><div class="gate-actions"><button class="btn" onclick="BDL.signOut()">Sign out</button><button class="btn primary" onclick="bdlBoot()">Try again</button></div>');
   },
 
+  // Step 1: who are you? (decides which Google account to use and what the first login asks)
   signIn() {
-    this.show('<div class="eyebrow">BDL LAB PORTAL</div><h2>Sign in</h2><p class="muted">Use your own Google (Gmail) account. Doctors, clinic staff and lab staff all sign in here.</p><div class="gbtn" id="gBtn"><div class="spin"></div></div><p class="muted" style="font-size:12px;text-align:center">You stay signed in on this device for 30 days.</p>');
+    const card = (k, title, sub) => `<button class="clinic-opt" onclick="bdlGate.pickRole('${k}')"><b>${title}</b><small>${sub}</small></button>`;
+    this.show(`<div class="eyebrow">BDL LAB PORTAL</div><h2>Welcome! Who are you?</h2><p class="muted">Choose one. It tells you which Google account to sign in with.</p>
+      ${card('doctor', '🦷 Doctor', 'I submit cases. My clinic pays the lab.')}
+      ${card('doctorOwner', '🦷 Doctor + clinic owner', 'I submit cases and handle my clinic’s payments myself.')}
+      ${card('admin', '🧾 Clinic admin', 'I handle the clinic’s invoices and payments. I am not a doctor.')}
+      ${card('staff', '🛠 BDL staff', 'I work at Bobby Dental Lab.')}`);
+  },
+  pickRole(role) {
+    localStorage.setItem('bdl.role', role);
+    const tip = {
+      doctor: 'Sign in with <b>your own personal Gmail</b> — the one you use every day. Your cases follow you even if you change clinic.',
+      doctorOwner: 'Sign in with <b>your own personal Gmail</b>. You will register your clinic next (company name + SSM no).',
+      admin: 'Sign in with <b>the clinic’s Gmail</b> — the email invoices should go to (e.g. klinikanda@gmail.com). If the admin changes, the next person uses the same account.',
+      staff: 'Sign in with <b>your own Gmail</b> that Dr Bobby registered for you.'
+    }[role];
+    const name = { doctor: 'Doctor', doctorOwner: 'Doctor + clinic owner', admin: 'Clinic admin', staff: 'BDL staff' }[role];
+    this.show(`<div class="eyebrow">BDL LAB PORTAL · ${name.toUpperCase()}</div><h2>Sign in</h2>
+      <div class="notice" style="margin-top:8px">${tip}</div>
+      <div class="gbtn" id="gBtn"><div class="spin"></div></div>
+      <p class="muted" style="font-size:12px;text-align:center">Wrong account showing? Tap the small ⌄ on the button to choose another one.<br>You stay signed in on this device for 30 days.</p>
+      <div class="gate-actions"><button class="btn" onclick="bdlGate.signIn()">← Change</button><span></span></div>`);
     bdlWhenGoogle(() => {
       google.accounts.id.initialize({ client_id: BDL_CONFIG.GOOGLE_CLIENT_ID, callback: r => bdlGate.gotGoogle(r.credential) });
       document.getElementById('gBtn').innerHTML = '';

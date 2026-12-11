@@ -4,7 +4,12 @@ async function bdlBoot() {
   bdlGate.loading('Loading your portal…');
   try {
     BDL.me = await BDL.api('me');
-    if (!BDL.me.registered) return bdlRegister(BDL.me);
+    const role = localStorage.getItem('bdl.role') || 'doctor', roles = BDL.me.roles || [];
+    if (!BDL.me.registered) {                                  // not a doctor (yet)
+      if (role === 'staff' || (roles.indexOf('staff') >= 0 && role !== 'admin')) return bdlStaffHome();
+      if (role === 'admin' || roles.indexOf('clinicAdmin') >= 0) return roles.indexOf('clinicAdmin') >= 0 ? bdlAdminHome() : bdlAdminRegister();
+      return bdlRegister(BDL.me, role);
+    }
     await bdlLoad();
     bdlGate.hide();
     if (tncPending(CURRENT_DOCTOR).length) tncGate(!Object.keys(TNC_ACC[CURRENT_DOCTOR] || {}).length);
@@ -21,6 +26,9 @@ async function bdlLoad() {
   showDashboard();
   bdlSideExtras();
 }
+
+const _bdlShowDash = showDashboard;
+showDashboard = function () { _bdlShowDash(); bdlJoinBanner(); };
 
 // Sign-out button at the bottom of the menu.
 function bdlSideExtras() {
