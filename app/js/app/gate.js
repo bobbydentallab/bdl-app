@@ -23,13 +23,14 @@ const bdlGate = {
       ${card('doctor', '🦷 Doctor', 'I submit cases. My clinic pays the lab.')}
       ${card('doctorOwner', '🦷 Doctor + clinic owner', 'I submit cases and handle my clinic’s payments myself.')}
       ${card('admin', '🧾 Clinic admin', 'I handle the clinic’s invoices and payments. I am not a doctor.')}
-      ${card('staff', '🛠 BDL staff', 'I work at Bobby Dental Lab.')}`);
+      ${card('staff', '🛠 BDL staff', 'I work at Bobby Dental Lab.')}
+      <div class="notice" style="margin-top:10px;font-size:13px"><b>Doctors: your clinic must be registered first.</b> One person does it once — either the clinic owner (<b>Doctor + clinic owner</b>) or the <b>Clinic admin</b>. After that, every doctor of the clinic chooses <b>Doctor</b> and picks the clinic from the list.</div>`);
   },
   pickRole(role) {
     localStorage.setItem('bdl.role', role);
     const tip = {
-      doctor: 'Sign in with <b>your own personal Gmail</b> — the one you use every day. Your cases follow you even if you change clinic.',
-      doctorOwner: 'Sign in with <b>your own personal Gmail</b>. You will register your clinic next (company name + SSM no).',
+      doctor: 'Sign in with <b>your own personal Gmail</b> — the one you use every day. Your cases follow you even if you change clinic.<br><br>Can’t find your clinic in the list later? Ask your clinic owner or clinic admin to register it first.',
+      doctorOwner: 'Sign in with <b>your own personal Gmail</b>. You will register your clinic next (company name + SSM no).<br><br>Tip: put <b>the clinic’s Gmail</b> as Billing email. Your clinic admin can then sign in with it as <b>Clinic admin</b> — no need to register the clinic again.',
       admin: 'Sign in with <b>the clinic’s Gmail</b> — the email invoices should go to (e.g. klinikanda@gmail.com). If the admin changes, the next person uses the same account.',
       staff: 'Sign in with <b>your own Gmail</b> that Dr Bobby registered for you.'
     }[role];
