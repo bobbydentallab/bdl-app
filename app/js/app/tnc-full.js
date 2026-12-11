@@ -87,6 +87,49 @@ const BDL_TNC_FULL = {
   ]
 };
 
+// Short summary shown first (full sentences). Full wording is under "Read the full terms".
+const BDL_TNC_SUM = {
+  gen: ['Send every case through this portal. WhatsApp or phone instructions are not part of the case.',
+        'Send complete records (scan, bite, shade, photos). Missing records restart the turnaround.',
+        'We count working days. The lab is closed on Fridays and public holidays.',
+        'Urgent date: {urgent} is charged only if we deliver by your date.',
+        'Reply to updates within 7 days. After 3 weekly reminders, new cases are blocked.',
+        'If a section changes, you accept it again before your next case.'],
+  pay: ['Invoices go to your clinic and are due in 30 days.',
+        'Clear aligner batches are paid before they ship.',
+        'New cases are held if you owe more than RM1,000 or an invoice is over 30 days.',
+        'Pay in full to {bank} and upload the receipt in the portal.',
+        'If you pay extra: keep it as credit, get a refund in 7 days, or give it to the technician.'],
+  fix: ['Choose "Show me the design first" or "Proceed with lab standard".',
+        'No reply to a design in 48 hours: we proceed, and design disputes are not covered.',
+        'No shade photo: shade disputes are not covered.',
+        'Digital scan cases need a printed sectional model (RM10).',
+        'Free remake only for a lab fault (fit, margin, contact).'],
+  rem: ['Every denture case needs a bite record.',
+        'Printed dentures come with a try-in (RM20 per arch). We finish only after you confirm it.',
+        'Changes after try-in approval are charged.',
+        'Digital scan cases need a full-jaw model (RM15).',
+        'Repairs are charged, unless the break is a lab defect.'],
+  ret: ['Made on the model or scan you send. Teeth that moved since are not a lab fault.',
+        'Hawley add-ons (colour, glitter, text, character): two at most.',
+        'Night guard thickness (2 or 3 mm) must be chosen.',
+        'Lost or broken retainers are a new case.'],
+  ali: ['Treatment plan RM300. Production starts only after you approve it.',
+        'Batches of up to 10 sets per jaw, RM500 per jaw, paid before shipping. First batch +RM200 per jaw accessories.',
+        'Wear tracker is required. We remind you about the next batch at 70 days (about set 7).',
+        'Unused sets in a paid batch are not refunded.',
+        'Check every item within 3 days. Tray refabrication is RM80 per tray.',
+        'Refinement: new plan RM300, paid before planning.'],
+  del: ['Courier is charged at actual cost per shipment. Self collection is free. PROSmile is free.',
+        'Cases ready within 24 hours can go in one shipment. No reply in 24 hours: we ship what is ready.',
+        'Mark the case Received when it arrives.',
+        'Ask for a remake within 14 days, with photos. A lab fault is remade free once.',
+        'Uncollected cases may be discarded after 30 days.'],
+  pdpa: ['Patient name, last 4 IC digits, photos and scans are used only to make and track the case.',
+        'They are not shared outside the lab, except partner labs that make part of the case.',
+        'You confirm the patient agreed to share these records with the lab.']
+};
+
 function bdlTncFill(t) {
   const bank = (typeof BANK !== 'undefined' && BANK.acc) ? `${BANK.name} ${BANK.acc} (${BANK.holder})` : 'the lab bank account';
   const urgent = typeof URGENCY_FEE !== 'undefined' ? 'RM' + URGENCY_FEE : 'RM50';
@@ -106,7 +149,8 @@ tncDraw = function () {
     const s = TNC[i]; if (!s) return;
     const body = el.querySelector('.tnc-body'); if (!body) return;
     const p = body.querySelector(':scope > p');
-    if (p) p.outerHTML = '<ul class="tnc-sum">' + tncText(s).split(/\s·\s/).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+    const sum = BDL_TNC_SUM[s.id] ? BDL_TNC_SUM[s.id].map(bdlTncFill) : tncText(s).split(/\s·\s/).map(esc);
+    if (p) p.outerHTML = '<ul class="tnc-sum">' + sum.map(x => `<li>${x}</li>`).join('') + '</ul>';
     const a = body.querySelector('a.linkbtn');
     if (a) a.outerHTML = BDL_TNC_FULL[s.id]
       ? `<details class="tnc-more"><summary>Read the full terms</summary>${bdlTncList(BDL_TNC_FULL[s.id])}</details>` : '';
