@@ -41,7 +41,9 @@ const BDL_TNC_FULL = {
     'A free remake applies only to a fault in the lab\'s work (fit, margin, contact) reported within the window in Delivery & remakes. Remakes caused by new preparations, changed occlusion or a new scan are charged.'
   ],
   rem: [
-    'Every denture case needs a bite record. Without one, the lab will ask before starting.',
+    'Every denture case needs a bite record. The doctor is responsible for giving the most accurate bite record possible.',
+    'The lab may question a bite record or jaw scan that is not workable enough, and decide with the doctor whether to proceed. The turnaround starts again once a workable record arrives.',
+    'For dentures made digitally, the doctor may ask the lab first, or follow the lab\'s video guide, so the records suit the digital flow.',
     'Printed dentures include a **try-in piece** (RM20 per arch, from the price list). Final fabrication starts only after the doctor confirms the try-in in the portal.',
     'Adjustments after try-in approval, or changes to tooth set-up after approval, are charged as a new try-in or remake.',
     'Cases sent by digital scan need a printed model: **full-jaw model RM15**.',
@@ -107,7 +109,9 @@ const BDL_TNC_SUM = {
         'No shade photo: shade disputes are not covered.',
         'Digital scan cases need a printed model: sectional RM10 or full arch RM15.',
         'Free remake only for a lab fault (fit, margin, contact).'],
-  rem: ['Every denture case needs a bite record.',
+  rem: ['The doctor is responsible for the most accurate bite record possible.',
+        'If a bite record or jaw scan is not workable, the lab may ask before deciding to proceed.',
+        'Digital denture? Ask the lab first, or follow our video guide, so the flow is smooth.',
         'Printed dentures come with a try-in (RM20 per arch). We finish only after you confirm it.',
         'Changes after try-in approval are charged.',
         'Digital scan cases need a full-jaw model (RM15).',
