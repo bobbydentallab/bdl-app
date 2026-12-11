@@ -17,16 +17,18 @@ const BDL_TNC_FULL = {
     'Final clinical responsibility for diagnosis, design approval and fitting stays with the treating doctor.'
   ],
   pay: [
+    'Invoices are issued to the **payor**: your clinic, or yourself, based on the billing email registered. When billed to the clinic, the doctor gets a copy.',
     '**Non-aligner cases** are shipped first. Each invoice is due within **30 days** of its issue date.',
     '**Clear aligner batches** are paid **before** each batch ships.',
-    'Credit limit: new cases are put on hold when the outstanding balance is above **RM1,000**, or any invoice is unpaid for more than **30 days**. They resume once payment is verified.',
+    ['**Suspension of new case submission** when any of these is met:', [
+      'Unpaid balance of the doctor is above **RM1,000** (doctor quota).',
+      'Unpaid balance of the clinic is above **RM3,000** (clinic quota).',
+      'Any invoice is unpaid for more than **30 days**.']],
+    'Submission opens again once payment is verified.',
     'Pay by bank transfer to {bank}. Put the **invoice number(s)** in the transfer remark and upload the receipt in the portal.',
     'One receipt can pay several invoices, but each invoice must be paid **in full**. Partial payment of an invoice is not accepted.',
-    'If a receipt is **less** than the invoices selected, the doctor chooses which invoices it pays in full. Any remainder is held as credit until the balance is topped up.',
-    ['If a receipt is **more** than the invoices selected, the doctor chooses one:', [
-      '**Credit note**: the extra is kept as credit and deducted automatically from the next invoice.',
-      '**Refund**: the extra is returned within **7 days**.',
-      '**Thank-you for the technician**: the extra goes in full to the technician who made the case, paid with their monthly pay.']],
+    'If a payment is less than the invoice, the invoice stays unpaid until the balance is paid.',
+    'If you pay more than the invoice by mistake, the extra is refunded to you within **7–14 working days**.',
     'A payment counts as paid only after the lab verifies it against the bank statement.'
   ],
   fix: [
@@ -95,11 +97,11 @@ const BDL_TNC_SUM = {
         'Urgent date: {urgent} is charged only if we deliver by your date.',
         'Some updates need your decision (design approval, try-in, shipping). We remind you in the portal until you reply.',
         'If the T&C change, you get a notice in this portal. Accept the changes to continue.'],
-  pay: ['Invoices go to your clinic and are due in 30 days.',
-        'Clear aligner batches are paid before they ship.',
-        'New cases are held if you owe more than RM1,000 or an invoice is over 30 days.',
-        'Pay in full to {bank} and upload the receipt in the portal.',
-        'If you pay extra: keep it as credit, get a refund in 7 days, or give it to the technician.'],
+  pay: ['Invoices go to your payor: your clinic, or yourself, based on the billing email registered.',
+        'Invoices are due in 30 days. Clear aligner batches are paid before they ship.',
+        'New case submission is suspended if: unpaid above RM1,000 (per doctor), above RM3,000 (per clinic), or an invoice is over 30 days.',
+        'Pay each invoice in full to {bank} and upload the receipt in the portal.',
+        'Paid more by mistake? The extra is refunded within 7–14 working days.'],
   fix: ['Choose "Show me the design first" or "Proceed with lab standard".',
         'No reply to a design in 48 hours: we proceed, and design disputes are not covered.',
         'No shade photo: shade disputes are not covered.',
