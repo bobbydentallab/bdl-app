@@ -114,7 +114,7 @@
   <h3 style="margin-top:0">Patient</h3>
   <div class="field pt-search"><label for="wzPt">Patient full name *</label><input id="wzPt" autocomplete="off" placeholder="Type to search your patients, or enter a new name" oninput="wzPtSearch()" onfocus="wzPtSearch()"><div id="wzPtList" class="pt-list hidden"></div></div>
   <div id="wzPtChosen"></div>
-  <div class="grid" style="margin-top:14px"><div class="field"><label for="wzFile">Clinic file no. <span class="muted" style="font-weight:normal">(optional · not IC)</span></label><input id="wzFile" placeholder="Your clinic's own file number"></div><div class="field"><label>Doctor · Clinic</label><input id="wzDrClinic" class="readonly" readonly value=""></div></div>
+  <div class="grid" style="margin-top:14px"><div class="field"><label for="wzFile">Clinic file no. <span class="muted" style="font-weight:normal">(optional · not IC)</span></label><input id="wzFile" placeholder="Your clinic's own file number"></div><div class="field"><label>Doctor · Clinic</label><div id="wzDrClinic" class="bdl-drcl"></div></div></div>
   <div class="actions"><span></span><button class="btn primary" onclick="wzGo(2)">Continue →</button></div>
  </div>
 
@@ -267,6 +267,7 @@
 <script src="js/app/submit.js"></script>
 <script src="js/app/tnc-full.js"></script>
 <script src="js/app/lab.js"></script>
+<script src="js/app/sidebar.js"></script>
 <script src="js/app/boot.js"></script>
 
 </body></html>

@@ -72,4 +72,4 @@ tncGate = function (first, after) {
 // "Doctor · Clinic" on the new-case form: the signed-in doctor and the clinic picked at the top.
 function bdlDrClinic() { return (CURRENT_DOCTOR || '') + ' · ' + (DR_ACTIVE_CLINIC || ''); }
 const _bdlWzStartDc = wzStart;
-wzStart = function () { const r = _bdlWzStartDc.apply(this, arguments); const el = document.getElementById('wzDrClinic'); if (el) el.value = bdlDrClinic(); return r; };
+wzStart = function () { const r = _bdlWzStartDc.apply(this, arguments); const el = document.getElementById('wzDrClinic'); if (el) el.innerHTML = '<b>' + esc(CURRENT_DOCTOR || '') + '</b><span>' + esc(DR_ACTIVE_CLINIC || '') + '</span>'; return r; };
