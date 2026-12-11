@@ -90,10 +90,13 @@ const BDL_TNC_FULL = {
     'The lab repairs **conventional acrylic dentures**, for example: broken or cracked base, reattach a tooth, add a tooth, add a clasp, add mesh (reinforcement), reline and rebase.',
     'Send the denture **cleaned and disinfected**, in a sealed bag. Adding a tooth or clasp, and relines, also need an impression or scan with the denture in place.',
     'Fill in the repair form: what broke and what to add. When adding a tooth, give the shade and mould.',
-    'Each repair item is charged at the price list. One case may have several items.',
+    ['Repair fees (from the price list):', [
+      '**Standard repair fee RM50** (crack or fracture). It applies to every repair except reline and rebase.',
+      'Added to the standard fee, per unit: add tooth **RM12** per tooth, reattach existing tooth **RM10** per tooth, add clasp **RM25** per clasp, add mesh **RM25** per jaw (maximum 1 mesh per jaw). Example: add 1 tooth = RM50 + RM12 = RM62.',
+      'Special service, fixed price, no standard fee: reline (soft) **RM50**, rebase (hard) **RM100**.']],
     'A repair is **free** only if the denture broke because of a defect in the lab\'s own work (for example a poorly bonded tooth), reported within **14 days** of delivery.',
     'A repair restores the denture as it was. It does not correct an old fit or bite problem. If a denture is too old, worn or broken many times, the lab may advise a new denture instead.',
-    'Repair turnaround: [confirm] working days.',
+    'Repair turnaround: **1 working day** from when the denture arrives (closed Fridays and public holidays).',
     'Other appliances (retainers, night guards, flexible or CoCr dentures): ask the lab before sending.'
   ],
   pdpa: [
@@ -147,7 +150,9 @@ const BDL_TNC_SUM = {
         'Not collected after 30 days: the case may be discarded and new case submission is suspended until the invoice is settled.'],
   rep: ['We repair conventional acrylic dentures: broken base, add or reattach tooth, add clasp, add mesh, reline, rebase.',
         'Send the denture cleaned and disinfected. Additions and relines also need an impression or scan.',
-        'Charged per item at the price list. Free only for a lab defect reported within 14 days.',
+        'Standard repair fee RM50, plus RM12 per added tooth, RM10 per reattached tooth, RM25 per clasp, RM25 per mesh.',
+        'Reline RM50 and rebase RM100 (fixed, no standard fee). Turnaround: 1 working day.',
+        'Free only for a lab defect reported within 14 days.',
         'A repair does not fix an old fit or bite problem. Very old or worn dentures may need a new one.',
         'Other appliances: ask the lab first.'],
   pdpa: ['Patient name, last 4 IC digits, photos and scans are used only to make and track the case.',
