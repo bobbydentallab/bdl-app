@@ -1,6 +1,9 @@
 /* Real-app additions on top of the mockup styles (ui-*.css). */
 .role-switch{display:none!important}
-#staffApp,#ownerApp{display:none!important}
+#ownerApp{display:none!important}
+body:not(.bdl-lab) #staffApp{display:none!important}
+body.bdl-lab #doctorApp{display:none!important}
+body.bdl-lab .override{display:none!important}
 .bdl-gate{position:fixed;inset:0;z-index:9000;background:#111;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:28px 14px}
 .bdl-gate.hidden{display:none}
 .bdl-gate .gate-card{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:26px 24px;box-shadow:0 20px 60px #0006;margin:auto 0}
@@ -28,3 +31,7 @@
 .tnc-more > summary { cursor: pointer; color: #a8862f; font-weight: 600; font-size: 14px; }
 .tnc-full { padding-left: 20px; font-size: 13px; line-height: 1.5; color: #374151; }
 .tnc-full li { margin: 5px 0; }
+
+/* Lab side: only the menus that work with real data so far */
+body.bdl-lab #staffApp .nav:not(#stNav-board):not(#stNav-ospros):not(#stNav-osortho){display:none!important}
+body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:none!important}

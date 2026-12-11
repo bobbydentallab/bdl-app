@@ -1,5 +1,5 @@
 // ===================== V38 — Updates/Announcements, Doctor Settings, Staff redesign, Labels, Stock & PO =====================
-const CURRENT_STAFF='Hafiz';
+let CURRENT_STAFF='Hafiz';
 const ALL_DOCTORS=()=>Object.keys(DOCTORS),ALL_STAFF=()=>STAFF.map(s=>s.n);
 const initials=n=>(n||'').replace(/^Dr\s+/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const NOW='20 Nov, 10:40';

@@ -5,6 +5,8 @@ async function bdlBoot() {
   try {
     BDL.me = await BDL.api('me');
     const role = localStorage.getItem('bdl.role') || 'doctor', roles = BDL.me.roles || [];
+    const labOk = roles.indexOf('staff') >= 0 || roles.indexOf('owner') >= 0;
+    if (role === 'staff' && labOk) return await bdlLabStart();   // lab side: staff + owner
     if (!BDL.me.registered) {                                  // not a doctor (yet)
       if (role === 'staff' || (roles.indexOf('staff') >= 0 && role !== 'admin')) return bdlStaffHome();
       if (role === 'admin' || roles.indexOf('clinicAdmin') >= 0) return roles.indexOf('clinicAdmin') >= 0 ? bdlAdminHome() : bdlAdminRegister();
@@ -34,6 +36,9 @@ showDashboard = function () { _bdlShowDash(); bdlJoinBanner(); };
 function bdlSideExtras() {
   const side = document.querySelector('#doctorApp .side');
   if (side && !document.getElementById('bdlSignOut')) {
+    const r = BDL.me.roles || [];
+    if (r.indexOf('staff') >= 0 || r.indexOf('owner') >= 0)
+      side.insertAdjacentHTML('beforeend', '<button class="bdl-signout" onclick="bdlSwitchSide(\'lab\')">⇄ Lab portal</button>');
     side.insertAdjacentHTML('beforeend', '<button id="bdlSignOut" class="bdl-signout" onclick="if(confirm(\'Sign out of BDL on this device?\'))BDL.signOut()">Sign out</button>');
   }
 }

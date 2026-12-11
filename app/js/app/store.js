@@ -68,6 +68,15 @@ function bdlUiCase(s, doctorName) {
     delivery: f.delivery || (s.delivery === 'Self collection' ? 'Self pickup' : 'Courier'),
     status: s.status === 'Received' ? 'Delivered' : s.status,
     due: s.due ? bdlFmt(s.due, false) : (f.due || ''), dueKind: '', fee: Number(s.fee) || 0,
-    team: { D: '', P: '', F: '' }, log: log, ship: f.ship || {}, msgs: f.msgs || [], clinic: s.clinic
+    team: { D: '', P: '', F: '' }, log: log, ship: bdlShipOf(s), msgs: f.msgs || [], clinic: s.clinic
   });
+}
+
+// "J&T Express JT123456" → courier + tracking; "Collected by Aminah" → collector.
+function bdlShipOf(s) {
+  const t = String(s.shipment || '').trim();
+  if (!t) return {};
+  if (/^Collected by /.test(t)) return { collector: t.replace(/^Collected by /, '') };
+  const i = t.lastIndexOf(' ');
+  return i > 0 ? { courier: t.slice(0, i), tracking: t.slice(i + 1) } : { tracking: t };
 }
