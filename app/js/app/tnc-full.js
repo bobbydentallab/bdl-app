@@ -10,6 +10,7 @@ const BDL_TNC_FULL = {
     '**Urgent cases:** the doctor may ask for a date earlier than the estimated completion. The portal shows how likely that date is (as a %), so it is a request, not a promise. If the lab delivers by that date, an urgency charge of {urgent} applies automatically. If it cannot, the case is still done as fast as possible and the urgency charge is waived.',
     'Questions and replies about a case are made in the case chat, so the full history stays with the case.',
     'The lab may pause new cases (for example during leave or high workload). Doctors are told in Updates, and cases already accepted continue as normal.',
+    'Courier delivery is charged at the **actual cost per shipment** and added to the invoice as its own line (see Delivery & remakes). Self collection is free.',
     'Prices follow the **live price list**, which doctors and staff can view and share by link; only the owner can change it. A case is charged at the price valid **on the day it is submitted**.',
     '**Updates that need a decision** (for example design approval, try-in, combining a shipment, collection) are tracked: the portal records when each was delivered and read, and reminds the doctor until it is answered. New cases are blocked only by the credit limit (Payment & credit).',
     'When any section of these terms changes, the doctor gets a notice in the portal and must accept the changes before continuing.',
@@ -51,7 +52,10 @@ const BDL_TNC_FULL = {
     'Denture repairs follow the **Repairs** section.'
   ],
   ret: [
-    'Essix retainers and night guards are made on the model or scan sent. Teeth that have moved since the scan may affect fit, and that is not a lab fault.',
+    ['Essix retainers and night guards are made on the scan or model the lab receives. They fit well as long as:', [
+      'no unwanted tooth movement happens between the day the scan is taken and the day the appliance is issued, and',
+      'the time between fabrication and issue is not too long.']],
+    'A poor fit caused by tooth movement after the scan is not a lab fault.',
     'Hawley retainers: colour, glitter, text and character can be combined, **maximum two**. Each add-on is charged as in the price list.',
     'Night guard thickness (2.0 mm or 3.0 mm) **must** be chosen. A form without it is incomplete, and no lab work is created until it is filled in.',
     'Lost or broken retainers are a new case at the normal price.'
@@ -65,7 +69,7 @@ const BDL_TNC_FULL = {
     '**Next batch:** the portal reminds the doctor **70 days** after the issue date (about **set 7**, at 10 days per set). The doctor starts the next batch only after checking the current trays still fit.',
     '**Keeping track is the doctor\'s responsibility.** If a tray stops tracking, the doctor reports it in the portal straight away, starts a refinement, and keeps the patient on the current set.',
     'Batches are paid in advance. If trays stop fitting partway through a batch (for example the patient stops at set 7 and sets 8–10 no longer fit), the unused sets are **not refunded**.',
-    '**Receiving:** the doctor checks every item in the portal (Check & receive) within **3 days** of delivery.',
+    '**Receiving:** the doctor is responsible for inspecting the box when it arrives, and presses **Received** in the portal only if there is no defect or issue. Any problem is reported in the portal (Check & receive) within **3 days** of delivery.',
     'A missing or damaged item reported within 3 days is checked against the packing photo. If the fault is the lab\'s, it is remade **free**. Otherwise, or if reported after 3 days, it is a refabrication at **RM80 per tray**.',
     '**Lost or broken trays** after delivery: refabrication at RM80 per tray, from the same plan.',
     '**Refinement:** a new scan and new treatment plan at RM300, **paid before planning starts**. Unused trays from the earlier plan are not refunded. New trays are billed per batch as usual.',
@@ -73,14 +77,14 @@ const BDL_TNC_FULL = {
     'STL files are kept for about 12 months after the last batch.'
   ],
   del: [
-    'Cases are self-collected or sent by courier. **Courier is charged at the actual cost per shipment** and shown as a separate line on the invoice (for example, a RM300 case + RM7.50 shipping = RM307.50). Self-collection has no shipping charge. Clear aligner batch delivery is included in the batch price. Shipping is waived for PROSmile Kuantan (internal cases).',
+    'Cases are self-collected or sent by courier. **Courier is charged at the actual cost per shipment** and shown as a separate line on the invoice (for example, a RM300 case + RM7.50 shipping = RM307.50). Self-collection has no shipping charge. Clear aligner batch delivery is included in the batch price.',
     'When a case is ready, the portal shows it under **Ready to ship**, together with any case finishing within 24 hours. The doctor can tick several cases to send in **one shipment, with one shipping charge**. If there is no reply within 24 hours, the lab ships what is ready.',
     'The doctor gets the tracking link by email and in the portal. The lab is not responsible for courier delays.',
     'The doctor marks the case **Received** in the portal when it arrives.',
     'Every case is QC\'d by Dr Bobby before it leaves the lab, with finished photos in the portal.',
     'A remake request must be made in the portal within **14 days** of delivery, with photos and the reason.',
     'The lab checks each remake request. A lab fault is remade free once. Other causes are charged at the normal price.',
-    'A case ready for collection gets a weekly reminder in the portal. Cases still not collected 30 days after being ready may be discarded.'
+    'A case ready for collection gets a weekly reminder in the portal. Its invoice is still due within 30 days. A case not collected 30 days after being ready may be discarded, and new case submission is suspended until its invoice is settled.'
   ],
   rep: [
     'The lab repairs **conventional acrylic dentures**, for example: broken or cracked base, reattach a tooth, add a tooth, add a clasp, add mesh (reinforcement), reline and rebase.',
@@ -106,6 +110,7 @@ const BDL_TNC_SUM = {
         'Send complete records (scan, bite, shade, photos). Missing records restart the turnaround.',
         'We count working days. The lab is closed on Fridays and public holidays.',
         'Urgent date: {urgent} is charged only if we deliver by your date.',
+        'Courier fee (actual cost) is added to your invoice as its own line. Self collection is free.',
         'Some updates need your decision (design approval, try-in, shipping). We remind you in the portal until you reply.',
         'If the T&C change, you get a notice in this portal. Accept the changes to continue.'],
   pay: ['Invoices go to your payor: your clinic, or yourself, based on the billing email registered.',
@@ -125,7 +130,7 @@ const BDL_TNC_SUM = {
         'Changes after try-in approval are charged.',
         'Digital scan cases need a full-jaw model (RM15).',
         'Repairs: see the Repairs section.'],
-  ret: ['Made on the model or scan you send. Teeth that moved since are not a lab fault.',
+  ret: ['Made on the scan or model we receive. It fits well if no teeth move between the scan and the issue day, and it is issued soon after it is made.',
         'Hawley add-ons (colour, glitter, text, character): two at most.',
         'Night guard thickness (2 or 3 mm) must be chosen.',
         'Lost or broken retainers are a new case.'],
@@ -133,13 +138,13 @@ const BDL_TNC_SUM = {
         'Batches of up to 10 sets per jaw, RM500 per jaw, paid before shipping. First batch +RM200 per jaw accessories.',
         'Wear tracker is required. We remind you about the next batch at 70 days (about set 7).',
         'Unused sets in a paid batch are not refunded.',
-        'Check every item within 3 days. Tray refabrication is RM80 per tray.',
+        'Inspect the box on arrival. Press Received only if nothing is wrong; report any issue within 3 days. Tray refabrication is RM80 per tray.',
         'Refinement: new plan RM300, paid before planning.'],
-  del: ['Courier is charged at actual cost per shipment. Self collection is free. PROSmile is free.',
+  del: ['Courier is charged at actual cost per shipment, added to your invoice. Self collection is free.',
         'Cases ready within 24 hours can go in one shipment. No reply in 24 hours: we ship what is ready.',
         'Mark the case Received when it arrives.',
         'Ask for a remake within 14 days, with photos. A lab fault is remade free once.',
-        'Uncollected cases may be discarded after 30 days.'],
+        'Not collected after 30 days: the case may be discarded and new case submission is suspended until the invoice is settled.'],
   rep: ['We repair conventional acrylic dentures: broken base, add or reattach tooth, add clasp, add mesh, reline, rebase.',
         'Send the denture cleaned and disinfected. Additions and relines also need an impression or scan.',
         'Charged per item at the price list. Free only for a lab defect reported within 14 days.',
