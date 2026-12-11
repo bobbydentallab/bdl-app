@@ -1,0 +1,114 @@
+// T&C: summary as bullet points + full wording shown inside the portal (no outside link).
+// Full wording copied from "BDL Terms & Conditions (draft for proofreading)".
+// {bank} {urgent} are filled from Settings. **text** = bold. [..] = sub-points.
+const BDL_TNC_FULL = {
+  gen: [
+    'All cases are submitted through the BDL portal. Instructions given only by WhatsApp or phone are not part of the case.',
+    'The doctor is responsible for complete records: scan or impression, bite record, shade, photos and clear instructions. A case starts only once its records are accepted.',
+    'If records are incomplete, the lab will ask once through the portal. The turnaround starts again from the day complete records arrive.',
+    'Turnaround is counted in **working days**. The lab is **closed every Friday**, on public holidays and on closures announced in Updates. Before submitting, the portal shows the **estimated fee** and **estimated completion date**.',
+    '**Urgent cases:** the doctor may ask for a date earlier than the estimated completion. The portal shows how likely that date is (as a %), so it is a request, not a promise. If the lab delivers by that date, an urgency charge of {urgent} applies automatically. If it cannot, the case is still done as fast as possible and the urgency charge is waived.',
+    'All communication about a case happens in the case chat, so the full history stays with the case.',
+    'The lab may pause new cases (for example during leave or high workload). Doctors are told in Updates, and cases already accepted continue as normal.',
+    'Prices follow the **live price list**, which doctors and staff can view and share by link; only the owner can change it. A case is charged at the price valid **on the day it is submitted**.',
+    '**Updates that need a reply** (including cases ready for collection) are tracked: the portal records when each was delivered and read. The doctor has **7 days** to respond. Unanswered, a reminder is sent each week, up to **3 times**, and the portal shows the count. After the 3rd unanswered reminder, new case submissions are blocked until the doctor responds.',
+    'When any section of these terms changes, the doctor must accept that section again before submitting the next case.',
+    'Patient information is used only to make and deliver the case. The doctor confirms the patient has agreed to their records being shared with the lab.',
+    'Final clinical responsibility for diagnosis, design approval and fitting stays with the treating doctor.'
+  ],
+  pay: [
+    '**Non-aligner cases** are shipped first. Each invoice is due within **30 days** of its issue date.',
+    '**Clear aligner batches** are paid **before** each batch ships.',
+    'Credit limit: new cases are put on hold when the outstanding balance is above **RM1,000**, or any invoice is unpaid for more than **30 days**. They resume once payment is verified.',
+    'Pay by bank transfer to {bank}. Put the **invoice number(s)** in the transfer remark and upload the receipt in the portal.',
+    'One receipt can pay several invoices, but each invoice must be paid **in full**. Partial payment of an invoice is not accepted.',
+    'If a receipt is **less** than the invoices selected, the doctor chooses which invoices it pays in full. Any remainder is held as credit until the balance is topped up.',
+    ['If a receipt is **more** than the invoices selected, the doctor chooses one:', [
+      '**Credit note**: the extra is kept as credit and deducted automatically from the next invoice.',
+      '**Refund**: the extra is returned within **7 days**.',
+      '**Thank-you for the technician**: the extra goes in full to the technician who made the case, paid with their monthly pay.']],
+    'A payment counts as paid only after the lab verifies it against the bank statement.'
+  ],
+  fix: [
+    ['**Design preview** is chosen at submission:', [
+      '<i>Show me the design first</i>: the lab sends the design for approval. If there is no reply within **48 hours**, the lab proceeds with that design, and the lab is **not responsible** for disputes over a design that proceeded this way.',
+      '<i>Proceed with lab standard</i>: the lab designs and makes the case without an approval step.']],
+    'Once a design is approved, or proceeds after 48 hours, changes to it count as a new case or a remake.',
+    'Shade must be given with the case, with a shade photo. Without a shade photo, the lab is **not responsible** for shade disputes.',
+    'Cases sent by digital scan need a printed model: **sectional model RM10** for fixed prostho.',
+    'A free remake applies only to a fault in the lab\'s work (fit, margin, contact) reported within the window in Delivery & remakes. Remakes caused by new preparations, changed occlusion or a new scan are charged.'
+  ],
+  rem: [
+    'Every denture case needs a bite record. Without one, the lab will ask before starting.',
+    'Printed dentures include a **try-in piece** (RM20 per arch, from the price list). Final fabrication starts only after the doctor confirms the try-in in the portal.',
+    'Adjustments after try-in approval, or changes to tooth set-up after approval, are charged as a new try-in or remake.',
+    'Cases sent by digital scan need a printed model: **full-jaw model RM15**.',
+    'CoCr dentures: teeth set-up and flasking are done after the framework try-in.',
+    'Repairs (reline, rebase, add or reattach tooth, add clasp or mesh) need the broken denture, and a model when the lab asks for one.',
+    'Repairs are always charged at the listed price. The only exception: if the denture broke because of a defect in the lab\'s own work (for example a tooth that was poorly bonded), reported within the window in Delivery & remakes, the lab repairs it free.'
+  ],
+  ret: [
+    'Essix retainers and night guards are made on the model or scan sent. Teeth that have moved since the scan may affect fit, and that is not a lab fault.',
+    'Hawley retainers: colour, glitter, text and character can be combined, **maximum two**. Each add-on is charged as in the price list.',
+    'Night guard thickness (2.0 mm or 3.0 mm) **must** be chosen. A form without it is incomplete, and no lab work is created until it is filled in.',
+    'Lost or broken retainers are a new case at the normal price.'
+  ],
+  ali: [
+    '**Treatment plan:** RM300 per case. The doctor reviews the plan, including the IPR schedule, in the portal and either approves it or asks for changes. Production starts only after approval.',
+    'Changes requested **after** approval count as a refinement.',
+    '**Production** is shipped in batches of up to **10 sets per jaw**, at RM500 per jaw per batch. The first batch includes starter accessories at RM200 per jaw.',
+    'Each batch is invoiced when packed, with a packing photo, and ships only after payment is verified.',
+    '**Wear tracker (required):** the doctor must enter the issue / bond date and confirm the patient started. The next batch cannot be started without it.',
+    '**Next batch:** the portal reminds the doctor **70 days** after the issue date (about **set 7**, at 10 days per set). The doctor starts the next batch only after checking the current trays still fit.',
+    '**Keeping track is the doctor\'s responsibility.** If a tray stops tracking, the doctor reports it in the portal straight away, starts a refinement, and keeps the patient on the current set.',
+    'Batches are paid in advance. If trays stop fitting partway through a batch (for example the patient stops at set 7 and sets 8–10 no longer fit), the unused sets are **not refunded**.',
+    '**Receiving:** the doctor checks every item in the portal (Check & receive) within **3 days** of delivery.',
+    'A missing or damaged item reported within 3 days is checked against the packing photo. If the fault is the lab\'s, it is remade **free**. Otherwise, or if reported after 3 days, it is a refabrication at **RM80 per tray**.',
+    '**Lost or broken trays** after delivery: refabrication at RM80 per tray, from the same plan.',
+    '**Refinement:** a new scan and new treatment plan at RM300, **paid before planning starts**. Unused trays from the earlier plan are not refunded. New trays are billed per batch as usual.',
+    'Aligner models are printed as **full-jaw models (RM15)** where needed.',
+    'STL files are kept for about 12 months after the last batch.'
+  ],
+  del: [
+    'Cases are self-collected or sent by courier. **Courier is charged at the actual cost per shipment** and shown as a separate line on the invoice (for example, a RM300 case + RM7.50 shipping = RM307.50). Self-collection has no shipping charge. Clear aligner batch delivery is included in the batch price. Shipping is waived for PROSmile Kuantan (internal cases).',
+    'When a case is ready, the portal shows it under **Ready to ship**, together with any case finishing within 24 hours. The doctor can tick several cases to send in **one shipment, with one shipping charge**. If there is no reply within 24 hours, the lab ships what is ready.',
+    'The doctor gets the tracking link by email and in the portal. The lab is not responsible for courier delays.',
+    'The doctor marks the case **Received** in the portal when it arrives.',
+    'Every case is QC\'d by Dr Bobby before it leaves the lab, with finished photos in the portal.',
+    'A remake request must be made in the portal within **14 days** of delivery, with photos and the reason.',
+    'The lab checks each remake request. A lab fault is remade free once. Other causes are charged at the normal price.',
+    'A case ready for collection is an update that needs a reply (General, item 9): after 3 unanswered weekly reminders, new submissions are blocked. Cases still not collected 30 days after being ready may be discarded.'
+  ],
+  pdpa: [
+    'Patient name, last 4 IC digits, photos and scans are used only by Bobby Dental Lab to make and track the case.',
+    'They are not shared outside the lab, except with partner labs that make part of the case.',
+    'The doctor and clinic confirm the patient has agreed to share these records with the lab.',
+    'Case files (STL, photos) are kept for about 12 months, then deleted.'
+  ]
+};
+
+function bdlTncFill(t) {
+  const bank = (typeof BANK !== 'undefined' && BANK.acc) ? `${BANK.name} ${BANK.acc} (${BANK.holder})` : 'the lab bank account';
+  const urgent = typeof URGENCY_FEE !== 'undefined' ? 'RM' + URGENCY_FEE : 'RM50';
+  return t.replace(/\{bank\}/g, esc(bank)).replace(/\{urgent\}/g, urgent).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+}
+function bdlTncList(items) {
+  return '<ol class="tnc-full">' + items.map(it => Array.isArray(it)
+    ? `<li>${bdlTncFill(it[0])}<ol type="a">${it[1].map(x => `<li>${bdlTncFill(x)}</li>`).join('')}</ol></li>`
+    : `<li>${bdlTncFill(it)}</li>`).join('') + '</ol>';
+}
+
+// Re-draw each section: summary as bullets, full wording opens inside the portal.
+const _bdlTncDraw = tncDraw;
+tncDraw = function () {
+  _bdlTncDraw.apply(this, arguments);
+  document.querySelectorAll('.tnc-sec').forEach((el, i) => {
+    const s = TNC[i]; if (!s) return;
+    const body = el.querySelector('.tnc-body'); if (!body) return;
+    const p = body.querySelector(':scope > p');
+    if (p) p.outerHTML = '<ul class="tnc-sum">' + tncText(s).split(/\s·\s/).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+    const a = body.querySelector('a.linkbtn');
+    if (a) a.outerHTML = BDL_TNC_FULL[s.id]
+      ? `<details class="tnc-more"><summary>Read the full terms</summary>${bdlTncList(BDL_TNC_FULL[s.id])}</details>` : '';
+  });
+};

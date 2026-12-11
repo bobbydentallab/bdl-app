@@ -20,3 +20,11 @@
 .bdl-busy>div{background:#fff;border-radius:14px;padding:20px 26px;text-align:center;min-width:260px}
 .bdl-busy .bar{height:8px;margin-top:10px}
 .bdl-signout{margin:18px 12px 0;color:#bbb;background:none;border:1px solid #333;border-radius:9px;padding:8px 10px;width:calc(100% - 24px);cursor:pointer;font-weight:700}
+
+/* T&C: summary bullets + full wording inside the portal */
+.tnc-sum { margin: 4px 0 8px; padding-left: 18px; }
+.tnc-sum li { margin: 3px 0; }
+.tnc-more { margin: 6px 0 10px; border-top: 1px solid #e5e7eb; padding-top: 6px; }
+.tnc-more > summary { cursor: pointer; color: #a8862f; font-weight: 600; font-size: 14px; }
+.tnc-full { padding-left: 20px; font-size: 13px; line-height: 1.5; color: #374151; }
+.tnc-full li { margin: 5px 0; }
