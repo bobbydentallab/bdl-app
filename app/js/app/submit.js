@@ -68,3 +68,8 @@ tncGate = function (first, after) {
     if (after) after(); else showDashboard();
   });
 };
+
+// "Doctor · Clinic" on the new-case form: the signed-in doctor and the clinic picked at the top.
+function bdlDrClinic() { return (CURRENT_DOCTOR || '') + ' · ' + (DR_ACTIVE_CLINIC || ''); }
+const _bdlWzStartDc = wzStart;
+wzStart = function () { const r = _bdlWzStartDc.apply(this, arguments); const el = document.getElementById('wzDrClinic'); if (el) el.value = bdlDrClinic(); return r; };
