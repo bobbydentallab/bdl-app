@@ -48,8 +48,7 @@ const BDL_TNC_FULL = {
     'Adjustments after try-in approval, or changes to tooth set-up after approval, are charged as a new try-in or remake.',
     'Cases sent by digital scan need a printed model: **full-jaw model RM15**.',
     'CoCr dentures: teeth set-up and flasking are done after the framework try-in.',
-    'Repairs (reline, rebase, add or reattach tooth, add clasp or mesh) need the broken denture, and a model when the lab asks for one.',
-    'Repairs are always charged at the listed price. The only exception: if the denture broke because of a defect in the lab\'s own work (for example a tooth that was poorly bonded), reported within the window in Delivery & remakes, the lab repairs it free.'
+    'Denture repairs follow the **Repairs** section.'
   ],
   ret: [
     'Essix retainers and night guards are made on the model or scan sent. Teeth that have moved since the scan may affect fit, and that is not a lab fault.',
@@ -83,6 +82,16 @@ const BDL_TNC_FULL = {
     'The lab checks each remake request. A lab fault is remade free once. Other causes are charged at the normal price.',
     'A case ready for collection gets a weekly reminder in the portal. Cases still not collected 30 days after being ready may be discarded.'
   ],
+  rep: [
+    'The lab repairs **conventional acrylic dentures**, for example: broken or cracked base, reattach a tooth, add a tooth, add a clasp, add mesh (reinforcement), reline and rebase.',
+    'Send the denture **cleaned and disinfected**, in a sealed bag. Adding a tooth or clasp, and relines, also need an impression or scan with the denture in place.',
+    'Fill in the repair form: what broke and what to add. When adding a tooth, give the shade and mould.',
+    'Each repair item is charged at the price list. One case may have several items.',
+    'A repair is **free** only if the denture broke because of a defect in the lab\'s own work (for example a poorly bonded tooth), reported within **14 days** of delivery.',
+    'A repair restores the denture as it was. It does not correct an old fit or bite problem. If a denture is too old, worn or broken many times, the lab may advise a new denture instead.',
+    'Repair turnaround: [confirm] working days.',
+    'Other appliances (retainers, night guards, flexible or CoCr dentures): ask the lab before sending.'
+  ],
   pdpa: [
     'Patient name, last 4 IC digits, photos and scans are used only by Bobby Dental Lab to make and track the case.',
     'They are not shared outside the lab, except with partner labs that make part of the case.',
@@ -115,7 +124,7 @@ const BDL_TNC_SUM = {
         'Printed dentures come with a try-in (RM20 per arch). We finish only after you confirm it.',
         'Changes after try-in approval are charged.',
         'Digital scan cases need a full-jaw model (RM15).',
-        'Repairs are charged, unless the break is a lab defect.'],
+        'Repairs: see the Repairs section.'],
   ret: ['Made on the model or scan you send. Teeth that moved since are not a lab fault.',
         'Hawley add-ons (colour, glitter, text, character): two at most.',
         'Night guard thickness (2 or 3 mm) must be chosen.',
@@ -131,6 +140,11 @@ const BDL_TNC_SUM = {
         'Mark the case Received when it arrives.',
         'Ask for a remake within 14 days, with photos. A lab fault is remade free once.',
         'Uncollected cases may be discarded after 30 days.'],
+  rep: ['We repair conventional acrylic dentures: broken base, add or reattach tooth, add clasp, add mesh, reline, rebase.',
+        'Send the denture cleaned and disinfected. Additions and relines also need an impression or scan.',
+        'Charged per item at the price list. Free only for a lab defect reported within 14 days.',
+        'A repair does not fix an old fit or bite problem. Very old or worn dentures may need a new one.',
+        'Other appliances: ask the lab first.'],
   pdpa: ['Patient name, last 4 IC digits, photos and scans are used only to make and track the case.',
         'They are not shared outside the lab, except partner labs that make part of the case.',
         'You confirm the patient agreed to share these records with the lab.']
@@ -162,3 +176,9 @@ tncDraw = function () {
       ? `<details class="tnc-more"><summary>Read the full terms</summary>${bdlTncList(BDL_TNC_FULL[s.id])}</details>` : '';
   });
 };
+
+// Repairs: its own T&C section, placed before Patient data (PDPA).
+if (!TNC.some(s => s.id === 'rep')) {
+  const i = TNC.findIndex(s => s.id === 'pdpa');
+  TNC.splice(i < 0 ? TNC.length : i, 0, { id: 'rep', icon: '🔧', name: 'Repairs', v: 1, text: 'Denture repairs.' });
+}
