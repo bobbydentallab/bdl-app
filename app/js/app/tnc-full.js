@@ -37,7 +37,7 @@ const BDL_TNC_FULL = {
       '<i>Proceed with lab standard</i>: the lab designs and makes the case without an approval step.']],
     'Once a design is approved, or proceeds after 48 hours, changes to it count as a new case or a remake.',
     'Shade must be given with the case, with a shade photo. Without a shade photo, the lab is **not responsible** for shade disputes.',
-    'Cases sent by digital scan need a printed model: **sectional model RM10** for fixed prostho.',
+    'Cases sent by digital scan need a printed model: **sectional model RM10** or **full-arch model RM15**.',
     'A free remake applies only to a fault in the lab\'s work (fit, margin, contact) reported within the window in Delivery & remakes. Remakes caused by new preparations, changed occlusion or a new scan are charged.'
   ],
   rem: [
@@ -105,7 +105,7 @@ const BDL_TNC_SUM = {
   fix: ['Choose "Show me the design first" or "Proceed with lab standard".',
         'No reply to a design in 48 hours: we proceed, and design disputes are not covered.',
         'No shade photo: shade disputes are not covered.',
-        'Digital scan cases need a printed sectional model (RM10).',
+        'Digital scan cases need a printed model: sectional RM10 or full arch RM15.',
         'Free remake only for a lab fault (fit, margin, contact).'],
   rem: ['Every denture case needs a bite record.',
         'Printed dentures come with a try-in (RM20 per arch). We finish only after you confirm it.',
