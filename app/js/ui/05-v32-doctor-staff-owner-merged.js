@@ -58,7 +58,7 @@ const NOTI=[
 const findCase=c=>CASES.find(x=>x.code===c);
 const findInvByCase=c=>INVOICES.find(i=>i.code===c);
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-const rm=n=>'RM '+Number(n).toLocaleString('en-MY',{minimumFractionDigits:0});
+const rm=n=>'RM '+Number(n).toLocaleString('en-MY',{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
 const nowLabel=()=>'Just now';
 function pillFor(c){const s=c.status;const label=trackLabel(c,s);const cls=s==='Pending Acceptance'?'pending':(s==='Delivered'||s==='Shipped'||s==='Ready to Dispatch')?'ready':'progress';return `<em class="pill ${cls}">${label}</em>`;}
 function invPill(i){if(i.status==='Paid')return '<em class="pill ready">Paid</em>';if(i.status==='Verifying')return '<em class="pill progress">Verifying receipt</em>';if(i.age>CREDIT.maxDays)return '<em class="pill overdue">Overdue · '+i.age+' days</em>';return '<em class="pill pending">Unpaid</em>';}

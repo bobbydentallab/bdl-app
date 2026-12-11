@@ -57,7 +57,7 @@ function bdlLabMenus() {
   });
   ['clPills', 'attChip'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
   const note = document.querySelector('#staffApp .side-note');
-  if (note) note.innerHTML = '<b>Coming next</b>Shipments, payments, messages, stock and clock-in are added in the next blocks.';
+  if (note) note.innerHTML = '<b>Coming next</b>Shipments, case chat, finished photos, stock and clock-in are added in the next blocks.';
   const side = document.querySelector('#staffApp .side');
   if (side && !document.getElementById('bdlLabOut')) {
     const both = (BDL.me.roles || []).includes('doctor');
@@ -120,9 +120,11 @@ function bdlQcFail(code, hostId) {
 ship = function (code, hostId) {
   const t = (document.getElementById(hostId + '-trk') || {}).value || '';
   if (!t.trim()) { alert('Enter the tracking number.'); return; }
+  const cost = (document.getElementById(hostId + '-cost') || {}).value;
+  if (cost === undefined || cost === '' || Number(cost) < 0) { alert('Enter the courier cost (RM). Type 0 if free.'); return; }
   const c = findCase(code);
   if (c && !c.label && !confirm('Label not printed yet. Mark as shipped anyway?')) return;
-  bdlLabStep(code, 'dispatch', { courier: (document.getElementById(hostId + '-courier') || {}).value || '', tracking: t.trim() }, hostId);
+  bdlLabStep(code, 'dispatch', { courier: (document.getElementById(hostId + '-courier') || {}).value || '', tracking: t.trim(), cost: Number(cost) }, hostId);
 };
 collect = function (code, hostId) {
   const n = (document.getElementById(hostId + '-col') || {}).value || '';
@@ -168,6 +170,10 @@ renderCaseDetail = function (hostId, code, role) {
   if (host && c) host.querySelectorAll('.quick-bar *').forEach(el => {                 // "Handled by" = who took the case
     if (!el.children.length && /^Handled by /.test(el.textContent)) el.textContent = 'Handled by ' + (c.owner || '—');
   });
+  const trk = document.getElementById(hostId + '-trk');                  // Block B: courier cost goes on the invoice
+  if (trk && !document.getElementById(hostId + '-cost')) {
+    trk.insertAdjacentHTML('afterend', '<input id="' + hostId + '-cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Courier cost RM (0 if free)" style="margin-top:6px">');
+  }
   const comp = host && host.querySelector('.composer');
   if (comp && !host.querySelector('.bdl-soon')) {
     comp.insertAdjacentHTML('beforebegin', '<p class="muted bdl-soon" style="font-size:12px">Case chat is coming in the next block. For now, use “Files issue → notify doctor”.</p>');

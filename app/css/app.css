@@ -33,7 +33,7 @@ body.bdl-lab .override{display:none!important}
 .tnc-full li { margin: 5px 0; }
 
 /* Lab side: only the menus that work with real data so far */
-body.bdl-lab #staffApp .nav:not(#stNav-board):not(#stNav-ospros):not(#stNav-osortho){display:none!important}
+body.bdl-lab #staffApp .nav:not(#stNav-board):not(#stNav-ospros):not(#stNav-osortho):not(.bdl-owner-nav){display:none!important}
 body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:none!important}
 /* Doctor · Clinic: two lines (mobile friendly) */
 .bdl-drcl{background:#f3f4f6;border:1px solid var(--line);border-radius:10px;padding:9px 12px;line-height:1.35}

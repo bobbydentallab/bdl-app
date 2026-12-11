@@ -10,7 +10,7 @@ const BANK={name:'Maybank',acc:'5560 1113 0244',holder:'Bobby Dental Lab'};
 const PAYMENTS=[{id:'PAY-0031',doctor:'Dr Kamal',invoices:['INV-2611-0006'],total:270,receipt:'maybank_receipt_1811.jpg',ref:'MBB 18/11 7731',when:'18 Nov, 21:14',status:'Verifying'}];
 let paySeq=32;
 INVOICES.forEach(i=>{if(i.status==='Verifying')i.payId='PAY-0031';});
-const dueDate=i=>{if(!i.issued)return '—';const m={'Oct':9,'Nov':10,'Dec':11};const [d,mo]=i.issued.split(' ');const dt=new Date(2026,m[mo],+d+CREDIT.maxDays);return dt.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];};
+let dueDate=i=>{if(!i.issued)return '—';const m={'Oct':9,'Nov':10,'Dec':11};const [d,mo]=i.issued.split(' ');const dt=new Date(2026,m[mo],+d+CREDIT.maxDays);return dt.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];};
 let PAY_SEL=new Set();
 
 // ---------- doctor billing page ----------
