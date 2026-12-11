@@ -30,7 +30,10 @@ async function bdlLoad() {
 }
 
 const _bdlShowDash = showDashboard;
-showDashboard = function () { _bdlShowDash(); bdlJoinBanner(); };
+showDashboard = function () {
+  _bdlShowDash(); bdlJoinBanner();
+  if (!tncPending(CURRENT_DOCTOR).length) document.querySelectorAll('.tnc-banner').forEach(b => b.remove());   // accepted: banner goes
+};
 
 // Sign-out button at the bottom of the menu.
 function bdlSideExtras() {
