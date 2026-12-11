@@ -3,16 +3,16 @@
 // {bank} {urgent} are filled from Settings. **text** = bold. [..] = sub-points.
 const BDL_TNC_FULL = {
   gen: [
-    'All cases are submitted through the BDL portal. Instructions given only by WhatsApp or phone are not part of the case.',
+    'All cases, lab instructions and communication go through the BDL portal. Instructions sent only by WhatsApp or phone are not part of the case. The portal keeps the full history and log of every case, so any dispute can be traced.',
     'The doctor is responsible for complete records: scan or impression, bite record, shade, photos and clear instructions. A case starts only once its records are accepted.',
     'If records are incomplete, the lab will ask once through the portal. The turnaround starts again from the day complete records arrive.',
     'Turnaround is counted in **working days**. The lab is **closed every Friday**, on public holidays and on closures announced in Updates. Before submitting, the portal shows the **estimated fee** and **estimated completion date**.',
     '**Urgent cases:** the doctor may ask for a date earlier than the estimated completion. The portal shows how likely that date is (as a %), so it is a request, not a promise. If the lab delivers by that date, an urgency charge of {urgent} applies automatically. If it cannot, the case is still done as fast as possible and the urgency charge is waived.',
-    'All communication about a case happens in the case chat, so the full history stays with the case.',
+    'Questions and replies about a case are made in the case chat, so the full history stays with the case.',
     'The lab may pause new cases (for example during leave or high workload). Doctors are told in Updates, and cases already accepted continue as normal.',
     'Prices follow the **live price list**, which doctors and staff can view and share by link; only the owner can change it. A case is charged at the price valid **on the day it is submitted**.',
-    '**Updates that need a reply** (including cases ready for collection) are tracked: the portal records when each was delivered and read. The doctor has **7 days** to respond. Unanswered, a reminder is sent each week, up to **3 times**, and the portal shows the count. After the 3rd unanswered reminder, new case submissions are blocked until the doctor responds.',
-    'When any section of these terms changes, the doctor must accept that section again before submitting the next case.',
+    '**Updates that need a decision** (for example design approval, try-in, combining a shipment, collection) are tracked: the portal records when each was delivered and read, and reminds the doctor until it is answered. New cases are blocked only by the credit limit (Payment & credit).',
+    'When any section of these terms changes, the doctor gets a notice in the portal and must accept the changes before continuing.',
     'Patient information is used only to make and deliver the case. The doctor confirms the patient has agreed to their records being shared with the lab.',
     'Final clinical responsibility for diagnosis, design approval and fitting stays with the treating doctor.'
   ],
@@ -77,7 +77,7 @@ const BDL_TNC_FULL = {
     'Every case is QC\'d by Dr Bobby before it leaves the lab, with finished photos in the portal.',
     'A remake request must be made in the portal within **14 days** of delivery, with photos and the reason.',
     'The lab checks each remake request. A lab fault is remade free once. Other causes are charged at the normal price.',
-    'A case ready for collection is an update that needs a reply (General, item 9): after 3 unanswered weekly reminders, new submissions are blocked. Cases still not collected 30 days after being ready may be discarded.'
+    'A case ready for collection gets a weekly reminder in the portal. Cases still not collected 30 days after being ready may be discarded.'
   ],
   pdpa: [
     'Patient name, last 4 IC digits, photos and scans are used only by Bobby Dental Lab to make and track the case.',
@@ -89,12 +89,12 @@ const BDL_TNC_FULL = {
 
 // Short summary shown first (full sentences). Full wording is under "Read the full terms".
 const BDL_TNC_SUM = {
-  gen: ['Send every case through this portal. WhatsApp or phone instructions are not part of the case.',
+  gen: ['All communication goes through this portal: case forms, lab instructions and chat. Please don’t use WhatsApp for cases. Everything is kept in the case history, so it is easy to trace if there is a dispute.',
         'Send complete records (scan, bite, shade, photos). Missing records restart the turnaround.',
         'We count working days. The lab is closed on Fridays and public holidays.',
         'Urgent date: {urgent} is charged only if we deliver by your date.',
-        'Reply to updates within 7 days. After 3 weekly reminders, new cases are blocked.',
-        'If a section changes, you accept it again before your next case.'],
+        'Some updates need your decision (design approval, try-in, shipping). We remind you in the portal until you reply.',
+        'If the T&C change, you get a notice in this portal. Accept the changes to continue.'],
   pay: ['Invoices go to your clinic and are due in 30 days.',
         'Clear aligner batches are paid before they ship.',
         'New cases are held if you owe more than RM1,000 or an invoice is over 30 days.',
