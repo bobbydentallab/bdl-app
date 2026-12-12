@@ -82,11 +82,10 @@ body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:no
 .rep-t{margin-left:auto}.rep-row.on .rep-t{background:#2e8b57;border-color:#2e8b57;color:#fff}
 /* Tooth chart: 7 per row, connector dots on their own row (teethrows.js) */
 .arch.bdl-split{display:block;max-width:460px;overflow:visible;padding:4px 0 8px;margin:10px 0 16px}
-.bdl-trow,.bdl-drow{display:grid;grid-template-columns:repeat(15,1fr);align-items:center;justify-items:center}
+.bdl-trow,.bdl-drow{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));align-items:center;justify-items:center}
 .bdl-trow .tooth{width:100%!important;max-width:44px;height:48px!important;flex:none}
 .bdl-trow .tooth-number{font-size:11px}
 .bdl-drow{margin:2px 0 12px;min-height:30px}
 .arch.bdl-split .connector-dot{width:20px!important;height:20px!important;min-width:20px!important;pointer-events:auto!important;border:2px solid #b7bdc5;background:#fff;border-radius:50%}
 .arch.bdl-split .connector-dot::after{content:"";position:absolute;inset:-9px}
 .arch.bdl-split .connector-dot.active{background:#28a66a;border-color:#168044}
-.arch.bdl-split .connector-dot.bdl-mid{border-style:dashed}
