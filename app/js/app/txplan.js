@@ -17,7 +17,7 @@ const TX_STEPS = ['Records in', 'Planning', 'Sent to Dr', 'Approved', 'STL sent'
 .tx-l{display:block;font-size:12px;font-weight:700;color:#444;margin:8px 0 3px}
 .tx-card input,.tx-card select,.tx-card textarea{font:inherit;border:1px solid #cfd3da;border-radius:10px;padding:8px 9px;width:100%;background:#fff;box-sizing:border-box}
 .tx-g3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.tx-ipr{display:grid;grid-template-columns:1.3fr .7fr .7fr .8fr 24px;gap:5px;align-items:center;margin:4px 0}.tx-ipr input,.tx-ipr select{padding:7px}
+.tx-ipr{display:grid;grid-template-columns:1.4fr .8fr .9fr 24px;gap:5px;align-items:center;margin:4px 0}.tx-ipr input,.tx-ipr select{padding:7px}
 .tx-x{border:0;background:none;color:#b3261e;font-weight:800;cursor:pointer;font-size:15px}
 .tx-up{display:block;border:2px dashed #cfd3da;border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#fff}.tx-up.done{border-color:#2e8b57;background:#f0faf3}
 .tx-up input{display:none}
@@ -111,13 +111,13 @@ function txDraw() {
     <div class="tx-g3" style="margin-top:6px"><div><label class="tx-l">Upper sets</label><input type="number" min="0" value="${p.U || ''}" ${dis} oninput="TXP.plan.U=+this.value||0;txChanged()"></div>
     <div><label class="tx-l">Lower sets</label><input type="number" min="0" value="${p.L || ''}" ${dis} oninput="TXP.plan.L=+this.value||0;txChanged()"></div>
     <div><label class="tx-l">Days / set</label><select ${dis} onchange="TXP.plan.days=+this.value;txChanged()">${[7, 10, 14].map(n => `<option ${n === (p.days || 7) ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
-    <div><label class="tx-l">Max sets / visit</label><input type="number" min="1" value="${p.max || 6}" ${dis} oninput="TXP.plan.max=+this.value||6;txChanged()"></div></div>
+    <div><label class="tx-l">Max sets / collection</label><input type="number" min="1" value="${p.max || 6}" ${dis} oninput="TXP.plan.max=+this.value||6;txChanged()"></div></div>
     <label class="tx-l">Screen-record video (3D)</label>
     ${ed ? `<label class="tx-up ${p.video ? 'done' : ''}">${p.video ? '✓ ' + esc(p.video) + '<br><small class="tx-mut">Tap to replace</small>' : '⬆ Tap to upload the screen recording'}<input type="file" accept="video/*" onchange="txVideo(this)"></label><div class="tx-bar"><i id="txVidBar"></i></div>` : `<div>${esc(p.video || '—')}</div>`}
     <label class="tx-l">IPR (from the report — change anything)</label><div id="txIpr"></div></div>
   <div class="tx-card ${ed ? 'gold' : ''}"><h3><span class="tx-n">2</span>IPR visits</h3>
     ${ed ? `<div style="display:flex;gap:8px;align-items:end"><div style="flex:1"><label class="tx-l">How many visits</label><select onchange="TXP.plan.nv=+this.value">${[1, 2, 3, 4, 5, 6].map(n => `<option ${n === (p.nv || 3) ? 'selected' : ''}>${n}</option>`).join('')}</select></div><button class="btn primary" onclick="txAuto()">Auto-plan visits</button></div>
-    <div class="tx-mut" style="margin-top:4px">IPR is done at the visit before its collision.<br>Change the first set of any visit below.</div>` : ''}
+    <div class="tx-mut" style="margin-top:4px">IPR is done at the visit before its collision.<br>Change the last set of any visit below.<br>The next visit starts after it.</div>` : ''}
     <div id="txVis"></div></div>
   <div class="tx-card ${ed ? 'gold' : ''}"><h3><span class="tx-n">3</span>Tx plan PDF <span class="tx-mut">${ed ? '(updates as you type)' : ''}</span></h3>
     <div class="tx-pdf" id="txPdf">Making the PDF…</div>
@@ -132,33 +132,42 @@ function txDraw() {
 function txIprDraw() {
   const box = document.getElementById('txIpr'); if (!box) return;
   const ed = txEdit(), dis = ed ? '' : 'disabled', ipr = TXP.plan.ipr || [];
-  box.innerHTML = `<div class="tx-ipr tx-mut" style="font-weight:700"><span>Contact</span><span>Arch</span><span>mm</span><span>Collision #</span><span></span></div>` +
+  box.innerHTML = `<div class="tx-ipr tx-mut" style="font-weight:700"><span>Contact</span><span>mm</span><span>Collision #</span><span></span></div>` +
     ipr.map((x, k) => `<div class="tx-ipr"><input value="${esc(x.c)}" placeholder="11/21" ${dis} oninput="TXP.plan.ipr[${k}].c=this.value;txChanged()">
-      <select ${dis} onchange="TXP.plan.ipr[${k}].arch=this.value;txChanged()"><option value="U" ${x.arch === 'U' ? 'selected' : ''}>U</option><option value="L" ${x.arch !== 'U' ? 'selected' : ''}>L</option></select>
       <input value="${esc(x.mm)}" inputmode="decimal" ${dis} oninput="TXP.plan.ipr[${k}].mm=this.value;txChanged()">
       <input type="number" min="1" value="${esc(x.col)}" ${dis} oninput="TXP.plan.ipr[${k}].col=+this.value||0;txChanged()">
       ${ed ? `<button class="tx-x" onclick="TXP.plan.ipr.splice(${k},1);txIprDraw();txChanged()">✕</button>` : '<span></span>'}</div>`).join('') +
-    (ed ? `<button class="link linkbtn" style="background:none;border:0;color:#8a6a1f;font-weight:700;cursor:pointer;padding:6px 0" onclick="TXP.plan.ipr.push({c:'',arch:'L',mm:'0.2',col:''});txIprDraw()">＋ Add IPR</button>` : '') +
+    (ed ? `<button class="link linkbtn" style="background:none;border:0;color:#8a6a1f;font-weight:700;cursor:pointer;padding:6px 0" onclick="TXP.plan.ipr.push({c:'',mm:'0.2',col:''});txIprDraw()">＋ Add IPR</button>` : '') +
     (ipr.length ? '' : '<div class="tx-mut">No IPR yet. Add the ArchForm report, or add them by hand.</div>');
 }
 
 function txVisDraw() {
   const box = document.getElementById('txVis'); if (!box) return;
-  const ed = txEdit(), sch = TX.schedule(TXP.plan);
+  const ed = txEdit(), sch = TX.schedule(TXP.plan), total = Math.max(TXP.plan.U || 0, TXP.plan.L || 0);
   if (!(TXP.plan.visits || []).length) { box.innerHTML = '<div class="tx-mut" style="margin-top:8px">Tap “Auto-plan visits” to make the schedule.</div>'; return; }
-  box.innerHTML = sch.map((v, k) => `<div class="tx-vis"><div class="tx-vh"><b>${esc(v.name)}</b><span class="tx-mut">Sets</span>
-      ${k === 0 ? '<b>1</b>' : `<input type="number" min="2" value="${v.from}" ${ed ? '' : 'disabled'} onchange="txSetFrom(${k},+this.value)">`}<span class="tx-mut">to ${v.to}</span><span style="flex:1"></span>
-      ${ed && k > 0 ? `<button class="tx-x" onclick="txDelVisit(${k})">✕</button>` : ''}</div>
-      <ul>${v.ipr.map(x => `<li>${esc(x.c)} (${x.arch === 'U' ? 'Upper' : 'Lower'}) · <b>${esc(x.mm)} mm</b> · before #${v.from} · collision #${esc(x.col)}</li>`).join('') || '<li class="tx-mut">No IPR at this visit</li>'}</ul></div>`).join('') +
+  // A visit starts the set after the last visit ended (fixed). The planner sets where each visit ends.
+  box.innerHTML = sch.map((v, k) => `<div class="tx-vis"><div class="tx-vh"><b>${esc(v.name)}</b><span style="flex:1"></span>${ed && k > 0 ? `<button class="tx-x" onclick="txDelVisit(${k})">✕</button>` : ''}</div>
+      <div class="tx-vh" style="margin-top:4px"><span class="tx-mut">Sets</span><b>${v.from}</b><span class="tx-mut">to</span>
+      ${k < sch.length - 1 && ed ? `<input type="number" min="${v.from}" max="${total - 1}" value="${v.to}" onchange="txSetTo(${k},+this.value)">` : `<b>${v.to}</b>`}
+      <span class="tx-mut">(${v.to - v.from + 1} set${v.to === v.from ? '' : 's'})</span></div>
+      <ul>${v.ipr.map(x => `<li>${esc(x.c)} (${TX.archOf(x.c) === 'U' ? 'Upper' : 'Lower'}) · <b>${esc(x.mm)} mm</b><br><span class="tx-mut">Before #${v.from} · Collision #${esc(x.col)}</span></li>`).join('') || '<li class="tx-mut">No IPR at this visit</li>'}</ul></div>`).join('') +
     (ed ? `<button style="background:none;border:0;color:#8a6a1f;font-weight:700;cursor:pointer;padding:6px 0" onclick="txAddVisit()">＋ Add visit</button>` : '');
 }
 function txStarts() { return TX.schedule(TXP.plan).map(v => ({ from: v.from })); }
-function txSetFrom(k, n) { const s = txStarts(); if (n >= 2) s[k].from = n; TXP.plan.visits = s; txVisDraw(); txChanged(true); }
+// Visit k now ends at set n: the next visit starts at n+1 (later visits keep their own ends where possible).
+function txSetTo(k, n) {
+  const s = txStarts(), total = Math.max(TXP.plan.U || 0, TXP.plan.L || 0);
+  n = Math.max(s[k].from, Math.min(total - 1, n || 0));
+  s[k + 1].from = n + 1;
+  for (let i = k + 2; i < s.length; i++) if (s[i].from <= s[i - 1].from) s[i].from = s[i - 1].from + 1;
+  TXP.plan.visits = s.filter(v => v.from <= total); txVisDraw(); txChanged(true);
+}
 function txDelVisit(k) { const s = txStarts(); s.splice(k, 1); TXP.plan.visits = s; txVisDraw(); txChanged(true); }
+// A new visit splits the last one in half.
 function txAddVisit() {
   const s = txStarts(), total = Math.max(TXP.plan.U || 0, TXP.plan.L || 0), last = s[s.length - 1].from;
   if (last + 1 > total) return alert('No sets left for another visit.');
-  s.push({ from: Math.min(total, last + Math.max(1, Math.floor((total - last) / 2) || 1)) }); TXP.plan.visits = s; txVisDraw(); txChanged(true);
+  s.push({ from: last + Math.max(1, Math.ceil((total - last + 1) / 2)) }); TXP.plan.visits = s; txVisDraw(); txChanged(true);
 }
 function txAuto() {
   const p = TXP.plan;

@@ -88,7 +88,8 @@ window.TX = (function () {
     return out;
   };
   T.rowKey = (v, x) => [v.name, v.from, v.to, x ? x.c + x.mm + x.col : ''].join('|');
-  T.totals = p => { const s = { U: 0, L: 0 }; (p.ipr || []).forEach(x => s[x.arch === 'U' ? 'U' : 'L'] += +x.mm || 0); return { U: Math.round(s.U * 10) / 10, L: Math.round(s.L * 10) / 10 }; };
+  T.archOf = c => /^\s*[12]/.test(String(c || '')) ? 'U' : 'L';     // 11–28 upper, 31–48 lower
+  T.totals = p => { const s = { U: 0, L: 0 }; (p.ipr || []).forEach(x => s[T.archOf(x.c)] += +x.mm || 0); return { U: Math.round(s.U * 10) / 10, L: Math.round(s.L * 10) / 10 }; };
 
   // ---- 3. build the Tx plan PDF ----
   // With the ArchForm report: its labels become "0.3mm <#4" in blue and the schedule goes under the chart.
@@ -141,7 +142,7 @@ window.TX = (function () {
         if (prevKeys && !prevKeys.has(T.rowKey(v, x))) page.drawRectangle({ x: x0, y: y - 4 * k, width: x1 - x0, height: lh, color: rgb(1, 0.95, 0.8) });
         if (j === 0) { text(v.name, X[0], y, 8, fb); text('Set ' + v.from + (v.to > v.from ? '-' + v.to : ''), X[1], y, 8); }
         if (x) {
-          text(x.c + ' (' + (x.arch === 'U' ? 'Upper' : 'Lower') + ')', X[2], y, 8);
+          text(x.c + ' (' + (T.archOf(x.c) === 'U' ? 'Upper' : 'Lower') + ')', X[2], y, 8);
           text(x.mm + 'mm', X[3], y, 8, fb, blue); text('<#' + v.from, X[4], y, 8, fb, blue); text('#' + x.col, X[5], y, 8, fb, red);
         } else text('No IPR at this visit', X[2], y, 8, f, grey);
         y -= lh;
