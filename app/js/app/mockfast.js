@@ -16,6 +16,9 @@
   };
   window.bdlMockFastDraw = function () {
     const mk = typeof FX_KIND !== 'undefined' && FX_KIND === 'mockup';
+    // Mockup: no connectors and no work-type legend
+    document.querySelectorAll('#upper .bdl-drow, #lower .bdl-drow').forEach(r => { r.style.display = mk ? 'none' : 'grid'; });
+    const lg = document.getElementById('legend'); if (lg) lg.style.display = mk ? 'none' : '';
     ['upper', 'lower'].forEach(a => {
       const arch = document.getElementById(a); if (!arch) return;
       let bar = document.getElementById('bdlFast-' + a);
