@@ -57,7 +57,7 @@ function bdlLabMenus() {
   });
   ['clPills', 'attChip'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
   const note = document.querySelector('#staffApp .side-note');
-  if (note) note.innerHTML = '<b>Coming next</b>Shipments, case chat, finished photos, stock and clock-in are added in the next blocks.';
+  if (note) note.innerHTML = '<b>Coming next</b>Case chat, finished photos, stock and clock-in are added in the next blocks.';
   const side = document.querySelector('#staffApp .side');
   if (side && !document.getElementById('bdlLabOut')) {
     const both = (BDL.me.roles || []).includes('doctor');
@@ -174,15 +174,14 @@ renderCaseDetail = function (hostId, code, role) {
   if (host && c) host.querySelectorAll('.quick-bar *').forEach(el => {                 // "Handled by" = who took the case
     if (!el.children.length && /^Handled by /.test(el.textContent)) el.textContent = 'Handled by ' + (c.owner || '—');
   });
-  const col = document.getElementById(hostId + '-col');                  // By hand (PROSmile): lab staff carry it up, no name needed
-  if (col && c && c.delivery === 'By hand') {
-    const card = col.closest('.grid'), act = card && card.nextElementSibling;
-    if (card) card.outerHTML = '<p style="margin:4px 0 8px;line-height:1.6"><b>By hand</b><span style="display:block">Lab staff bring it up to the PROSmile surgery.</span></p>';
-    if (act) act.innerHTML = '<span class="muted" style="font-size:12px">No shipping charge.</span><button class="btn primary" onclick="bdlHandDone(\'' + c.code + '\',\'' + hostId + '\')">Mark delivered</button>';
-  }
-  const trk = document.getElementById(hostId + '-trk');                  // Block B: courier cost goes on the invoice
-  if (trk && !document.getElementById(hostId + '-cost')) {
-    trk.insertAdjacentHTML('afterend', '<input id="' + hostId + '-cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Courier cost RM (0 if free)" style="margin-top:6px">');
+  const dis = document.getElementById(hostId + '-col') || document.getElementById(hostId + '-trk');   // dispatch happens in Shipments
+  if (dis && c) {
+    const grid = dis.closest('.grid'), act = grid && grid.nextElementSibling;
+    const sh = SHIPMENTS.find(x => x.cases.includes(c.code));
+    if (grid) grid.outerHTML = '<p style="margin:4px 0 8px;line-height:1.6"><b>' + esc(c.delivery) + '</b>' +
+      (sh ? '<span style="display:block">In shipment ' + esc(sh.id) + (sh.method === 'courier' ? ' · waiting for the courier.' : '.') + '</span>'
+          : '<span style="display:block">Pack it in Shipments.</span><span style="display:block">Cases for the same doctor go in one pack.</span>') + '</p>';
+    if (act) act.innerHTML = '<span></span><button class="btn primary" onclick="staffShow(\'ship\')">🚚 Open Shipments</button>';
   }
   const comp = host && host.querySelector('.composer');
   if (comp && !host.querySelector('.bdl-soon')) {
@@ -191,8 +190,3 @@ renderCaseDetail = function (hostId, code, role) {
     const q = host.querySelector('.quick'); if (q) q.style.display = 'none';
   }
 };
-
-function bdlHandDone(code, hostId) {
-  if (!confirm('Delivered by hand to the PROSmile surgery?')) return;
-  bdlLabStep(code, 'dispatch', {}, hostId);
-}

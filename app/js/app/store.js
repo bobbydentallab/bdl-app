@@ -68,7 +68,7 @@ function bdlUiCase(s, doctorName) {
     delivery: f.delivery || (s.delivery === 'Self collection' ? 'Self pickup' : s.delivery === 'Internal (PROSmile)' ? 'By hand' : 'Courier'),
     status: s.status === 'Received' ? 'Delivered' : s.status,
     due: s.due ? bdlFmt(s.due, false) : (f.due || ''), dueKind: '', fee: Number(s.fee) || 0,
-    team: { D: '', P: '', F: '' }, log: log, ship: bdlShipOf(s), msgs: f.msgs || [], clinic: s.clinic
+    team: { D: '', P: '', F: '' }, log: log, ship: bdlShipOf(s), shipText: s.shipment || '', msgs: f.msgs || [], clinic: s.clinic
   });
 }
 
@@ -77,6 +77,11 @@ function bdlShipOf(s) {
   const t = String(s.shipment || '').trim();
   if (!t) return {};
   if (/^Collected by /.test(t)) return { collector: t.replace(/^Collected by /, '') };
+  let m = /^Collection ID (\S+)/.exec(t);                       // in the BDL box
+  if (m) return { courier: 'BDL collection box', tracking: m[1] };
+  m = /^Collection (\S+) · collected by (.+)$/.exec(t);
+  if (m) return { collector: m[2] + ' (' + m[1] + ')' };
+  if (/^By hand/.test(t)) return { collector: 'lab staff (by hand)' };
   const i = t.lastIndexOf(' ');
   return i > 0 ? { courier: t.slice(0, i), tracking: t.slice(i + 1) } : { tracking: t };
 }
