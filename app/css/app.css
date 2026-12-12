@@ -89,3 +89,8 @@ body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:no
 .arch.bdl-split .connector-dot{width:20px!important;height:20px!important;min-width:20px!important;pointer-events:auto!important;border:2px solid #b7bdc5;background:#fff;border-radius:50%}
 .arch.bdl-split .connector-dot::after{content:"";position:absolute;inset:-9px}
 .arch.bdl-split .connector-dot.active{background:#28a66a;border-color:#168044}
+/* Mockup quick pick (mockfast.js) */
+.bdl-fast{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.bdl-fast span{font-size:12px;font-weight:700;color:#6b7280;margin-right:2px}
+.bdl-fast button{padding:7px 11px;border-radius:999px;border:1px solid #d6d9de;background:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.bdl-fast button.on{background:#111;color:#C9A13A;border-color:#111}
