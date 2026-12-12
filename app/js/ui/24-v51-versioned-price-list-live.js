@@ -17,7 +17,7 @@ plAdd('3D Printed Model','1','Bite record for printing in occlusion',[['Upper',1
 plAdd('Bite Rim / Special Tray','1','Stone model / digital scan',[['Bite rim',20,'jaw'],['Special tray',30,'jaw']]);
 plAdd('Night Guard','1–2','Stone model / digital scan',[['2.0 mm (essential)',120,'jaw'],['3.0 mm (heavy duty)',150,'jaw']]);
 plAdd('Essix Retainer','','Stone model / digital scan',[['Standard Essix',50,'jaw'],['Custom Essix',80,'tooth'],['Printed model',10,'jaw']]);
-plAdd('Hawley Retainer','','Stone model / digital scan · colour/glitter/text/character max 2 combined',[['Standard',100,'jaw'],['Custom colour',25,'jaw'],['Add component',25,'pc'],['Add glitter',25,'jaw'],['Add text',25,'jaw'],['Add character',25,'jaw']]);
+plAdd('Hawley Retainer','','Stone model / digital scan · max 2 plate colours · 2 glitter colours · 2 characters',[['Standard',100,'jaw'],['Custom colour',25,'jaw'],['Add component',25,'pc'],['Add glitter',25,'jaw'],['Add text',25,'jaw'],['Add character',25,'jaw']]);
 [['Veneer',[100,250,325,325,0,0]],['Crown',[100,250,325,325,195,150]],['Onlay',[100,250,325,325,0,0]],['Bridge',[100,250,325,0,195,0]],['Wing',[35,70,70,0,0,70]]].forEach(([s,p])=>plAdd('Fixed Prostho · '+s,'',' Digital scan · bite record',['3D Printed','Zirconia','PFZ','E.max','PFM','All metal'].map((m,k)=>[m,p[k],'unit']).filter(r=>r[1])));
 plAdd('Digital scan surcharge','','Cases sent by digital scan',[['Printed model',10,'jaw']]);
 plAdd('Clear Aligner','','',[['Treatment plan',300,'case'],['Production · 10 sets',500,'jaw'],['Starter accessories (1st shipment)',200,'jaw'],['Refabricate tray',80,'tray'],['Refinement treatment plan',300,'case']]);

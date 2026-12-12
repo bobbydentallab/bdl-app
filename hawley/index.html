@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design your Hawley retainer · Bobby Dental Lab</title>
+<meta name="description" content="Pick the colours, glitter, name and character for your Hawley retainer, then send the design to your dentist. By Bobby Dental Lab, Kuantan.">
+<meta property="og:title" content="Design your Hawley retainer">
+<meta property="og:description" content="Pick your colours, glitter, name and character — then send it to your dentist.">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 Arial,sans-serif;background:#F4F4F2;color:#182338}
+.wrap{max-width:520px;margin:0 auto;background:#fff;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #eee}
+header img{height:36px}header a{font-size:12px;color:#111;font-weight:700}
+.hero{padding:14px 14px 4px}.hero h1{margin:0;font-size:22px}.hero p{margin:4px 0 0;color:#6b7280}
+.card{margin:10px;padding:0 12px 12px}
+#hkPrev{justify-content:center}#hkPrev .hk-svg{width:230px;height:192px}
+.send{margin:12px 10px;background:#111;color:#fff;border-radius:16px;padding:14px}.send h3{margin:0 0 4px;color:#C9A13A}
+.send .row{display:flex;gap:8px;margin-top:10px}.send button{flex:1;border:1px solid #d6d9de;background:#fff;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;font-size:14px}
+.send button.pri{background:#C9A13A;border-color:#C9A13A}
+.foot{padding:14px 14px 30px;font-size:12px;color:#6b7280;text-align:center}.foot a{color:#111;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;display:none;z-index:99}
+</style></head><body>
+<div class="wrap">
+ <header><img src="../app/assets/bdl-logo-light.jpg" alt="Bobby Dental Lab"><span style="font-size:12px;font-weight:700">Kuantan</span></header>
+ <div class="hero"><h1>Design your Hawley retainer</h1><p>Pick the colours and extras. Your dentist checks it before we make it.</p></div>
+ <div class="card"><div class="hk-prev" id="hkPrev"></div><div id="hkTabs"></div></div>
+ <div class="send"><h3>Done? Send it to your dentist</h3><div style="font-size:13px;color:#ccc">Your design is saved in the link. Send it to your dentist (or the clinic) on WhatsApp.</div>
+  <div class="row"><button class="pri" onclick="sendWa()">WhatsApp my dentist</button><button onclick="copyLink()">Copy link</button></div></div>
+ <div class="foot">Made by <b>Bobby Dental Lab</b>, Kuantan · Retainers, crowns, dentures &amp; aligners<br><small>Your dentist confirms the final design and price.</small></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../app/js/app/hawley-core.js"></script>
+<script>
+const K = HWK;
+K.cur = K.load(location.hash) || K.neu();
+K.ctx = { lower: false, comp: false };
+function link() { return location.origin + location.pathname + '#' + K.code(K.cur); }
+function draw(typing) {
+  document.getElementById('hkPrev').innerHTML = K.svg(K.cur, 'U');
+  if (!typing) document.getElementById('hkTabs').innerHTML = K.tabs();
+  else { const t = document.querySelector('#hkTabs .hk-tabs'), tmp = document.createElement('div'); tmp.innerHTML = K.tabs(); t.replaceWith(tmp.querySelector('.hk-tabs')); }
+  history.replaceState(null, '', '#' + K.code(K.cur));   // the link always holds the latest design
+}
+K.onChange = draw;
+function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 2200); }
+function message() { return 'Hi Doctor, this is my Hawley retainer design: ' + link(); }
+function sendWa() { location.href = 'https://wa.me/?text=' + encodeURIComponent(message()); }
+function copyLink() { (navigator.clipboard ? navigator.clipboard.writeText(link()) : Promise.reject()).then(() => toast('Link copied ✓'), () => prompt('Copy this link:', link())); }
+draw();
+</script></body></html>

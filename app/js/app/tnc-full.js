@@ -56,7 +56,7 @@ const BDL_TNC_FULL = {
       'no unwanted tooth movement happens between the day the scan is taken and the day the appliance is issued, and',
       'the time between fabrication and issue is not too long.']],
     'A poor fit caused by tooth movement after the scan is not a lab fault.',
-    'Hawley retainers: colour, glitter, text and character can be combined, **maximum two**. Each add-on is charged as in the price list.',
+    'Hawley retainers: base plate up to **two colours**, glitter up to **two colours**, up to **two characters**, text up to 10 letters — all can be combined. Each add-on is charged as in the price list. A character not in our list is a **pre-order** (about 7–14 weeks).',
     'Night guard thickness (2.0 mm or 3.0 mm) **must** be chosen. A form without it is incomplete, and no lab work is created until it is filled in.',
     'Lost or broken retainers are a new case at the normal price.'
   ],
@@ -134,7 +134,7 @@ const BDL_TNC_SUM = {
         'Digital scan cases need a full-jaw model (RM15).',
         'Repairs: see the Repairs section.'],
   ret: ['Made on the scan or model we receive. It fits well if no teeth move between the scan and the issue day, and it is issued soon after it is made.',
-        'Hawley add-ons (colour, glitter, text, character): two at most.',
+        'Hawley add-ons: up to 2 plate colours, 2 glitter colours and 2 characters; text up to 10 letters.',
         'Night guard thickness (2 or 3 mm) must be chosen.',
         'Lost or broken retainers are a new case.'],
   ali: ['Treatment plan RM300. Production starts only after you approve it.',
