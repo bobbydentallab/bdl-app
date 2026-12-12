@@ -114,11 +114,11 @@ function cfLeaf() {
 const cfSubMissing = m => /submission|scanner|scan file|stl|courier|ship/i.test(m);
 const CF_SECS = [
   { id: 'make', t: 'What are we making?', done: () => cfMade(), sum: () => [WZG.g, WZG.s, WZG.k].filter(Boolean).join(' › ') },
-  { id: 'det', t: 'Case details', done: () => cfMade() && !wzMissing().some(m => !cfSubMissing(m)), sum: () => { try { return wzDetailLines().map(s => s.trim()).filter(Boolean).slice(0, 3).join(' · '); } catch (e) { return ''; } }, btn: true },
+  { id: 'det', t: 'Case details', done: () => cfMade() && !wzMissing().some(m => !cfSubMissing(m)), sum: () => { try { return wzDetailLines().map(s => s.trim()).filter(Boolean).slice(0, 6); } catch (e) { return ''; } }, btn: true },
   { id: 'send', t: 'How do you send the case?', done: () => { const r = document.querySelector('input[name="submissionMethod"]:checked'); return !!r && !(/upload to portal/.test(r.value) && !((document.getElementById('scanUp') || {}).files || []).length && !(typeof BDL_FILES !== 'undefined' && BDL_FILES.size)); },
-    sum: () => { const r = document.querySelector('input[name="submissionMethod"]:checked'); if (!r) return ''; const b = r.closest('label').querySelector('b').textContent; return /cloud/.test(r.value) ? b + ' · ' + ((document.getElementById('scannerBrand') || {}).value || '') : b; }, btn: true },
+    sum: () => { const r = document.querySelector('input[name="submissionMethod"]:checked'); if (!r) return ''; const b = r.closest('label').querySelector('b').textContent; return /cloud/.test(r.value) ? [b, (document.getElementById('scannerBrand') || {}).value || ''] : b; }, btn: true },
   { id: 'del', t: 'Delivery', done: () => !!document.querySelector('input[name="wzDelivery"]:checked'),
-    sum: () => { const r = document.querySelector('input[name="wzDelivery"]:checked'); if (!r) return ''; const s = document.getElementById('wzShipSel'); return r.value + (r.value === 'Courier' && s && s.selectedIndex >= 0 ? ' · ' + s.options[s.selectedIndex].text : ''); }, btn: true }
+    sum: () => { const r = document.querySelector('input[name="wzDelivery"]:checked'); if (!r) return ''; const s = document.getElementById('wzShipSel'); return r.value === 'Courier' && s && s.selectedIndex >= 0 ? [r.value, s.options[s.selectedIndex].text] : r.value; }, btn: true }
 ];
 
 // Build the sections once and move the existing form parts into them.
@@ -165,7 +165,9 @@ function cfRefresh() {
     const ready = s.id === 'make' || cfMade();
     el.className = 'cf-acc' + (open ? ' open' : '') + (done && !open ? ' done' : '') + (!ready ? ' locked' : '');
     el.querySelector('.cf-n').textContent = done && !open ? '✓' : i + 1;
-    el.querySelector('.cf-ht small').textContent = open ? (s.id === 'make' ? 'Tap one' : 'Answer below') : done ? s.sum() : ready ? 'Tap to answer' : 'After the step above';
+    const txt = open ? (s.id === 'make' ? 'Tap one' : 'Answer below') : done ? s.sum() : ready ? 'Tap to answer' : 'After the step above';
+    // one item per row (never one long sentence)
+    el.querySelector('.cf-ht small').innerHTML = [].concat(txt).filter(Boolean).map(x => '<span style="display:block">' + esc(x) + '</span>').join('');
   });
 }
 const _cfLayout = wzLayout;

@@ -9,7 +9,7 @@ function urgentPct(req,std){const gap=workBetween(req,std);const q=CASES.filter(
 wzExpected=function(){const d=addWork(TODAY,wzTatDays());return d.getDate()+' '+MON_[d.getMonth()];};
 let WZ_URG=null,WZ_NG='';
 const _v53rev=wzRenderReview;wzRenderReview=function(){_v53rev();const box=document.querySelector('#wzP3 .ref-review-table');if(!box)return;const std=addWork(TODAY,wzTatDays());
- const tr=[...box.querySelectorAll('tr')].find(r=>/Expected ready/.test(r.textContent));if(tr)tr.querySelector('td').innerHTML=`<b>${fmtLong(std)}</b> <small class="muted">· ${wzTatDays()} working days · lab closed on Fridays</small>`;
+ const tr=[...box.querySelectorAll('tr')].find(r=>/Expected ready/.test(r.textContent));if(tr)tr.querySelector('td').innerHTML=`<b>${fmtLong(std)}</b><br><small class="muted">${wzTatDays()} working day${wzTatDays()>1?'s':''}<br>Lab closed on Fridays</small>`;
  const ng=/night guard/i.test(wzDetail());
  const nb=document.querySelector('#wzP3 .next-box');nb.insertAdjacentHTML('beforebegin',`
  <div class="urg-box"><label class="setting-row" style="margin:0"><input type="checkbox" id="wzUrg" ${WZ_URG?'checked':''} onchange="WZ_URG=this.checked?{date:ymd(addWork(TODAY,Math.max(1,wzTatDays()-1)))}:null;wzRenderReview()"> <b>I need it sooner (urgent)</b></label>

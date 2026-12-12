@@ -157,7 +157,7 @@ function renderCaseDetail(hostId,code,role){
   <div class="cd-grid">
    <div style="display:flex;flex-direction:column;gap:18px">
     <div class="card" style="margin:0;max-width:none"><h3 style="margin-top:0">Case details</h3>
-     <div class="kv"><span>Service</span><b>${esc(c.service)}</b></div><div class="kv"><span>Details</span><b>${esc(c.detail)}</b></div><div class="kv"><span>Files / model</span><b>${esc(c.sub)}</b></div><div class="kv"><span>Delivery</span><b>${esc(c.delivery)}</b></div><div class="kv"><span>Required by</span><b>${esc(c.due)}</b></div>${priceRow}${role==='doctor'?'':`<div class="kv"><span>Team</span><b>D: ${c.team.D||'—'} · P: ${c.team.P||'—'} · F: ${c.team.F||'—'}</b></div>`}
+     <div class="kv"><span>Service</span><b>${esc(c.service)}</b></div><div class="kv"><span>Details</span><b>${typeof bdlDetailRows==='function'?bdlDetailRows(c):esc(c.detail)}</b></div><div class="kv"><span>Files / model</span><b>${esc(c.sub)}</b></div><div class="kv"><span>Delivery</span><b>${esc(c.delivery)}</b></div><div class="kv"><span>Required by</span><b>${esc(c.due)}</b></div>${priceRow}${role==='doctor'?'':`<div class="kv"><span>Team</span><b>D: ${c.team.D||'—'} · P: ${c.team.P||'—'} · F: ${c.team.F||'—'}</b></div>`}
      ${invActions}<p class="muted" style="font-size:12px;margin:12px 0 0">The full submitted form (tooth chart, arch configuration, notes) opens from here in the real app.</p></div>
     <div class="card" style="margin:0;max-width:none"><h3 style="margin-top:0">History</h3><div class="vtl">${vt}</div><p class="muted" style="font-size:11px;margin:10px 0 0">${role==='doctor'?'You get an email at every step.':'Doctor is emailed at every step automatically.'}</p></div>
    </div>

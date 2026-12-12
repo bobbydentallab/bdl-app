@@ -5,7 +5,7 @@ let SHIP_FEE=7.5;const INTERNAL_CLINICS=['PROSmile Kuantan'],DOC_CLINIC={'Dr A':
 const isInternal=d=>INTERNAL_CLINICS.includes(DOC_CLINIC[d]);
 const isScan=()=>/Digital Scan/.test(document.querySelector('input[name="submissionMethod"]:checked')?.value||'');
 const plLink=`<div class="pl-link">Prices: <a href="#" onclick="publicPL();return false">see the live price list ↗</a> · your total shows at the bottom.</div>`;
-const tatHint=k=>`<small class="tat-hint">⏱ about ${TAT_OPT[k]} working day${TAT_OPT[k]>1?'s':''} · exact date on the review page</small>`;
+const tatHint=k=>`<small class="tat-hint">⏱ about ${TAT_OPT[k]} working day${TAT_OPT[k]>1?'s':''}<br>Exact date on the review page</small>`;
 const toothSvg=(n,on,extra='')=>`<button type="button" class="tsv ${on?'on':''} ${extra}" data-n="${n}"><svg viewBox="0 0 40 48"><path d="M8 5 C3 8 3 17 6 24 C8 29 10 31 11 39 C12 45 16 45 18 38 L20 31 L22 38 C24 45 28 45 29 39 C30 31 32 29 34 24 C37 17 37 8 32 5 C27 1 23 5 20 6 C17 5 13 1 8 5Z"/><text x="20" y="25" text-anchor="middle">${n}</text></svg></button>`;
 const ARCH_IDS={U:[17,16,15,14,13,12,11,21,22,23,24,25,26,27],L:[47,46,45,44,43,42,41,31,32,33,34,35,36,37]};
 
@@ -66,7 +66,7 @@ function remTryIn(){const m=document.getElementById('removableModule');if(!m)ret
  const fee=isInternal(CURRENT_DOCTOR)?'· shipping waived (PROSmile)':'· the extra trip is charged at courier cost';
  const w=remWin(),fab=w&&w.S&&remArches().some(a=>w.S[a].service==='Fabricate');b.innerHTML=(fab?`<div class="price-card" style="margin-top:14px"><h3 style="margin:0 0 6px">Shade / reference photos</h3><input type="file" multiple accept="image/*" onchange="RM_PHOTO=this.files.length?this.files[0].name:'';if(RM_PHOTO){RM_NOPHOTO=false;remTryIn()}">${RM_PHOTO?`<small class="muted"> ✓ ${esc(RM_PHOTO)}</small>`:''}<label class="setting-row" style="margin-top:8px"><input type="checkbox" ${RM_NOPHOTO?'checked':''} onchange="RM_NOPHOTO=this.checked;remTryIn()"> I don't have photos for this case</label>${RM_NOPHOTO?'<div class="notice warn-notice" style="margin:6px 0 0">No shade photo: any colour mismatch is at the doctor\'s own risk — the lab is not responsible for shade disputes.</div>':''}</div>`:'')+`<div class="price-card" style="margin-top:14px"><h3 style="margin:0 0 6px">Do you need a try-in stage?</h3><div class="submission-choices"><label class="submission-choice"><input type="radio" name="remTry" ${!TRYIN?'checked':''} onchange="TRYIN=false;remTryIn()"><span><b>No</b><small>Straight to the finished denture</small></span></label><label class="submission-choice"><input type="radio" name="remTry" ${TRYIN?'checked':''} onchange="TRYIN=true;remTryIn()"><span><b>Yes, try-in first</b><small>Try-in piece ${rm(plPrice('Try-in piece')||20)} per arch ${fee} · adds about ${TAT_OPT['Try-in stage (extra)']} working days</small></span></label></div></div>`;}
 function remArches(){const w=remWin();return w&&w.S&&w.act?['upper','lower'].filter(a=>w.act(a)):[];}
-function tatR(s){return `<span class="tat">⏱ about ${TAT_OPT[remKey(s)]} working day(s) · exact date on the review page</span>`;}
+function tatR(s){return `<span class="tat">⏱ about ${TAT_OPT[remKey(s)]} working day(s)<br>Exact date on the review page</span>`;}
 let RM_NOPHOTO=false,RM_PHOTO='';
 
 // ---------- retainer: Essix flow ----------

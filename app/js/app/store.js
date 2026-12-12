@@ -65,7 +65,7 @@ function bdlUiCase(s, doctorName) {
   return Object.assign({}, f, {
     code: s.id, patient: s.patient, pid: f.pid || '', doctor: doctorName,
     service: f.service || BDL_SHORT[s.service] || s.service, detail: s.detail || f.detail || '', sub: s.filesFrom || f.sub || '',
-    delivery: f.delivery || (s.delivery === 'Self collection' ? 'Self pickup' : 'Courier'),
+    delivery: f.delivery || (s.delivery === 'Self collection' ? 'Self pickup' : s.delivery === 'Internal (PROSmile)' ? 'By hand' : 'Courier'),
     status: s.status === 'Received' ? 'Delivered' : s.status,
     due: s.due ? bdlFmt(s.due, false) : (f.due || ''), dueKind: '', fee: Number(s.fee) || 0,
     team: { D: '', P: '', F: '' }, log: log, ship: bdlShipOf(s), msgs: f.msgs || [], clinic: s.clinic

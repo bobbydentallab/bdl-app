@@ -29,6 +29,7 @@ wzSubmit = async function () {
     return;
   }
   c.code = r.caseId;
+  if (r.practice) { c.practice = true; done.insertAdjacentHTML('afterbegin', '<div class="notice" style="margin-bottom:10px">🧪 <b>Practice case</b><br>The lab does not make practice cases.</div>'); }
   c.log = { 'Pending Acceptance': bdlFmt(r.receivedAt) };
   done.innerHTML = done.innerHTML.split(tmp).join(r.caseId);
   NOTI.forEach(x => { x.text = x.text.split(tmp).join(r.caseId); });
