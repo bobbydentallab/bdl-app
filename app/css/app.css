@@ -39,7 +39,7 @@ body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:no
 .bdl-drcl{background:#f3f4f6;border:1px solid var(--line);border-radius:10px;padding:9px 12px;line-height:1.35}
 .bdl-drcl b,.bdl-drcl span{display:block}.bdl-drcl span{color:#5b6576;font-size:13px}
 /* Sidebar arrow (mobile only) */
-.bdl-ic{font-style:normal}
+.bdl-ic{font-style:normal}.bdl-ic svg{vertical-align:-2px}
 .bdl-sidetog{display:none}
 @media(max-width:700px){
   .side{position:relative}
@@ -56,3 +56,27 @@ body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:no
   body.bdl-side-open .side .bdl-signout{text-align:left;padding:8px 10px}
   body.bdl-side-open::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:59}
 }
+/* New case: fold-up sections (casefold.js, mockup V71 layout 1) */
+.cf-acc{background:#fff;border:1.5px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.cf-acc.open{border-color:var(--gold);box-shadow:0 0 0 3px #f5e9c8}
+.cf-h{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
+.cf-n{width:26px;height:26px;border-radius:50%;background:#ebebe6;color:#888;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cf-acc.open .cf-n{background:var(--gold);color:#111}.cf-acc.done .cf-n{background:#2e8b57;color:#fff}
+.cf-ht{min-width:0}.cf-ht b{display:block;font-size:15px}.cf-ht small{display:block;color:#748094;font-size:12px;margin-top:2px}
+.cf-acc.done .cf-ht small{color:#2e8b57;font-weight:700}
+.cf-ch{margin-left:auto;color:#2a5bd7;font-weight:700;font-size:13px;display:none}.cf-acc.done .cf-ch{display:block}
+.cf-acc.locked{opacity:.55}.cf-acc.locked .cf-h{cursor:default}
+.cf-b,.cf-done{display:none;padding:0 14px 14px}.cf-acc.open .cf-b,.cf-acc.open .cf-done{display:block}
+.cf-done .btn{width:100%;padding:12px}
+.cf-b .card{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important}
+.cf-q{font-weight:700;font-size:13px;margin:4px 0 6px}
+.cf-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0;cursor:pointer;font:inherit;color:inherit}
+.cf-opt b{display:block;font-size:15px}.cf-opt small{display:block;color:#748094;font-size:12px;margin-top:2px}.cf-opt span{margin-left:auto;color:var(--gold);font-size:20px;font-weight:700}
+.cf-opt.soon{opacity:.5;cursor:not-allowed}.cf-opt.soon span{font-size:11px;color:#999}
+.cf-crumb{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;margin:0 0 8px}.cf-crumb b{background:#111;color:var(--gold);padding:4px 9px;border-radius:12px}.cf-crumb i{font-style:normal;color:#aaa}
+.cf-crumb button{border:0;background:none;color:#2a5bd7;font-weight:700;cursor:pointer;font-size:12px}
+/* Denture repair form */
+.rep-list{display:grid;gap:6px}.rep-row{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}
+.rep-row.on{border-color:var(--gold);background:#fffaf0}.rep-row b{display:block;font-size:14px}.rep-row small{display:block;color:#748094;font-size:12px}
+.rep-n{margin-left:auto;display:flex;align-items:center;gap:8px}.rep-n button,.rep-t{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.rep-t{margin-left:auto}.rep-row.on .rep-t{background:#2e8b57;border-color:#2e8b57;color:#fff}
