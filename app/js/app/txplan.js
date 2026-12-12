@@ -58,7 +58,7 @@ function txNav() {
   if (!(BDL.lab && BDL.lab.me && BDL.lab.me.isOwner) || document.getElementById('stNav-txplan')) return;
   const board = document.getElementById('stNav-board'); if (!board) return;
   if (BDL_LAB_NAV.indexOf('txplan') < 0) BDL_LAB_NAV.push('txplan');
-  board.insertAdjacentHTML('afterend', '<button class="nav bdl-owner-nav" id="stNav-txplan" onclick="bdlTxList()">◎ <span>Tx Plan</span></button>');
+  board.insertAdjacentHTML('afterend', '<button class="nav bdl-owner-nav" id="stNav-txplan" onclick="bdlTxList()">📐 <span>Tx Plan</span></button>');
 }
 const _txLabMenus = bdlLabMenus;
 bdlLabMenus = function () { txNav(); return _txLabMenus.apply(this, arguments); };
@@ -307,3 +307,10 @@ async function txDecide(caseId, ok) {
   catch (e) { bdlBusy(null); alert(e.message); }
 }
 function txDrLoadAgain(code) { const b = document.getElementById('txDr'); if (b) { b.innerHTML = '<h3>Treatment plan</h3><div class="tx-mut">Loading…</div>'; txDrLoad(code); } }
+
+// "⇄ Planner portal": open the lab side straight on the Tx Plan list.
+const _txLabStart = bdlLabStart;
+bdlLabStart = async function () {
+  await _txLabStart.apply(this, arguments);
+  if (localStorage.getItem('bdl.open') === 'txplan') { localStorage.removeItem('bdl.open'); bdlTxList(); }
+};

@@ -6,13 +6,21 @@ function bdlPracticeOn() { return !!(BDL.me && BDL.me.practice && BDL.me.practic
 function bdlPracticeBanner() {
   const view = document.getElementById('dashboardView'); if (!view) return;
   let box = document.getElementById('bdlPracBox');
-  if (!bdlPracticeOn()) { if (box) box.remove(); return; }
+  if (!bdlPracticeOn()) {
+    if (!bdlIsOwner()) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement('div'); box.id = 'bdlPracBox'; view.insertBefore(box, view.firstChild); }
+    box.innerHTML = `<div class="notice" style="margin:10px 0;line-height:1.6">🧪 <b>Owner practice mode</b>
+      <span style="display:block">Try cases on both sides: you send them here, and only you see them on the lab side and Tx Plan.</span>
+      <span style="display:block">No emails, no invoices, staff do not see them.</span>
+      <button class="btn" style="margin-top:8px" onclick="bdlPracticeStart()">Turn on practice mode</button></div>`;
+    return;
+  }
   if (!box) { box = document.createElement('div'); box.id = 'bdlPracBox'; view.insertBefore(box, view.firstChild); }
   const p = BDL.me.practice;
   const used = Math.max(p.used, CASES.filter(c => /^PRAC-/.test(c.code)).length);
   box.innerHTML = `<div class="notice" style="margin:10px 0;line-height:1.6">🧪 <b>Practice mode</b>
     <span style="display:block">You have used ${Math.min(used, p.max)} of ${p.max} practice cases.</span>
-    <span style="display:block">The lab does not make practice cases.</span>
+    <span style="display:block">${bdlIsOwner() ? 'Only you see them on the lab side and Tx Plan.' : 'The lab does not make practice cases.'}</span>
     <span style="display:block">Ready for real patients? Tap the button below.</span>
     <button class="btn primary" style="margin-top:8px" onclick="bdlStartReal()">Start real cases</button></div>`;
 }
@@ -76,4 +84,13 @@ async function bdlDeleteGo(code) {
     if (document.body.classList.contains('bdl-lab')) staffShow('board'); else await bdlLoad();
     toast('Case ' + code + ' deleted.');
   } catch (e) { closeModal(); alert('Not deleted: ' + e.message); }
+}
+
+async function bdlPracticeStart() {
+  try {
+    const r = await BDL.api('practiceStart');
+    BDL.me = r.me;
+    bdlPracticeBanner();
+    toast('Practice mode is on. New cases are practice cases.');
+  } catch (e) { alert('Could not turn on practice mode: ' + e.message); }
 }

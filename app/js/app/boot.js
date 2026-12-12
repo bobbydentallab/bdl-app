@@ -41,7 +41,9 @@ function bdlSideExtras() {
   if (side && !document.getElementById('bdlSignOut')) {
     const r = BDL.me.roles || [];
     if (r.indexOf('staff') >= 0 || r.indexOf('owner') >= 0)
-      side.insertAdjacentHTML('beforeend', '<button class="bdl-signout" onclick="bdlSwitchSide(\'lab\')">⇄ Lab portal</button>');
+      side.insertAdjacentHTML('beforeend', '<button class="bdl-signout" onclick="bdlSwitchSide(\'lab\')">🔬 Lab portal</button>');
+    if (r.indexOf('owner') >= 0)
+      side.insertAdjacentHTML('beforeend', '<button class="bdl-signout" onclick="bdlSwitchSide(\'planner\')">📐 Planner portal</button>');
     side.insertAdjacentHTML('beforeend', '<button id="bdlSignOut" class="bdl-signout" onclick="if(confirm(\'Sign out of BDL on this device?\'))BDL.signOut()">Sign out</button>');
   }
 }

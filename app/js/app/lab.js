@@ -6,7 +6,7 @@ const BDL_LAB_NAV = ['board', 'ospros', 'osortho'];        // menus that work wi
 
 function bdlUiLabCase(s) {
   const c = bdlUiCase(s, s.doctorName);
-  c.delivery = s.delivery === 'Courier' ? 'Courier' : 'Self pickup';
+  c.delivery = s.delivery === 'Courier' ? 'Courier' : s.delivery === 'Internal (PROSmile)' ? 'By hand' : 'Self pickup';
   c.clinic = s.clinicName;
   c.owner = s.handledBy || '';
   c.team = s.team || { D: '', P: '', F: '' };
@@ -61,13 +61,17 @@ function bdlLabMenus() {
   const side = document.querySelector('#staffApp .side');
   if (side && !document.getElementById('bdlLabOut')) {
     const both = (BDL.me.roles || []).includes('doctor');
-    side.insertAdjacentHTML('beforeend', (both ? '<button class="bdl-signout" onclick="bdlSwitchSide(\'doctor\')">⇄ Doctor portal</button>' : '') +
+    const own = BDL.lab && BDL.lab.me && BDL.lab.me.isOwner;
+    side.insertAdjacentHTML('beforeend', (both ? '<button class="bdl-signout" onclick="bdlSwitchSide(\'doctor\')">🩺 Doctor portal</button>' : '') +
+      (own ? '<button class="bdl-signout" onclick="bdlSwitchSide(\'planner\')">📐 Planner portal</button>' : '') +
       '<button id="bdlLabOut" class="bdl-signout" onclick="if(confirm(\'Sign out of BDL on this device?\'))BDL.signOut()">Sign out</button>');
   }
 }
 
 function bdlSwitchSide(side) {
-  localStorage.setItem('bdl.role', side === 'lab' ? 'staff' : 'doctor');
+  if (side === 'planner' && document.body.classList.contains('bdl-lab') && typeof bdlTxList === 'function') return bdlTxList();
+  localStorage.setItem('bdl.role', side === 'doctor' ? 'doctor' : 'staff');
+  if (side === 'planner') localStorage.setItem('bdl.open', 'txplan'); else localStorage.removeItem('bdl.open');
   location.reload();
 }
 
@@ -170,6 +174,12 @@ renderCaseDetail = function (hostId, code, role) {
   if (host && c) host.querySelectorAll('.quick-bar *').forEach(el => {                 // "Handled by" = who took the case
     if (!el.children.length && /^Handled by /.test(el.textContent)) el.textContent = 'Handled by ' + (c.owner || '—');
   });
+  const col = document.getElementById(hostId + '-col');                  // By hand (PROSmile): lab staff carry it up, no name needed
+  if (col && c && c.delivery === 'By hand') {
+    const card = col.closest('.grid'), act = card && card.nextElementSibling;
+    if (card) card.outerHTML = '<p style="margin:4px 0 8px;line-height:1.6"><b>By hand</b><span style="display:block">Lab staff bring it up to the PROSmile surgery.</span></p>';
+    if (act) act.innerHTML = '<span class="muted" style="font-size:12px">No shipping charge.</span><button class="btn primary" onclick="bdlHandDone(\'' + c.code + '\',\'' + hostId + '\')">Mark delivered</button>';
+  }
   const trk = document.getElementById(hostId + '-trk');                  // Block B: courier cost goes on the invoice
   if (trk && !document.getElementById(hostId + '-cost')) {
     trk.insertAdjacentHTML('afterend', '<input id="' + hostId + '-cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Courier cost RM (0 if free)" style="margin-top:6px">');
@@ -181,3 +191,8 @@ renderCaseDetail = function (hostId, code, role) {
     const q = host.querySelector('.quick'); if (q) q.style.display = 'none';
   }
 };
+
+function bdlHandDone(code, hostId) {
+  if (!confirm('Delivered by hand to the PROSmile surgery?')) return;
+  bdlLabStep(code, 'dispatch', {}, hostId);
+}
