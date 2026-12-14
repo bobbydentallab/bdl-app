@@ -63,11 +63,6 @@ bdlSideExtras = function () {
   _bdlPoSide.apply(this, arguments);
   bdlPortalButtons(document.querySelector('#doctorApp .side'), 'doctor');
 };
-const _bdlPoBanner = bdlPracticeBanner;
-bdlPracticeBanner = function () {
-  if (bdlOwnerMe() && !bdlPracticeOn()) { const b = document.getElementById('bdlPracBox'); if (b) b.remove(); return; }
-  return _bdlPoBanner.apply(this, arguments);
-};
 // "Delete case" only in the Owner portal.
 bdlIsOwner = function () { return bdlOwnerMe() && document.body.classList.contains('bdl-p-owner'); };
 
@@ -84,8 +79,10 @@ function bdlOwnerDashHTML() {
     <div class="card" style="max-width:none"><div class="dash-head"><h3 style="margin:0">💰 Billing & Invoices</h3><button class="btn sm primary" onclick="bdlOwnerBill()">Open</button></div>
       <p class="muted" style="margin:6px 0 0">Verify receipts, mark paid, see open invoices.</p></div>
     <div class="card" style="max-width:none"><h3 style="margin-top:0">🧪 Practice mode (your doctor account)</h3>
-      ${pr.on ? `<p style="margin:0;line-height:1.6"><span style="display:block">On: ${pr.used || 0} of ${pr.max || 10} practice cases used.</span><span style="display:block">Send cases in the Doctor portal. End it there with "Start real cases".</span></p>`
-        : `<p class="muted" style="margin:0 0 8px;line-height:1.6"><span style="display:block">Try cases on every side.</span><span style="display:block">Only you see them. No emails, no invoices.</span></p><button class="btn" onclick="bdlPracticeStart().then(()=>staffShow('owdash'))">Turn on practice mode</button>`}</div>
+      <p style="margin:0 0 8px;line-height:1.6"><span style="display:block">${pr.on ? 'On: ' + (pr.used || 0) + ' of ' + (pr.max || 10) + ' practice cases used.' : 'Off.'}</span>
+        <span style="display:block">Switch it in the Doctor portal: menu → 🧪 Practice mode.</span><span style="display:block">Orange bar on top = practice.</span>
+        <span style="display:block">Your practice cases show here and on the Lab side with 🧪. No emails, no invoices.</span></p>
+      <button class="btn" onclick="bdlSwitchSide('doctor')">🩺 Open Doctor portal</button></div>
     <div class="card" style="max-width:none"><h3 style="margin-top:0">Cases (open + last 14 days)</h3><p class="muted" style="margin:0 0 6px">Open a case to see it or 🗑 delete it.</p>
       ${rows ? `<table class="otable"><tbody>${rows}</tbody></table>` : '<p class="muted">No cases.</p>'}</div>
     <div class="card" style="max-width:none"><h3 style="margin-top:0">Coming next here</h3><p class="muted" style="margin:0;line-height:1.6">

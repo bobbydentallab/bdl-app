@@ -2,49 +2,81 @@
 // "Start real cases" deletes them. Dr Bobby (owner) can delete any case from its case page.
 
 function bdlPracticeOn() { return !!(BDL.me && BDL.me.practice && BDL.me.practice.on); }
+function bdlPracticeLeft() {
+  const p = (BDL.me && BDL.me.practice) || {};
+  const used = Math.max(p.used || 0, p.on && !bdlPracticeIsOwner() && typeof CASES !== 'undefined' ? CASES.filter(c => /^PRAC-/.test(c.code)).length : 0);
+  return Math.max((p.max || 10) - used, 0);
+}
+function bdlPracticeIsOwner() { return ((BDL.me && BDL.me.roles) || []).indexOf('owner') >= 0; }
 
-function bdlPracticeBanner() {
-  const view = document.getElementById('dashboardView'); if (!view) return;
-  let box = document.getElementById('bdlPracBox');
-  if (!bdlPracticeOn()) {
-    if (!bdlIsOwner()) { if (box) box.remove(); return; }
-    if (!box) { box = document.createElement('div'); box.id = 'bdlPracBox'; view.insertBefore(box, view.firstChild); }
-    box.innerHTML = `<div class="notice" style="margin:10px 0;line-height:1.6">🧪 <b>Owner practice mode</b>
-      <span style="display:block">Try cases on both sides: you send them here, and only you see them on the lab side and Tx Plan.</span>
-      <span style="display:block">No emails, no invoices, staff do not see them.</span>
-      <button class="btn" style="margin-top:8px" onclick="bdlPracticeStart()">Turn on practice mode</button></div>`;
-    return;
-  }
-  if (!box) { box = document.createElement('div'); box.id = 'bdlPracBox'; view.insertBefore(box, view.firstChild); }
-  const p = BDL.me.practice;
-  const used = Math.max(p.used, CASES.filter(c => /^PRAC-/.test(c.code)).length);
-  box.innerHTML = `<div class="notice" style="margin:10px 0;line-height:1.6">🧪 <b>Practice mode</b>
-    <span style="display:block">You have used ${Math.min(used, p.max)} of ${p.max} practice cases.</span>
-    <span style="display:block">${bdlIsOwner() ? 'Only you see them on the lab side and Tx Plan.' : 'The lab does not make practice cases.'}</span>
-    <span style="display:block">Ready for real patients? Tap the button below.</span>
-    <button class="btn primary" style="margin-top:8px" onclick="bdlStartReal()">Start real cases</button></div>`;
+// Practice mode works like a staging site: only practice cases (PRAC-…) are shown, with an orange bar on top.
+// Real mode shows only real cases. Nothing is deleted when switching.
+const _bdlPracFill = bdlFill;
+bdlFill = function (me, cases) {
+  const prac = bdlPracticeOn();
+  return _bdlPracFill(me, (cases || []).filter(c => /^PRAC-/.test(c.id) === prac));
+};
+
+function bdlPracticeBanner() {                                     // the orange bar (doctor portal only)
+  const main = document.querySelector('#doctorApp .main'); if (!main) return;
+  let bar = document.getElementById('bdlPracBar');
+  const old = document.getElementById('bdlPracBox'); if (old) old.remove();
+  document.body.classList.toggle('bdl-prac', bdlPracticeOn());
+  if (!bdlPracticeOn()) { if (bar) bar.remove(); return; }
+  if (!bar) { bar = document.createElement('div'); bar.id = 'bdlPracBar'; main.insertBefore(bar, main.firstChild); }
+  const left = bdlPracticeLeft();
+  bar.innerHTML = `<div><b>🧪 PRACTICE MODE</b><span>Cases here are not sent to the lab and not charged.</span>
+    <span>${left} of ${BDL.me.practice.max} practice cases left.</span></div>
+    <button onclick="bdlModeSet(false)">Switch to real cases</button>`;
 }
 const _bdlPracDash = showDashboard;
-showDashboard = function () { _bdlPracDash.apply(this, arguments); bdlPracticeBanner(); };
+showDashboard = function () { _bdlPracDash.apply(this, arguments); bdlPracticeBanner(); bdlModeSide(); setTimeout(bdlModeAsk, 300); };
 
-function bdlStartReal() {
-  const n = CASES.filter(c => /^PRAC-/.test(c.code)).length;
-  openModal(`<div class="eyebrow">START REAL CASES</div><h2 style="margin:4px 0">Ready for real patients?</h2>
-    <p style="line-height:1.6"><span style="display:block">Your ${n} practice case${n === 1 ? '' : 's'} will be deleted.</span>
-    <span style="display:block">Every case after this goes to the lab and is charged.</span>
-    <span style="display:block">This cannot be undone.</span></p>
-    <div class="actions"><button class="btn" onclick="closeModal()">Not yet</button><button class="btn primary" id="bdlRealGo" onclick="bdlStartRealGo()">Start real cases</button></div>`);
+// Side menu: a small switch, so the doctor can change mode any time.
+function bdlModeSide() {
+  const side = document.querySelector('#doctorApp .side'); if (!side) return;
+  let b = document.getElementById('bdlModeBtn');
+  const canPractice = bdlPracticeOn() || bdlPracticeLeft() > 0 || bdlPracticeIsOwner();
+  if (!canPractice) { if (b) b.remove(); return; }
+  if (!b) {
+    b = document.createElement('button'); b.id = 'bdlModeBtn'; b.className = 'bdl-signout';
+    const out = document.getElementById('bdlSignOut'); out ? side.insertBefore(b, out) : side.appendChild(b);
+  }
+  b.textContent = bdlPracticeOn() ? '🦷 Switch to real cases' : '🧪 Practice mode';
+  b.onclick = () => bdlModeSet(!bdlPracticeOn());
 }
-async function bdlStartRealGo() {
-  const b = document.getElementById('bdlRealGo'); if (b) { b.disabled = true; b.textContent = 'Please wait…'; }
+
+// On opening the portal: "Real cases or practice?" — until the doctor has sent a real case.
+function bdlModeAsk(force) {
+  if (!force) {
+    if (sessionStorage.getItem('bdl.modeAsked') || !BDL.me || !BDL.me.practice) return;
+    if (document.getElementById('doctorApp').classList.contains('hidden') || document.body.classList.contains('bdl-lab')) return;
+    if (BDL.me.practice.real || (bdlPracticeLeft() <= 0 && !bdlPracticeIsOwner())) return;
+    const m = document.getElementById('v32Modal');
+    if (m && m.classList.contains('open')) { setTimeout(bdlModeAsk, 1000); return; }     // T&C first
+  }
+  sessionStorage.setItem('bdl.modeAsked', '1');
+  const left = bdlPracticeIsOwner() && bdlPracticeLeft() <= 0 ? BDL.me.practice.max : bdlPracticeLeft();
+  openModal(`<div class="eyebrow">WELCOME TO BDL</div><h2 style="margin:4px 0 12px">How do you want to start?</h2>
+    <button class="bdl-mode-card" onclick="bdlModeSet(false)"><b>🦷 Real cases</b>
+      <span>Cases go to the lab, are made, and are charged.</span></button>
+    <button class="bdl-mode-card prac" onclick="bdlModeSet(true)"><b>🧪 Practice mode</b>
+      <span>Try the app with dummy cases.</span><span>Not sent to the lab. Nothing is charged.</span>
+      <span><b>${left} of ${BDL.me.practice.max}</b> practice cases left.</span></button>
+    <p class="muted" style="font-size:12px;margin:10px 0 0;line-height:1.6"><span style="display:block">You can switch any time from the menu.</span></p>`);
+}
+
+async function bdlModeSet(on) {
+  closeModal();
+  if (on === bdlPracticeOn()) { bdlPracticeBanner(); return; }
   try {
-    const r = await BDL.api('startRealCases');
+    const r = await BDL.api('practiceMode', { on: on });
     BDL.me = r.me;
-    closeModal();
     await bdlLoad();
-    toast('Practice cases deleted. You can now send real cases.');
-  } catch (e) { closeModal(); alert('Could not start real cases: ' + e.message); }
+    toast(on ? 'Practice mode is on. Cases are not sent to the lab.' : 'Real cases. Cases go to the lab and are charged.');
+  } catch (e) { alert('Could not switch: ' + e.message); }
 }
+function bdlPracticeStart() { return bdlModeSet(true); }       // old name (owner portal)
 
 // Review page: say clearly that this one is practice.
 const _bdlPracRev = wzRenderReview;
@@ -84,13 +116,4 @@ async function bdlDeleteGo(code) {
     if (document.body.classList.contains('bdl-lab')) staffShow('board'); else await bdlLoad();
     toast('Case ' + code + ' deleted.');
   } catch (e) { closeModal(); alert('Not deleted: ' + e.message); }
-}
-
-async function bdlPracticeStart() {
-  try {
-    const r = await BDL.api('practiceStart');
-    BDL.me = r.me;
-    bdlPracticeBanner();
-    toast('Practice mode is on. New cases are practice cases.');
-  } catch (e) { alert('Could not turn on practice mode: ' + e.message); }
 }

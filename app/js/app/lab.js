@@ -9,6 +9,7 @@ function bdlUiLabCase(s) {
   c.delivery = s.delivery === 'Courier' ? 'Courier' : s.delivery === 'Internal (PROSmile)' ? 'By hand' : 'Self pickup';
   c.clinic = s.clinicName;
   c.owner = s.handledBy || '';
+  if (s.practice) c.patient = '🧪 ' + c.patient;                       // owner's practice case: mark it on the lab side
   c.team = s.team || { D: '', P: '', F: '' };
   c.fee = Number(s.fee) || 0;
   c.photos = true; c.ph = [];                               // finished photos come in a later block

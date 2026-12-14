@@ -95,3 +95,14 @@ body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:no
 .bdl-fast button{padding:7px 11px;border-radius:999px;border:1px solid #d6d9de;background:#fff;font-weight:700;font-size:12px;cursor:pointer}
 .bdl-fast button.on{background:#111;color:#C9A13A;border-color:#111}
 .cf-acc.open{overflow:visible}
+/* Practice mode (doctor portal): orange bar like a staging site */
+#bdlPracBar{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#E8730C;color:#fff;padding:10px 16px;font-size:13px;line-height:1.5}
+#bdlPracBar span{display:block}
+#bdlPracBar button{flex:none;background:#fff;color:#E8730C;border:0;border-radius:8px;padding:9px 12px;font-weight:bold;cursor:pointer}
+body.bdl-prac #doctorApp .main{box-shadow:inset 4px 0 0 #E8730C}
+.bdl-mode-card{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e3e8f0;border-radius:12px;padding:14px 16px;margin:0 0 10px;cursor:pointer;font:inherit;color:inherit;line-height:1.6}
+.bdl-mode-card>b:first-child{display:block;font-size:16px;margin-bottom:2px}
+.bdl-mode-card span{display:block;color:#5d6676;font-size:13px}
+.bdl-mode-card:hover{border-color:#C9A13A}
+.bdl-mode-card.prac{border-color:#f3c08f;background:#fff8f1}
+.bdl-mode-card.prac:hover{border-color:#E8730C}
