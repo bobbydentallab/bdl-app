@@ -25,7 +25,7 @@ function bdlPracticeBanner() {                                     // the orange
   if (!bdlPracticeOn()) { if (bar) bar.remove(); return; }
   if (!bar) { bar = document.createElement('div'); bar.id = 'bdlPracBar'; main.insertBefore(bar, main.firstChild); }
   const left = bdlPracticeLeft();
-  bar.innerHTML = `<div><b>🧪 PRACTICE MODE</b><span>Cases here are not sent to the lab and not charged.</span>
+  bar.innerHTML = `<div><b>🧪 PRACTICE MODE</b><span>${bdlPracticeIsOwner() ? 'Only you see these cases on the Lab side (marked 🧪). Staff do not.' : 'Cases here are not sent to the lab and not charged.'}</span>
     <span>${left} of ${BDL.me.practice.max} practice cases left.</span></div>
     <button onclick="bdlModeSet(false)">Switch to real cases</button>`;
 }
