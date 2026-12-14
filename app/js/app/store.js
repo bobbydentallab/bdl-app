@@ -68,7 +68,8 @@ function bdlUiCase(s, doctorName) {
     delivery: f.delivery || (s.delivery === 'Self collection' ? 'Self pickup' : s.delivery === 'Internal (PROSmile)' ? 'By hand' : 'Courier'),
     status: s.status === 'Received' ? 'Delivered' : s.status,
     due: s.due ? bdlFmt(s.due, false) : (f.due || ''), dueKind: '', fee: Number(s.fee) || 0,
-    team: { D: '', P: '', F: '' }, log: log, ship: bdlShipOf(s), shipText: s.shipment || '', msgs: bdlUiMsgs(s.msgs), clinic: s.clinic
+    team: { D: '', P: '', F: '' }, log: log, ship: bdlShipOf(s), shipText: s.shipment || '', msgs: bdlUiMsgs(s.msgs), clinic: s.clinic,
+    design: typeof bdlUiDesign === 'function' ? bdlUiDesign(s.design) : undefined
   });
 }
 
