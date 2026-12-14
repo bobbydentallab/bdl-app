@@ -55,7 +55,9 @@ async function bdlPricesShow() {
     <span style="display:block"><b>How to change a price:</b> tap <b>Edit price</b>, type the new price and the date it starts.</span>
     <span style="display:block">The old price is kept for cases sent before that date.</span>
     <span style="display:block">Turnaround: type the working days in the box next to the item.</span>
+    <span style="display:block"><b>New item or new group:</b> tap <b>+ Add item</b>.</span>
     <span style="display:block">Everything is saved in the Sheet, tab <b>Prices</b>.</span></div>`);
+  bdlPlAddButtons(el);
   el.querySelectorAll('.tat-in').forEach(inp => {                 // turnaround box → saved in the Sheet
     const id = ((inp.getAttribute('onchange') || '').match(/x\.id==='([^']+)'/) || [])[1];
     inp.removeAttribute('onchange');
@@ -105,3 +107,80 @@ plSave = async function (id) {
     bdlPricesShow();
   } catch (e) { alert('Not saved: ' + e.message); }
 };
+
+// ---- Add item / new group, rename or remove an added item (no Sheet needed) ----
+const BDL_UNITS = ['jaw', 'tooth', 'unit', 'arch', 'case', 'pc', 'tray', 'set'];
+function bdlPlAddButtons(el) {
+  const head = el.querySelector('.dash-head > div:last-child');
+  if (head) head.insertAdjacentHTML('afterbegin', '<button class="btn primary" onclick="bdlPlAdd()">+ Add item</button>');
+  el.querySelectorAll('.plx-card').forEach(card => {
+    const h = card.querySelector('h3'); if (!h) return;
+    const dept = h.textContent;
+    const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = '+ Add item'; b.style.marginTop = '8px';
+    b.onclick = () => bdlPlAdd(dept);
+    card.appendChild(b);
+  });
+  el.querySelectorAll('button[onclick^="plEdit("]').forEach(btn => {           // items added in the app: rename / remove
+    const id = (btn.getAttribute('onclick').match(/plEdit\('([^']+)'\)/) || [])[1];
+    const p = (BDL.me.prices || []).find(x => x.id === id);
+    if (!p || !p.custom) return;
+    btn.insertAdjacentHTML('afterend', ` <button class="btn sm" title="Rename or remove" onclick="bdlPlItem('${id}')">✏️</button>`);
+  });
+}
+
+function bdlPlAdd(dept) {
+  const groups = [...new Set(PL.map(p => p.dept))];
+  openModal(`<div class="eyebrow">PRICE LIST</div><h2 style="margin:4px 0 10px">Add item</h2>
+    <div class="field"><label for="paG">Group</label><select id="paG" onchange="document.getElementById('paNew').style.display=this.value==='__new'?'':'none'">
+      ${groups.map(g => `<option${g === dept ? ' selected' : ''}>${esc(g)}</option>`).join('')}<option value="__new">➕ New group…</option></select></div>
+    <div id="paNew" style="display:none">
+      <div class="field"><label for="paGN">New group name</label><input id="paGN" placeholder="e.g. Implant · Fabrication"></div>
+      <div class="grid"><div class="field"><label for="paDays">Working days</label><input id="paDays" placeholder="e.g. 3–5"></div>
+      <div class="field"><label for="paReq">What the doctor sends</label><input id="paReq" placeholder="e.g. Digital scan · bite record"></div></div>
+    </div>
+    <div class="field"><label for="paI">Item name</label><input id="paI" placeholder="e.g. Custom abutment"></div>
+    <div class="grid"><div class="field"><label for="paP">Price (RM)</label><input id="paP" type="number" min="0" inputmode="decimal"></div>
+    <div class="field"><label for="paU">Per</label><select id="paU">${BDL_UNITS.map(u => `<option>${u}</option>`).join('')}</select></div></div>
+    <div class="field"><label for="paD">Price starts on</label><input id="paD" type="date" value="${bdlYmd()}"></div>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">Doctors see it in the price list.</p>
+    <p class="muted" style="font-size:12px;margin:2px 0 0">The Submit New Case form only offers the services it already has.</p>
+    <div class="actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="paSave" onclick="bdlPlAddSave()">Add item</button></div>`);
+  if (!groups.length) { const g = document.getElementById('paG'); g.value = '__new'; g.onchange(); }
+}
+
+async function bdlPlAddSave() {
+  const v = id => (document.getElementById(id).value || '').trim();
+  const isNew = v('paG') === '__new';
+  const req = { dept: isNew ? v('paGN') : v('paG'), item: v('paI'), unit: v('paU'), price: v('paP'), from: v('paD'),
+    days: isNew ? v('paDays') : '', req: isNew ? v('paReq') : '', reason: 'New item' };
+  if (!req.dept) { alert('Type the new group name.'); return; }
+  if (!req.item) { alert('Type the item name.'); return; }
+  if (req.price === '' || !req.from) { alert('Enter the price and the start date.'); return; }
+  req.price = Number(req.price);
+  const b = document.getElementById('paSave'); b.disabled = true; b.textContent = 'Saving…';
+  try {
+    const r = await BDL.api('priceAdd', req);
+    BDL.me.prices = r.prices; closeModal(); toast('Item added');
+    PL_Q = ''; bdlPricesShow();
+  } catch (e) { alert('Not saved: ' + e.message); b.disabled = false; b.textContent = 'Add item'; }
+}
+
+function bdlPlItem(id) {
+  const p = (BDL.me.prices || []).find(x => x.id === id); if (!p) return;
+  openModal(`<div class="eyebrow">PRICE LIST · ${esc(p.dept)}</div><h2 style="margin:4px 0 10px">Rename or remove</h2>
+    <div class="field"><label for="piI">Item name</label><input id="piI" value="${esc(p.item)}"></div>
+    <div class="field"><label for="piU">Per</label><select id="piU">${[...new Set(BDL_UNITS.concat(p.unit || []))].map(u => `<option${u === p.unit ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select></div>
+    <div class="actions"><button class="btn" style="margin-right:auto;color:#b3261e" onclick="bdlPlItemSave('${id}',true)">🗑 Remove item</button>
+    <button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="bdlPlItemSave('${id}')">Save</button></div>`);
+}
+
+async function bdlPlItemSave(id, remove) {
+  if (remove && !confirm('Remove this item and its price history from the price list?')) return;
+  const req = remove ? { id: id, remove: true } : { id: id, item: document.getElementById('piI').value.trim(), unit: document.getElementById('piU').value };
+  if (!remove && !req.item) { alert('Type the item name.'); return; }
+  try {
+    const r = await BDL.api('priceItem', req);
+    BDL.me.prices = r.prices; closeModal(); toast(remove ? 'Item removed' : 'Saved');
+    bdlPricesShow();
+  } catch (e) { alert('Not saved: ' + e.message); }
+}
