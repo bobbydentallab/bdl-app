@@ -74,6 +74,10 @@ wzMissing = function () {
     if (!REPAIR_ITEMS.some(([k]) => REP.n[k])) m.push('Repair: tap what needs repairing.');
     return m;
   }
+  // Fixed, design only (no arch to fabricate): no shade and no shade photo needed (Dr Bobby, 14 Dec 2026).
+  if (WZ.svc === 'Fixed Prosthodontic' && teeth.size &&
+      !['upper', 'lower'].some(a => (a === 'upper' ? upper : lower).some(x => teeth.has(x)) && fixedArch[a].service === 'Fabricate'))
+    return _cfMiss().filter(x => !/shade|photo/i.test(x));
   return _cfMiss();
 };
 const _cfTat = wzTatDays;
