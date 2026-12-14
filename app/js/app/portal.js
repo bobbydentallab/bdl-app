@@ -4,7 +4,7 @@
 // Owner, Lab and Planner share the lab screen frame; each shows only its own menus.
 
 const BDL_PORTAL_NAV = {
-  lab: ['board', 'ship', 'print', 'ospros', 'osortho'],
+  lab: ['board', 'msgs', 'ship', 'print', 'ospros', 'osortho'],
   owner: ['owdash', 'pay'],
   planner: ['txplan']
 };

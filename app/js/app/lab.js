@@ -161,7 +161,6 @@ labActions = function (c, hostId, role) {
   return _bdlLabActions(c, hostId, role);
 };
 
-// Messages are wired in a later block: don't let staff type into a box that is not saved yet.
 const _bdlLabRcd = renderCaseDetail;
 renderCaseDetail = function (hostId, code, role) {
   _bdlLabRcd(hostId, code, role);
@@ -182,11 +181,5 @@ renderCaseDetail = function (hostId, code, role) {
       (sh ? '<span style="display:block">In shipment ' + esc(sh.id) + (sh.method === 'courier' ? ' · waiting for the courier.' : '.') + '</span>'
           : '<span style="display:block">Pack it in Shipments.</span><span style="display:block">Cases for the same doctor go in one pack.</span>') + '</p>';
     if (act) act.innerHTML = '<span></span><button class="btn primary" onclick="staffShow(\'ship\')">🚚 Open Shipments</button>';
-  }
-  const comp = host && host.querySelector('.composer');
-  if (comp && !host.querySelector('.bdl-soon')) {
-    comp.insertAdjacentHTML('beforebegin', '<p class="muted bdl-soon" style="font-size:12px">Case chat is coming in the next block. For now, use “Files issue → notify doctor”.</p>');
-    comp.style.display = 'none';
-    const q = host.querySelector('.quick'); if (q) q.style.display = 'none';
   }
 };

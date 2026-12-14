@@ -68,8 +68,13 @@ function bdlUiCase(s, doctorName) {
     delivery: f.delivery || (s.delivery === 'Self collection' ? 'Self pickup' : s.delivery === 'Internal (PROSmile)' ? 'By hand' : 'Courier'),
     status: s.status === 'Received' ? 'Delivered' : s.status,
     due: s.due ? bdlFmt(s.due, false) : (f.due || ''), dueKind: '', fee: Number(s.fee) || 0,
-    team: { D: '', P: '', F: '' }, log: log, ship: bdlShipOf(s), shipText: s.shipment || '', msgs: f.msgs || [], clinic: s.clinic
+    team: { D: '', P: '', F: '' }, log: log, ship: bdlShipOf(s), shipText: s.shipment || '', msgs: bdlUiMsgs(s.msgs), clinic: s.clinic
   });
+}
+
+// Server messages → the thread shape the screens use. isNew = the other side has not opened it yet.
+function bdlUiMsgs(list) {
+  return (list || []).map(m => ({ id: m.id, from: m.from, who: m.who, when: bdlFmt(m.when), text: m.text, isNew: !m.read }));
 }
 
 // "J&T Express JT123456" → courier + tracking; "Collected by Aminah" → collector.
