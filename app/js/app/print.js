@@ -186,7 +186,9 @@ staffShow = function (v) {                                  // the mockup moved 
 const _bdlPrMenus = bdlLabMenus;
 bdlLabMenus = function () {
   const ship = document.getElementById('stNav-ship');
-  if (ship && !document.getElementById('stNav-print')) ship.insertAdjacentHTML('afterend', '<button class="nav" id="stNav-print" onclick="staffShow(\'print\')">🖨 <span>Print Station</span></button>');
+  let pb = document.getElementById('stNav-print');                     // the mockup has a hidden one: show it after Shipments
+  if (!pb && ship) { ship.insertAdjacentHTML('afterend', '<button class="nav" id="stNav-print" onclick="staffShow(\'print\')">🖨 <span>Print Station</span></button>'); pb = document.getElementById('stNav-print'); }
+  if (pb) { pb.classList.remove('hidden-nav'); if (ship && ship.nextElementSibling !== pb) ship.after(pb); }
   return _bdlPrMenus.apply(this, arguments);
 };
 // The Print PC opens straight on the Print Station.
