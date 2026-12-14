@@ -58,7 +58,7 @@ function bdlLabMenus() {
   });
   ['clPills', 'attChip'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
   const note = document.querySelector('#staffApp .side-note');
-  if (note) note.innerHTML = '<b>Coming next</b>Case chat, finished photos and stock are added in the next blocks.';
+  if (note) note.innerHTML = '<b>Coming next</b>Finished photos and stock are added in the next blocks.';
   const side = document.querySelector('#staffApp .side');
   if (side && !document.getElementById('bdlLabOut')) {
     const both = (BDL.me.roles || []).includes('doctor');

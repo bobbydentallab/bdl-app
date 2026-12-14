@@ -5,7 +5,7 @@
 
 const BDL_PORTAL_NAV = {
   lab: ['board', 'msgs', 'ship', 'print', 'ospros', 'osortho'],
-  owner: ['owdash', 'pay'],
+  owner: ['owdash', 'pay', 'prices'],
   planner: ['txplan']
 };
 const bdlPortal = () => ({ staff: 'lab', owner: 'owner', planner: 'planner' })[localStorage.getItem('bdl.role')] || 'lab';
@@ -39,6 +39,8 @@ bdlLabMenus = function () {
   const pay = document.getElementById('stNav-pay');
   if (pay && !document.getElementById('stNav-owdash'))
     pay.insertAdjacentHTML('beforebegin', '<button class="nav bdl-owner-nav" id="stNav-owdash" onclick="staffShow(\'owdash\')">👑 <span>Dashboard</span></button>');
+  if (pay && !document.getElementById('stNav-prices'))                         // prices.js
+    pay.insertAdjacentHTML('afterend', '<button class="nav bdl-owner-nav" id="stNav-prices" onclick="staffShow(\'prices\')">💲 <span>Price list</span></button>');
   document.querySelectorAll('#staffApp .side .nav').forEach(n => {           // allowed menus pass app.css; the rest: CSS below
     if (BDL_PORTAL_NAV[p].includes((n.id || '').replace('stNav-', ''))) { n.classList.add('bdl-owner-nav'); n.style.removeProperty('display'); }
   });
@@ -86,7 +88,7 @@ function bdlOwnerDashHTML() {
     <div class="card" style="max-width:none"><h3 style="margin-top:0">Cases (open + last 14 days)</h3><p class="muted" style="margin:0 0 6px">Open a case to see it or 🗑 delete it.</p>
       ${rows ? `<table class="otable"><tbody>${rows}</tbody></table>` : '<p class="muted">No cases.</p>'}</div>
     <div class="card" style="max-width:none"><h3 style="margin-top:0">Coming next here</h3><p class="muted" style="margin:0;line-height:1.6">
-      <span style="display:block">Settings and price list.</span><span style="display:block">Reports and staff commission.</span><span style="display:block">Accounts and the monthly export.</span><span style="display:block">Quotation for in-house lab setup.</span></p></div>`;
+      <span style="display:block">Settings.</span><span style="display:block">Reports and staff commission.</span><span style="display:block">Accounts and the monthly export.</span><span style="display:block">Quotation for in-house lab setup.</span></p></div>`;
 }
 const _bdlPoShow = staffShow;
 staffShow = function (v) {

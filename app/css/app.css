@@ -106,3 +106,4 @@ body.bdl-prac #doctorApp .main{box-shadow:inset 4px 0 0 #E8730C}
 .bdl-mode-card:hover{border-color:#C9A13A}
 .bdl-mode-card.prac{border-color:#f3c08f;background:#fff8f1}
 .bdl-mode-card.prac:hover{border-color:#E8730C}
+body.bdl-p-owner #staffApp .side-note,body.bdl-p-planner #staffApp .side-note{display:none!important}

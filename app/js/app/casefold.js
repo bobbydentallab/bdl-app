@@ -25,14 +25,22 @@ wzApply = function (x) {
   if (x && x.ret) { RET.type = x.ret; retRender(); document.querySelectorAll('#retBody .r-step').forEach((s, i) => { if (i === 0) s.style.display = 'none'; else { const n = s.querySelector('.r-n'); if (n) n.textContent = i; } }); }
 };
 
-// ---- Repair (Others form). Prices from the T&C (Repairs section, 11 Dec 2026) ----
+// ---- Repair (Others form). Prices from the price list (group "Conventional Acrylic Denture · Repair"; Owner portal → Price list) ----
 const REPAIR_ITEMS = [['broken', 'Broken / cracked', 0, false], ['add', 'Add tooth', 12, true], ['reattach', 'Reattach tooth', 10, true],
   ['clasp', 'Add clasp', 25, true], ['mesh', 'Add mesh', 25, false], ['reline', 'Reline', 50, false], ['rebase', 'Rebase', 100, false]];
+const REP_GROUP = 'Conventional Acrylic Denture · Repair';
+function repPrice(item, dflt) {                                   // price valid today, else the default above
+  const p = PL.find(x => x.dept === REP_GROUP && x.item === item);
+  const v = p && (typeof priceAt === 'function' ? priceAt(p) : p.versions[p.versions.length - 1]);
+  return v ? Number(v.price) : dflt;
+}
+const repStdFee = () => repPrice('Standard repair fee', 50);
+const repItemPrice = k => { const r = REPAIR_ITEMS.find(x => x[0] === k); return k === 'broken' ? 0 : repPrice(r[1], r[2]); };
 let REP = { jaw: '', n: {} };
 const repStd = () => ['broken', 'add', 'reattach', 'clasp', 'mesh'].some(k => REP.n[k]);
 function repTotal() {
-  let v = repStd() ? 50 : 0;
-  REPAIR_ITEMS.forEach(([k, , p]) => { if (REP.n[k]) v += p * (REPAIR_ITEMS.find(x => x[0] === k)[3] ? REP.n[k] : 1); });
+  let v = repStd() ? repStdFee() : 0;
+  REPAIR_ITEMS.forEach(([k, , , count]) => { if (REP.n[k]) v += repItemPrice(k) * (count ? REP.n[k] : 1); });
   return v;
 }
 function repSet(k, v) { REP.n[k] = Math.max(0, v); othRender(); }
@@ -44,13 +52,13 @@ othRender = function () {
   b.innerHTML = `<h3 style="margin-top:0">Denture repair</h3>
    <label class="lbl">Which denture?</label><div class="opt-pills">${['Upper', 'Lower'].map(a => `<label class="opt"><input type="radio" name="repJaw" ${REP.jaw === a ? 'checked' : ''} onchange="REP.jaw='${a}';OTH.jaws={U:${a === 'Upper'},L:${a === 'Lower'}};othRender()"> ${a}</label>`).join('')}</div>
    <label class="lbl" style="margin-top:12px">What to repair <span class="muted" style="font-weight:normal">(tap all that apply)</span></label>
-   <div class="rep-list">${REPAIR_ITEMS.map(([k, l, p, count]) => {
-     const n = REP.n[k] || 0;
+   <div class="rep-list">${REPAIR_ITEMS.map(([k, l, , count]) => {
+     const n = REP.n[k] || 0, p = repItemPrice(k);
      return `<div class="rep-row ${n ? 'on' : ''}"><div><b>${l}</b><small>${k === 'reline' || k === 'rebase' ? rm(p) + ' · no standard fee' : k === 'broken' ? 'standard repair fee' : '+' + rm(p) + (count ? ' each' : ' · max 1')}</small></div>
        ${count ? `<div class="rep-n"><button type="button" onclick="repSet('${k}',${n - 1})">−</button><b>${n}</b><button type="button" onclick="repSet('${k}',${n + 1})">＋</button></div>`
          : `<button type="button" class="rep-t" onclick="repSet('${k}',${n ? 0 : 1})">${n ? '✓' : '＋'}</button>`}</div>`;
    }).join('')}</div>
-   <p class="muted" style="font-size:12px;margin:8px 0 0">Standard repair fee ${rm(50)} + items. Ready in 1 working day.</p>
+   <p class="muted" style="font-size:12px;margin:8px 0 0">Standard repair fee ${rm(repStdFee())} + items. Ready in 1 working day.</p>
    <div class="field" style="margin-top:14px"><label for="wzOthNotes">Instructions to lab <span class="muted" style="font-weight:normal">(optional)</span></label><textarea id="wzOthNotes" rows="3"></textarea></div>`;
   document.getElementById('wzOthNotes').value = keep;
 };
