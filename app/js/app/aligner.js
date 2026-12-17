@@ -1,7 +1,7 @@
 // Clear Aligner production (server: batches.gs). Dr Bobby makes a batch (tray range per jaw) → invoice issued;
 // staff move it Printing → … → Ready to ship; QC is Dr Bobby's; ship only when the invoice is paid.
 let ALB = { d: null, tab: 'work' };
-bdlPage({ id: 'aligner', portal: ['lab', 'owner'], icon: '◎', label: 'Clear Aligner', after: 'board', show: async () => { ALB.d = await BDL.api('aligner'); albDraw(); } });
+bdlPage({ id: 'aligner', portal: ['lab', 'owner'], icon: '◎', label: 'Clear Aligner', after: 'board', ownerAfter: 'pay', show: async () => { ALB.d = await BDL.api('aligner'); albDraw(); } });
 
 const albRange = b => [b.uFrom ? `U ${b.uFrom}–${b.uTo}${b.uTotal ? ' / ' + b.uTotal : ''}` : '', b.lFrom ? `L ${b.lFrom}–${b.lTo}${b.lTotal ? ' / ' + b.lTotal : ''}` : ''].filter(String).join(' · ');
 function albTab(t) { ALB.tab = t; albDraw(); }

@@ -11,7 +11,7 @@ const _bdlKitMenus = bdlLabMenus;
 bdlLabMenus = function () {
   const r = _bdlKitMenus.apply(this, arguments);
   const here = bdlOwnerMe() ? bdlPortal() : 'lab';
-  Object.values(BDL_PAGES).forEach(p => {
+  [1, 2].forEach(() => Object.values(BDL_PAGES).forEach(p => {   // twice: a page placed after another page that moves too
     let b = document.getElementById('stNav-' + p.id);
     if (!b) {
       const side = document.querySelector('#staffApp .side'); if (!side) return;
@@ -20,10 +20,13 @@ bdlLabMenus = function () {
       if (at) at.insertAdjacentHTML('afterend', html); else side.insertAdjacentHTML('afterbegin', html);
       b = document.getElementById('stNav-' + p.id);
     }
+    const want = here === 'owner' && p.ownerAfter ? p.ownerAfter : p.after;        // the menu position can differ per portal
+    const at = want && document.getElementById('stNav-' + want);
+    if (at && at !== b && at.nextElementSibling !== b) at.after(b);
     const on = p.portals.includes(here) && (!p.ownerOnly || bdlOwnerMe());
     b.classList.toggle('bdl-owner-nav', on);
     b.style.display = on ? '' : 'none';
-  });
+  }));
   return r;
 };
 const _bdlKitShow = staffShow;

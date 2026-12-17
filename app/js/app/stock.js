@@ -1,7 +1,7 @@
 // Lab stock (server: stock.gs). Staff: use / receive / count / ask to buy / mark received.
 // Owner also: add + edit items (seller, price, link), Bought / Reject on the buying list.
 let STK = { d: null, tab: 'inv', q: '' };
-bdlPage({ id: 'stock', portal: ['lab', 'owner'], icon: '▣', label: 'Stock', after: 'ship', show: async () => { STK.d = await BDL.api('stock'); stkDraw(); } });
+bdlPage({ id: 'stock', portal: ['lab', 'owner'], icon: '▣', label: 'Stock', after: 'ship', ownerAfter: 'aligner', show: async () => { STK.d = await BDL.api('stock'); stkDraw(); } });
 
 const stkLow = i => i.active && i.qty <= i.min;
 function stkTab(t) { STK.tab = t; stkDraw(); }
