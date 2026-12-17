@@ -3,7 +3,8 @@
 const BDL_PAGES = {};
 function bdlPage(p) {
   BDL_PAGES[p.id] = p;
-  (BDL_PORTAL_NAV[p.portal] = BDL_PORTAL_NAV[p.portal] || []).push(p.id);
+  p.portals = [].concat(p.portal);                                       // 'owner' | 'lab' | ['lab','owner']
+  p.portals.forEach(x => (BDL_PORTAL_NAV[x] = BDL_PORTAL_NAV[x] || []).push(p.id));
   bdlPortalCss();
 }
 const _bdlKitMenus = bdlLabMenus;
@@ -19,7 +20,7 @@ bdlLabMenus = function () {
       if (at) at.insertAdjacentHTML('afterend', html); else side.insertAdjacentHTML('afterbegin', html);
       b = document.getElementById('stNav-' + p.id);
     }
-    const on = p.portal === here && (!p.ownerOnly || bdlOwnerMe());
+    const on = p.portals.includes(here) && (!p.ownerOnly || bdlOwnerMe());
     b.classList.toggle('bdl-owner-nav', on);
     b.style.display = on ? '' : 'none';
   });
@@ -31,7 +32,7 @@ staffShow = function (v) {
   if (!p || !document.body.classList.contains('bdl-lab')) return _bdlKitShow.apply(this, arguments);
   STAFF_VIEW = v;
   document.querySelectorAll('#staffApp .nav').forEach(n => n.classList.toggle('active', n.id === 'stNav-' + v));
-  const t = document.getElementById('stTop'); if (t) t.textContent = (p.portal === 'owner' ? 'OWNER PORTAL / ' : 'STAFF PORTAL / ') + p.label.toUpperCase();
+  const t = document.getElementById('stTop'); if (t) t.textContent = (document.body.classList.contains('bdl-p-owner') ? 'OWNER PORTAL / ' : 'STAFF PORTAL / ') + p.label.toUpperCase();
   const el = document.getElementById('staffContent');
   el.innerHTML = '<div class="card" style="max-width:none"><div class="spin"></div><b>Loading…</b></div>';
   window.scrollTo(0, 0);
