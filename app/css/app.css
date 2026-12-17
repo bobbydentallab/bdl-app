@@ -107,3 +107,13 @@ body.bdl-prac #doctorApp .main{box-shadow:inset 4px 0 0 #E8730C}
 .bdl-mode-card.prac{border-color:#f3c08f;background:#fff8f1}
 .bdl-mode-card.prac:hover{border-color:#E8730C}
 body.bdl-p-owner #staffApp .side-note,body.bdl-p-planner #staffApp .side-note{display:none!important}
+
+/* Print designs editor (printdesign.js) */
+.pd-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.pd-prev{position:sticky;top:8px;background:#eee;border-radius:12px;padding:12px;overflow:hidden}
+.pd-m{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pd-row{border:1px solid var(--line,#ddd);border-radius:10px;padding:8px;margin:0 0 8px;background:#fff}
+.pd-r1{display:flex;gap:4px}.pd-r1 select{flex:1;min-width:0}
+.pd-r2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:13px}.pd-r2 select{width:auto}
+.pd-row textarea{width:100%;margin-top:6px;box-sizing:border-box}
+@media (max-width:760px){.pd-wrap{grid-template-columns:1fr}.pd-prev{position:sticky;top:0;z-index:2}}
