@@ -105,9 +105,10 @@ staffShow = function (v) {
 };
 
 // Each portal hides every other menu (a style sheet, so the mockup's own menu code cannot show them again).
-(function () {
-  const st = document.createElement('style');
+function bdlPortalCss() {                                                     // ownerkit.js calls it again when a page is added
+  let st = document.getElementById('bdlPortalCss');
+  if (!st) { st = document.createElement('style'); st.id = 'bdlPortalCss'; document.head.appendChild(st); }
   st.textContent = Object.keys(BDL_PORTAL_NAV).map(p => 'body.bdl-p-' + p + ' #staffApp .side .nav' +
     BDL_PORTAL_NAV[p].map(v => ':not(#stNav-' + v + ')').join('') + '{display:none!important}').join('\n');
-  document.head.appendChild(st);
-})();
+}
+bdlPortalCss();
