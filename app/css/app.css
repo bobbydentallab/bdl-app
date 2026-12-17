@@ -117,3 +117,6 @@ body.bdl-p-owner #staffApp .side-note,body.bdl-p-planner #staffApp .side-note{di
 .pd-r2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:13px}.pd-r2 select{width:auto}
 .pd-row textarea{width:100%;margin-top:6px;box-sizing:border-box}
 @media (max-width:760px){.pd-wrap{grid-template-columns:1fr}.pd-prev{position:sticky;top:0;z-index:2}}
+
+/* Print PC with no sign-in (printpc.js) */
+body.bdl-pc #staffApp .side,body.bdl-pc #staffApp .menu-toggle,body.bdl-pc .bdl-portal-btn{display:none!important}body.bdl-pc #staffApp .main{margin-left:0!important}

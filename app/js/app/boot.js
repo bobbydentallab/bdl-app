@@ -1,5 +1,6 @@
 // Starts the app: sign in → (first time: register) → load my data → show the portal.
 async function bdlBoot() {
+  if (typeof bdlPcBoot === 'function' && bdlPcBoot()) return;   // printpc.js: Print PC with no sign-in
   if (!BDL.session) return bdlGate.signIn();
   bdlGate.loading('Loading your portal…');
   try {
