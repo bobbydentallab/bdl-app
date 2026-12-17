@@ -95,7 +95,7 @@ async function bdlPrLoad(auto) {
     const r = await BDL.api('printQueue');
     BDL_PR.data = r; BDL_PR.last = new Date(); BDL_PR.err = '';
     if (auto && bdlIsPrintPC()) {
-      const go = r.queued.filter(j => r.auto.includes(j.kind));
+      const go = r.queued.filter(j => r.auto.includes(j.kind) || j.kind === 'Test');   // a test sent from a phone prints by itself too
       if (go.length) { await bdlPrintJobs(go, r.lab); await BDL.api('printDone', { ids: go.map(j => j.id) }); r.queued = r.queued.filter(j => !go.includes(j)); r.recent.unshift(...go); }
     }
   } catch (e) { BDL_PR.err = e.message; }
