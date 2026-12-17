@@ -14,6 +14,9 @@ const PR_CSS = `*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetic
 .pg{page-break-after:always;overflow:hidden;position:relative}.pg:last-child{page-break-after:auto}
 .st{width:80mm;height:60mm;padding:3mm}.big{width:100mm;height:75mm;padding:4mm}
 .rc{width:72mm;padding:2mm 1mm 6mm}
+.jt{width:80mm;height:60mm;padding:2.5mm 3mm}.jt .top{display:flex;gap:2mm;align-items:flex-start}.jt .qr{margin:0}.jt .qr svg{width:17mm;height:17mm}
+.jt .code{font-size:13pt;font-weight:900;line-height:1.05}.jt .r{display:flex;justify-content:space-between;gap:2mm;font-size:7.5pt;line-height:1.3;border-bottom:.2mm dashed #000}.jt .r b{text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:48mm}
+.jt .flag{margin-top:1mm;font-size:7.5pt;padding:.3mm}
 .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:7pt;font-weight:900;letter-spacing:.06em;border-bottom:.4mm solid #000;padding-bottom:1mm}
 .cap{font-size:6pt;font-weight:700;letter-spacing:.06em;margin-top:1.5mm}
 .l1{font-size:15pt;font-weight:900;line-height:1.05;overflow-wrap:anywhere}
@@ -28,21 +31,18 @@ const PR_CSS = `*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetic
 .sl .e{font-size:13pt;margin-top:2mm}.sl .w{font-size:12pt;font-weight:700}
 .sl .t{font-size:5.6pt;line-height:1.25;margin-top:1mm}.sl .wa{display:flex;gap:1.5mm;align-items:center;text-align:left;font-size:5.6pt;line-height:1.25;margin-top:1mm}
 .sl .wa i{font-style:normal;font-size:13pt;line-height:1}`;
-const PR_SIZE = { st: '80mm 60mm', big: '100mm 75mm', rc: null };   // receipt: the driver's paper setting
+const PR_SIZE = { st: '80mm 60mm', jt: '80mm 60mm', big: '100mm 75mm', rc: null };   // job ticket paper: 80 × 60 mm   // receipt: the driver's paper setting
 const prQR = (t, px) => typeof qrMini === 'function' ? qrMini(t, px || 98) : '';
 
 function prJob(j, lab) {
   const c = j.c || {}, s = j.s || {}, l = j.l || {};
-  if (j.kind === 'Job ticket') return ['rc', `<img class="logo" src="assets/bdl-logo-thermal.png" alt="">
-    <div class="l1" style="text-align:center">${prE(c.code)}</div><div class="qr">${prQR(c.code)}</div>
-    <div class="row"><span>Patient</span><b>${prE(c.patient)}</b></div><div class="row"><span>Doctor</span><b>${prE(c.doctor)}</b></div>
-    <div class="row"><span>Clinic</span><b>${prE(c.clinic)}</b></div><div class="row"><span>Service</span><b>${prE(c.service)}</b></div>
-    <div class="sm" style="margin:1.5mm 0">${prE(c.detail)}</div>
-    <div class="row"><span>Due</span><b>${prE(prD(c.due) || '—')}</b></div><div class="row"><span>Return</span><b>${prE(c.delivery === 'Internal (PROSmile)' ? 'By hand' : c.delivery)}</b></div>
-    <div class="row"><span>Accepted by</span><b>${prE(c.handledBy || j.by)}</b></div>
-    ${c.urgent ? `<div class="flag">URGENT · BY ${prE(prD(c.urgent))}</div>` : ''}${c.design ? '<div class="flag">DESIGN APPROVAL REQUIRED</div>' : ''}
-    ${c.notes ? `<div class="cap">NOTES</div><div class="sm">${prE(c.notes)}</div>` : ''}
-    <div class="sm" style="text-align:center;margin-top:2mm">Scan to open · keep with the case holder</div>`];
+  if (j.kind === 'Job ticket') return ['jt', `<div class="top"><div class="qr">${prQR(c.code, 64)}</div><div style="flex:1;min-width:0">
+    <div class="code">${prE(c.code)}</div><div style="font-size:9pt;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${prE(c.patient)}</div>
+    <div class="sm">${prE(c.doctor)} · ${prE(c.clinic)}</div></div></div>
+    <div class="r"><span>Service</span><b>${prE(c.service)}</b></div>
+    <div class="sm" style="max-height:7mm;overflow:hidden">${prE(c.detail)}</div>
+    <div class="r"><span>Due</span><b>${prE(prD(c.due) || '—')}</b></div><div class="r"><span>Return</span><b>${prE(c.delivery === 'Internal (PROSmile)' ? 'By hand' : c.delivery)}</b></div>
+    ${c.urgent ? `<div class="flag">URGENT · BY ${prE(prD(c.urgent))}</div>` : c.design ? '<div class="flag">DESIGN APPROVAL REQUIRED</div>' : ''}`];
   if (j.kind === 'Case label') return ['big', `<div style="display:flex;flex-direction:column;height:100%;text-align:center">
     <div class="cap" style="margin:0">NAME</div><div class="l1">${prE(String(c.patient || '').toUpperCase())}</div>
     <div class="cap">CLINICIAN</div><div class="l2">${prE(String(c.doctor || '').toUpperCase())}</div>
@@ -66,7 +66,7 @@ function prJob(j, lab) {
     ${list.map(x => `<div class="row"><span>${prE(x.id)} · ${prE(x.doctor)}<br>${prE(x.clinic)}</span><b>${x.cases} case${x.cases === 1 ? '' : 's'}</b></div>`).join('') || '<div class="sm">Nothing packed.</div>'}
     <div class="row"><span>Parcels</span><b>${list.length}</b></div><div class="sm" style="margin-top:4mm">Courier sign: ____________________</div>`]; }
   const big = (j.data || {}).size === 'receipt';
-  return [big ? 'rc' : 'st', `<div class="hd"><span>BOBBY DENTAL LAB</span><span>TEST</span></div><div class="l1" style="margin-top:3mm">Test print</div>
+  return [big ? 'jt' : 'st', `<div class="hd"><span>BOBBY DENTAL LAB</span><span>TEST</span></div><div class="l1" style="margin-top:3mm">Test print</div>
     <div class="sm">${big ? 'Receipt printer (job tickets)' : 'Label printer 80 × 60 mm'} · ${prE(new Date().toLocaleString())}</div><div class="qr">${prQR('BDL TEST')}</div>`];
 }
 
