@@ -289,6 +289,7 @@ async function txDrLoad(code) {
       <div class="tx-mut" style="margin-top:6px">Approving issues the Tx plan invoice to your clinic.</div></div>` : ''}
     ${r.status === 'Planning' && r.note ? `<div class="notice" style="margin-top:10px">Revision asked: “${esc(r.note)}”<br>Dr Bobby will send a new version.</div>` : ''}
     ${['Approved', 'STL sent'].indexOf(r.status) >= 0 ? `<div class="notice" style="margin-top:10px">✓ You approved v${last.v}.${r.invoice ? '<br>Invoice ' + esc(r.invoice) + ' is in Billing.' : ''}</div>` : ''}
+    ${(r.batches || []).length ? `<label class="tx-l">Production batches</label>${r.batches.map(b => `<div class="tx-mut" style="padding:6px 0;border-bottom:1px solid #eee"><b>${b.kind === 'Refabricate' ? 'Refabricate' : (b.kind === 'Refinement' ? 'Refinement ' : 'Batch ') + b.no}</b> · ${[b.uFrom ? 'U ' + b.uFrom + '–' + b.uTo : '', b.lFrom ? 'L ' + b.lFrom + '–' + b.lTo : ''].filter(String).join(' · ')} · ${esc(b.stage)}${b.invoice ? ' · ' + esc(b.invoice) + (b.paid ? ' (paid)' : ' — <b>please pay before it ships</b>') : ''}</div>`).join('')}` : ''}
     <label class="tx-l">History</label>${txLog(r.log)}`;
   try { const f = await BDL.api('planFile', { caseId: r.caseId }); TXP.drBytes = TX.b64(f.data); TXP.drName = r.caseId + ' Tx plan v' + last.v + '.pdf'; await TX.render(TXP.drBytes, document.getElementById('txDrPdf')); }
   catch (e) { const b = document.getElementById('txDrPdf'); if (b) b.textContent = 'Could not load the PDF: ' + e.message; }
