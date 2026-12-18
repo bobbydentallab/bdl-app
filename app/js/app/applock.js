@@ -27,12 +27,16 @@ function bdlLockShow(msg) {
 async function bdlUnlock() {
   const id = localStorage.getItem(BDL_LOCK.key), o = document.getElementById('bdlLock');
   if (!id) { if (o) o.style.display = 'none'; return; }
+  if (BDL_LOCK.busy) return;                                  // one fingerprint prompt at a time
+  BDL_LOCK.busy = true;
   const m = document.getElementById('bdlLockMsg'); m.textContent = 'Waiting for Face ID / fingerprint…';
   try {
     const a = await navigator.credentials.get({ publicKey: { challenge: lkRand(32), allowCredentials: [{ type: 'public-key', id: lkUnB64(id), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
     if (!(new Uint8Array(a.response.authenticatorData)[32] & 0x04)) { m.textContent = 'Not verified. Try again.'; return; }
     o.style.display = 'none';
+    sessionStorage.setItem('bdl.unlockedAt', String(Date.now()));
   } catch (e) { m.textContent = e.name === 'NotAllowedError' ? 'Cancelled. Tap Unlock to try again.' : 'Could not unlock: ' + e.message; }
+  finally { BDL_LOCK.busy = false; BDL_LOCK.hiddenAt = 0; }
 }
 async function bdlLockSet(on) {
   if (!on) { if (confirm('Turn off the app lock on this phone?')) localStorage.removeItem(BDL_LOCK.key); return !bdlLockOn(); }
@@ -71,8 +75,11 @@ bdlLabMenus = function () {
   return r;
 };
 
-if (bdlLockOn() && !localStorage.getItem('bdl.printkey')) { bdlLockShow(); setTimeout(bdlUnlock, 300); }
+// Just unlocked (e.g. the page reloads when switching Doctor ⇄ Lab portal): no second fingerprint.
+const bdlJustUnlocked = () => Date.now() - Number(sessionStorage.getItem('bdl.unlockedAt') || 0) < BDL_LOCK.away;
+if (bdlLockOn() && !localStorage.getItem('bdl.printkey') && !bdlJustUnlocked()) { bdlLockShow(); setTimeout(bdlUnlock, 300); }
 document.addEventListener('visibilitychange', () => {
+  if (BDL_LOCK.busy) return;                                  // the fingerprint dialog itself hides the page
   if (document.hidden) BDL_LOCK.hiddenAt = Date.now();
-  else if (BDL_LOCK.hiddenAt && Date.now() - BDL_LOCK.hiddenAt > BDL_LOCK.away && bdlLockOn()) bdlLockShow('Locked after 1 minute away.');
+  else if (BDL_LOCK.hiddenAt && Date.now() - BDL_LOCK.hiddenAt > BDL_LOCK.away && bdlLockOn()) { bdlLockShow('Locked after 1 minute away.'); setTimeout(bdlUnlock, 300); }
 });
