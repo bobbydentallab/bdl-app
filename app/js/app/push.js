@@ -8,7 +8,7 @@ const bdlPushOk = () => 'Notification' in window && 'serviceWorker' in navigator
 async function bdlPushToken(ask) {
   if (!bdlPushOk()) throw new Error(/iPhone|iPad/.test(navigator.userAgent) ? 'On iPhone, add BDL to the Home Screen first, then open it from there.' : 'This browser cannot get notifications.');
   const perm = ask ? await Notification.requestPermission() : Notification.permission;
-  if (perm !== 'granted') throw new Error(perm === 'denied' ? 'Notifications are blocked. Allow them in the phone settings for this app.' : 'Not allowed.');
+  if (perm !== 'granted') throw new Error(perm === 'denied' ? 'Notifications are blocked on this phone.\nAndroid: Chrome → ⋮ → Settings → Site settings → Notifications → bobbydentallab.github.io → Allow.\niPhone: Settings → Notifications → BDL → Allow.\nThen tap Turn on notifications again.' : 'Not allowed.');
   const app = await import(FIREBASE_SDK + 'firebase-app.js');
   const fm = await import(FIREBASE_SDK + 'firebase-messaging.js');
   if (!(await fm.isSupported().catch(() => false))) throw new Error('This browser cannot get notifications.');
