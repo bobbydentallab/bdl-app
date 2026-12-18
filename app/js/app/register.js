@@ -122,9 +122,9 @@ function bdlJoinCard(list) {
   if (!list || !list.length) return '';
   return `<div class="card" id="bdlJoinCard" style="padding:14px;margin:12px 0;border:2px solid var(--gold)"><b>Doctors asking to join your clinic</b>
     <p class="muted" style="margin:4px 0 8px;font-size:12px">Approve only doctors who work at your clinic. Their cases will be invoiced to the clinic.</p>
-    ${list.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eee;padding:8px 0">
-      <div><b>${esc(r.name || '')}</b><br><small class="muted">MDC ${esc(r.mdc || '')} · ${esc(r.email || '')} · ${esc(r.phone || '')}${list.some(x => x.clinic !== r.clinic) ? ' · ' + esc(r.clinic) : ''}</small></div>
-      <span style="display:flex;gap:6px"><button class="btn sm" onclick="bdlApprove('${r.doctorId}','${r.clinicId}',false)">Not ours</button><button class="btn sm primary" onclick="bdlApprove('${r.doctorId}','${r.clinicId}',true)">Approve</button></span></div>`).join('')}</div>`;
+    ${list.map(r => `<div class="bdl-join-row">
+      <div><b>${esc(r.name || '')}</b><small class="muted">MDC ${esc(r.mdc || '')}</small><small class="muted">${esc(r.email || '')}</small><small class="muted">${esc(r.phone || '')}${list.some(x => x.clinic !== r.clinic) ? ' · ' + esc(r.clinic) : ''}</small></div>
+      <span class="bdl-join-btns"><button class="btn sm" onclick="bdlApprove('${r.doctorId}','${r.clinicId}',false)">Not ours</button><button class="btn sm primary" onclick="bdlApprove('${r.doctorId}','${r.clinicId}',true)">Approve</button></span></div>`).join('')}</div>`;
 }
 
 async function bdlApprove(doctorId, clinicId, ok) {

@@ -23,11 +23,12 @@ function bdlPracticeBanner() {                                     // the orange
   const old = document.getElementById('bdlPracBox'); if (old) old.remove();
   document.body.classList.toggle('bdl-prac', bdlPracticeOn());
   if (!bdlPracticeOn()) { if (bar) bar.remove(); return; }
-  if (!bar) { bar = document.createElement('div'); bar.id = 'bdlPracBar'; main.insertBefore(bar, main.firstChild); }
+  if (!bar) { bar = document.createElement('div'); bar.id = 'bdlPracBar'; }
+  const top = main.querySelector('.top');                          // a slim strip under the top bar: the photo menu stays free
+  if (top && bar.previousElementSibling !== top) top.after(bar); else if (!top && !bar.parentNode) main.insertBefore(bar, main.firstChild);
   const left = bdlPracticeLeft();
-  bar.innerHTML = `<div><b>🧪 PRACTICE MODE</b><span>${bdlPracticeIsOwner() ? 'Only you see these cases on the Lab side (marked 🧪). Staff do not.' : 'Cases here are not sent to the lab and not charged.'}</span>
-    <span>${left} of ${BDL.me.practice.max} practice cases left.</span></div>
-    <button onclick="bdlModeSet(false)">Switch to real cases</button>`;
+  bar.innerHTML = `<div><b>🧪 Practice mode</b><small>${left} of ${BDL.me.practice.max} left · ${bdlPracticeIsOwner() ? 'only you see these on the Lab side' : 'not sent to the lab, not charged'}</small></div>
+    <button onclick="bdlModeSet(false)">Real cases</button>`;
 }
 const _bdlPracDash = showDashboard;
 showDashboard = function () { _bdlPracDash.apply(this, arguments); bdlPracticeBanner(); bdlModeSide(); setTimeout(bdlModeAsk, 300); };

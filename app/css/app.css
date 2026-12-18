@@ -103,9 +103,10 @@ body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:no
 .bdl-fast button.on{background:#111;color:#C9A13A;border-color:#111}
 .cf-acc.open{overflow:visible}
 /* Practice mode (doctor portal): orange bar like a staging site */
-#bdlPracBar{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#E8730C;color:#fff;padding:10px 16px;font-size:13px;line-height:1.5}
-#bdlPracBar span{display:block}
-#bdlPracBar button{flex:none;background:#fff;color:#E8730C;border:0;border-radius:8px;padding:9px 12px;font-weight:bold;cursor:pointer}
+#bdlPracBar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#E8730C;color:#fff;padding:8px 14px;font-size:13px;line-height:1.35}
+#bdlPracBar b,#bdlPracBar small{display:block}#bdlPracBar small{opacity:.92;font-size:12px}
+#bdlPracBar button{flex:none;background:#fff;color:#E8730C;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer}
+body.bdl-prac .bdl-avatar{border-color:#E8730C}
 body.bdl-prac #doctorApp .main{box-shadow:inset 4px 0 0 #E8730C}
 .bdl-mode-card{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e3e8f0;border-radius:12px;padding:14px 16px;margin:0 0 10px;cursor:pointer;font:inherit;color:inherit;line-height:1.6}
 .bdl-mode-card>b:first-child{display:block;font-size:16px;margin-bottom:2px}
@@ -127,3 +128,15 @@ body.bdl-p-owner #staffApp .side-note,body.bdl-p-planner #staffApp .side-note{di
 
 /* Print PC with no sign-in (printpc.js) */
 body.bdl-pc #staffApp .side,body.bdl-pc #staffApp .menu-toggle,body.bdl-pc .bdl-portal-btn{display:none!important}body.bdl-pc #staffApp .main{margin-left:0!important}
+
+/* Finishing (19 Dec): avatar always on top, clinic chip in the top bar, join requests */
+.bdl-avatar{z-index:70}
+.top[data-win] .acct-chip{margin:6px 0 0;max-width:100%}
+.top[data-win] .acct-chip>button{max-width:100%;font-size:14px;padding:4px 12px 4px 4px;text-align:left}
+.top[data-win] .acct-chip>button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top[data-win] .acct-chip .av{flex:none}
+.bdl-join-row{border-top:1px solid #eee;padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.bdl-join-row>div{flex:1 1 220px;min-width:0}.bdl-join-row small{display:block;overflow-wrap:anywhere;line-height:1.45}
+.bdl-join-btns{display:flex;gap:8px;margin-left:auto}
+@media(max-width:700px){.bdl-join-btns{width:100%}.bdl-join-btns .btn{flex:1;padding:10px}}
+.acct-chip .av{width:34px;height:34px;font-size:11px;letter-spacing:-.3px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
