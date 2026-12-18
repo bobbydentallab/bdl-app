@@ -1,3 +1,6 @@
+// The mockup replaced confirm() / prompt() with demo stubs (always yes / the default text). Real questions need the real ones.
+if (window.__bdlNative) { window.confirm = window.__bdlNative.confirm; window.prompt = window.__bdlNative.prompt; }
+
 // Small kit for real-data pages in the lab frame (Owner / Lab portals): a menu button + a page.
 // bdlPage({ id, portal: 'owner' | 'lab', icon, label, after, show(el) }) — show draws into #staffContent.
 const BDL_PAGES = {};

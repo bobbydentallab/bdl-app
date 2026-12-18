@@ -18,7 +18,7 @@ function pplDraw() {
       <small class="muted" style="display:block">${esc(x.clinicName || 'No clinic')} · ${esc(x.email)}</small>
       <small style="display:block">${x.cases} case${x.cases === 1 ? '' : 's'} · owing ${bdlRM(x.owing)} / limit ${bdlRM(x.credit === '' ? d.defaults.doctor : x.credit)}${x.override ? ' · <b>override on</b>' : ''}${x.hideBilling ? ' · billing hidden' : ''}${x.hidePrices ? ' · prices hidden' : ''}</small></div>
       <button class="btn sm ${x.status === 'Pending' ? 'primary' : ''}" onclick="pplDoc('${x.id}')">${x.status === 'Pending' ? 'Review' : 'Edit'}</button></div></div>`).join('') || '<p class="muted">No doctors yet.</p>';
-  if (PPL.tab === 'clinics') body = d.clinics.filter(c => hit(c.name + ' ' + (c.billing || ''))).map(c => `<div class="card pp-card" style="max-width:none"><div class="dash-head"><div><b>${esc(c.name)}</b> <em class="pill ${c.status === 'Active' ? 'ready' : 'overdue'}">${esc(c.status || '')}</em>${c.internal ? ' <em class="pill">Internal</em>' : ''}
+  if (PPL.tab === 'clinics') body = `<div class="actions" style="margin:0 0 10px"><small class="muted">Clinics register themselves. Add one here for a non-clinic customer (e.g. resin buyer, lab setup).</small><button class="btn primary" onclick="pplClinic('')">+ Add customer</button></div>` + d.clinics.filter(c => hit(c.name + ' ' + (c.billing || ''))).map(c => `<div class="card pp-card" style="max-width:none"><div class="dash-head"><div><b>${esc(c.name)}</b> <em class="pill ${c.status === 'Active' ? 'ready' : 'overdue'}">${esc(c.status || '')}</em>${c.internal ? ' <em class="pill">Internal</em>' : ''}
       <small class="muted" style="display:block">Owner: ${esc(c.owner || '—')} · invoices to ${esc(c.billing || '—')}</small>
       <small style="display:block">Owing ${bdlRM(c.owing)} / limit ${bdlRM(c.credit === '' ? d.defaults.clinic : c.credit)}</small></div>
       <button class="btn sm" onclick="pplClinic('${c.id}')">Edit</button></div></div>`).join('') || '<p class="muted">No clinics yet.</p>';
@@ -49,8 +49,8 @@ function pplDoc(id) {
     <div class="actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="bdlSave(this,'doctorSave',{id:'${id}',status:bdlVal('pdS'),clinic:bdlVal('pdC'),credit:bdlVal('pdL'),override:bdlVal('pdO'),hideBilling:bdlVal('pdB'),hidePrices:bdlVal('pdP')},pplDone)">Save</button></div>`);
 }
 function pplClinic(id) {
-  const c = PPL.data.clinics.find(v => v.id === id); if (!c) return;
-  openModal(`<div class="eyebrow">CLINIC</div><h2 style="margin:4px 0 10px">${esc(c.name)}</h2>
+  const c = PPL.data.clinics.find(v => v.id === id) || { name: '', short: '', status: 'Active', company: '', ssm: '', address: '', phone: '', billing: '', credit: '', internal: false };
+  openModal(`<div class="eyebrow">${id ? 'CLINIC' : 'NEW CUSTOMER'}</div><h2 style="margin:4px 0 10px">${id ? esc(c.name) : 'Add customer'}</h2>
     ${bdlField('pcN', 'Clinic name', c.name)}<div class="grid">${bdlField('pcS', 'Short name', c.short)}${bdlField('pcT', 'Status', c.status, { options: PPL.data.statuses })}</div>
     <div class="grid">${bdlField('pcCo', 'Company name', c.company)}${bdlField('pcSsm', 'SSM no', c.ssm)}</div>
     ${bdlField('pcA', 'Address (box label)', c.address, { area: 1, rows: 2 })}<div class="grid">${bdlField('pcP', 'Phone', c.phone)}${bdlField('pcB', 'Billing email (invoices)', c.billing, { type: 'email' })}</div>
