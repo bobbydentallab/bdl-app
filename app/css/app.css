@@ -38,23 +38,30 @@ body.bdl-lab #attChip, body.bdl-lab #clPills, body.bdl-lab .bdl-later{display:no
 /* Doctor · Clinic: two lines (mobile friendly) */
 .bdl-drcl{background:#f3f4f6;border:1px solid var(--line);border-radius:10px;padding:9px 12px;line-height:1.35}
 .bdl-drcl b,.bdl-drcl span{display:block}.bdl-drcl span{color:#5b6576;font-size:13px}
-/* Sidebar arrow (mobile only) */
+/* Sidebar like the PROSmile app: icon + label, no open/close arrow. Window switch + sign out live in the top-right photo menu (topbar.js). */
 .bdl-ic{font-style:normal}.bdl-ic svg{vertical-align:-2px}
-.bdl-sidetog{display:none}
+.bdl-sidetog,.side .bdl-signout{display:none!important}
+.main{position:relative}
+.top[data-win]{padding-right:76px;min-height:72px;display:flex;flex-direction:column;justify-content:center!important;align-items:flex-start!important;flex-direction:column!important;text-align:left}
+.top[data-win]::after{content:attr(data-win);font-size:13px;color:#667085;font-weight:400;margin-top:2px}
+.bdl-avatar{position:absolute;top:12px;right:14px;z-index:20;padding:0;border:2.5px solid var(--gold);border-radius:50%;background:#fff;cursor:pointer;line-height:0}
+#bdlWinMenu{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.35)}
+.bdl-wm{position:absolute;top:66px;right:10px;width:min(320px,calc(100vw - 20px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:10px;max-height:calc(100vh - 90px);overflow-y:auto}
+.bdl-wm-me{display:flex;gap:12px;align-items:center;padding:8px 8px 12px;border-bottom:1px solid #eee}.bdl-wm-me b,.bdl-wm-me small{display:block}.bdl-wm-me small{color:#667085;font-size:12px;word-break:break-all}
+.bdl-wm-cap{font-size:11px;font-weight:800;letter-spacing:1px;color:#98a2b3;padding:12px 8px 4px}
+.bdl-wm-row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 8px;border-radius:10px;font-size:15px;font-weight:600;color:#111;text-align:left;cursor:pointer}
+.bdl-wm-row i{font-style:normal;width:24px;text-align:center}.bdl-wm-row span{flex:1}.bdl-wm-row b{color:#8a6d12}.bdl-wm-row.on{background:#f6edcf}
 @media(max-width:700px){
-  .side{position:relative}
-  .bdl-sidetog{display:block;position:absolute;top:8px;right:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);background:#111;color:var(--gold);font-size:18px;line-height:20px;font-weight:700;z-index:61;cursor:pointer;padding:0}
-  .side .bdl-signout{margin:14px 2px 0;width:100%;padding:8px 2px;text-align:center}
-  .side .bdl-signout span,.side .nav span{display:none}
-  .side .nav{white-space:nowrap;overflow:hidden}
-  body.bdl-side-open .side{position:fixed;left:0;top:0;bottom:0;width:240px;z-index:60;overflow-y:auto;padding:12px 12px 40px;box-shadow:6px 0 24px rgba(0,0,0,.35)}
-  body.bdl-side-open .app{padding-left:64px}
-  body.bdl-side-open .side .bdl-sidetog{position:sticky;top:0;float:right;right:0}
-  body.bdl-side-open .side .nav span:not([class]),body.bdl-side-open .side .bdl-signout span,body.bdl-side-open .identity{display:inline}
-  body.bdl-side-open .identity{display:block}
-  body.bdl-side-open .side .nav{text-align:left}
-  body.bdl-side-open .side .bdl-signout{text-align:left;padding:8px 10px}
-  body.bdl-side-open::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:59}
+  .side{width:88px;padding:10px 5px;flex-shrink:0}
+  .side .brand-logo img{width:100%}
+  .side .identity,.side .side-note,.side .menu-caption{display:none!important}
+  .side .nav{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 2px;margin:3px 0;text-align:center;white-space:normal;overflow:visible;position:relative;border-radius:12px;font-size:19px;line-height:1.1}
+  .side .nav[style*="display: none"],.side .nav[style*="display:none"],.side .nav.hidden{display:none!important}
+  .side .nav span:not([class]){display:block!important;font-size:10.5px;font-weight:600;line-height:1.2;word-break:normal;overflow-wrap:normal;hyphens:auto}
+  .side .nav .bdl-ic{font-size:20px}
+  .top[data-win]{padding:14px 70px 14px 16px;min-height:70px}
+  .top[data-win] b{font-size:18px}
+  .bdl-avatar{top:13px;right:12px}
 }
 /* New case: fold-up sections (casefold.js, mockup V71 layout 1) */
 .cf-acc{background:#fff;border:1.5px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
