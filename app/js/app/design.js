@@ -65,6 +65,8 @@ function bdlDsgCard(c, role) {
       <button class="btn primary" id="bdlDsgGo" onclick="bdlDsgSend('${esc(c.code)}')">Send design v${next} to the doctor</button></div>`;
   } else if (lab) {
     body = `<p class="muted" style="margin:0">Accept the case first. Then upload the design here.</p>`;
+  } else if (raw.status === 'Revision') {
+    body = `<div class="notice" style="margin:0 0 10px;line-height:1.6">✎ <b>Revision sent to the lab.</b><span style="display:block">Waiting for design v${next}. You will get an email when it is ready.</span></div>`;
   } else {
     body = `<p class="muted" style="margin:0">The lab will send the design here for you to approve.</p>`;
   }

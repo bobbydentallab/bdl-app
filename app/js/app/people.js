@@ -59,10 +59,4 @@ function pplClinic(id) {
     <div class="actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="bdlSave(this,'clinicSave',{id:'${id}',name:bdlVal('pcN'),short:bdlVal('pcS'),status:bdlVal('pcT'),company:bdlVal('pcCo'),ssm:bdlVal('pcSsm'),address:bdlVal('pcA'),phone:bdlVal('pcP'),billing:bdlVal('pcB'),credit:bdlVal('pcL'),internal:bdlVal('pcI')},pplDone)">Save</button></div>`);
 }
 
-// Doctor portal: the lab admin (or clinic owner) can hide Billing for a doctor.
-const _pplSide = bdlSideExtras;
-bdlSideExtras = function () {
-  _pplSide.apply(this, arguments);
-  const d = (BDL.me && BDL.me.doctor) || {}, nb = document.getElementById('navBilling');
-  if (nb) nb.style.display = d.hideBilling ? 'none' : '';
-};
+// Doctor menus hidden by the lab admin / clinic owner are greyed out in dsettings.js.
